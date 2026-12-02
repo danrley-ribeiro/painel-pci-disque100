@@ -1,0 +1,414 @@
+{
+  "issue": 34,
+  "versao_contrato": 1,
+  "situacao": "gerada",
+  "objetivo": "Testar os modelos propostos pela equipe (#18) que ainda não tinham código, no mesmo desenho de avaliação dos modelos do projeto, e medir a imprevisibilidade da demanda",
+  "publicos": {
+    "total": "Crianças, adolescentes e idosos",
+    "criancas": "Crianças e adolescentes",
+    "idosos": "Pessoas idosas"
+  },
+  "series": {
+    "tipo_modelo_saida": "Regressão de série temporal: contagem mensal esperada por região",
+    "desenho": "Mesmo retroteste da #31: origens móveis, horizonte de 6 meses, ingênua = mesmo mês do ano anterior",
+    "fases": {
+      "A": [
+        "2023-12-01",
+        "2024-08-01"
+      ],
+      "B": [
+        "2024-09-01",
+        "2025-04-01"
+      ],
+      "C": [
+        "2025-05-01",
+        "2025-12-01"
+      ]
+    },
+    "sarima": {
+      "ordem": [
+        1,
+        1,
+        1
+      ],
+      "ordem_sazonal": [
+        0,
+        1,
+        1,
+        12
+      ],
+      "transformacao": "log(1 + y)"
+    },
+    "metodos": {
+      "total": {
+        "conjunto": {
+          "rotulo": "Conjunto da #31 (nível por dia útil + XGBoost)",
+          "mae": 28.17939307749161,
+          "mae_ingenua": 43.509523809523806,
+          "razao": 0.6476603421553287,
+          "por_fase": {
+            "A": 0.4137363102627299,
+            "B": 0.8720135451963923,
+            "C": 0.8235586297659644
+          },
+          "origens_em_que_vence": 0.88,
+          "vence_nas_tres_fases": true
+        },
+        "nivel_dia_util": {
+          "rotulo": "Nível por dia útil (180 dias)",
+          "mae": 30.893250545936638,
+          "mae_ingenua": 43.509523809523806,
+          "razao": 0.7100342141454191,
+          "por_fase": {
+            "A": 0.5777385807159987,
+            "B": 0.8243241157249348,
+            "C": 0.824577543877256
+          },
+          "origens_em_que_vence": 0.88,
+          "vence_nas_tres_fases": true
+        },
+        "xgboost": {
+          "rotulo": "XGBoost global",
+          "mae": 37.13607999210817,
+          "mae_ingenua": 43.509523809523806,
+          "razao": 0.8535161210838039,
+          "por_fase": {
+            "A": 0.5925848057983782,
+            "B": 1.2039157096900162,
+            "C": 0.9299265859225065
+          },
+          "origens_em_que_vence": 0.68,
+          "vence_nas_tres_fases": false
+        },
+        "sarima": {
+          "rotulo": "SARIMA (1,1,1)(0,1,1)12",
+          "mae": 48.645370914324474,
+          "mae_ingenua": 43.509523809523806,
+          "razao": 1.1180396073118244,
+          "por_fase": {
+            "A": 0.7010027657859095,
+            "B": 1.6940275253108792,
+            "C": 1.2210749947424517
+          },
+          "origens_em_que_vence": 0.36,
+          "vence_nas_tres_fases": false
+        },
+        "ets": {
+          "rotulo": "ETS amortecido (Holt-Winters)",
+          "mae": 36.77585532702382,
+          "mae_ingenua": 43.509523809523806,
+          "razao": 0.8452369069360843,
+          "por_fase": {
+            "A": 0.6002367889122582,
+            "B": 1.1222044894983427,
+            "C": 0.9792321627623505
+          },
+          "origens_em_que_vence": 0.64,
+          "vence_nas_tres_fases": false
+        },
+        "theta": {
+          "rotulo": "Theta",
+          "mae": 32.50807072622749,
+          "mae_ingenua": 43.509523809523806,
+          "razao": 0.7471483914312983,
+          "por_fase": {
+            "A": 0.5255794541349816,
+            "B": 0.824938986408783,
+            "C": 1.074904716503482
+          },
+          "origens_em_que_vence": 0.64,
+          "vence_nas_tres_fases": false
+        },
+        "ingenua": {
+          "rotulo": "Ingênua: mesmo mês do ano anterior",
+          "mae": 43.509523809523806,
+          "mae_ingenua": 43.509523809523806,
+          "razao": 1.0,
+          "por_fase": {
+            "A": 1.0,
+            "B": 1.0,
+            "C": 1.0
+          },
+          "origens_em_que_vence": 0.0,
+          "vence_nas_tres_fases": false
+        }
+      },
+      "criancas": {
+        "conjunto": {
+          "rotulo": "Conjunto da #31 (nível por dia útil + XGBoost)",
+          "mae": 20.063036718322802,
+          "mae_ingenua": 31.010476190476187,
+          "razao": 0.6469760926949094,
+          "por_fase": {
+            "A": 0.4698311406621391,
+            "B": 0.7502539256634171,
+            "C": 0.81680133172647
+          },
+          "origens_em_que_vence": 1.0,
+          "vence_nas_tres_fases": true
+        },
+        "nivel_dia_util": {
+          "rotulo": "Nível por dia útil (180 dias)",
+          "mae": 22.11808506205248,
+          "mae_ingenua": 31.010476190476187,
+          "razao": 0.7132455795324193,
+          "por_fase": {
+            "A": 0.604856272828643,
+            "B": 0.7542948422734355,
+            "C": 0.8404552731202763
+          },
+          "origens_em_que_vence": 0.96,
+          "vence_nas_tres_fases": true
+        },
+        "xgboost": {
+          "rotulo": "XGBoost global",
+          "mae": 23.812005818547654,
+          "mae_ingenua": 31.010476190476187,
+          "razao": 0.7678697248080538,
+          "por_fase": {
+            "A": 0.5958915891918761,
+            "B": 0.9412207319748727,
+            "C": 0.8558407974588719
+          },
+          "origens_em_que_vence": 0.88,
+          "vence_nas_tres_fases": true
+        },
+        "sarima": {
+          "rotulo": "SARIMA (1,1,1)(0,1,1)12",
+          "mae": 32.626833353055176,
+          "mae_ingenua": 31.010476190476187,
+          "razao": 1.052122939120664,
+          "por_fase": {
+            "A": 0.7929557704195713,
+            "B": 1.3916205274243216,
+            "C": 1.1023462682056764
+          },
+          "origens_em_que_vence": 0.52,
+          "vence_nas_tres_fases": false
+        },
+        "ets": {
+          "rotulo": "ETS amortecido (Holt-Winters)",
+          "mae": 26.15354251137179,
+          "mae_ingenua": 31.010476190476187,
+          "razao": 0.8433776492411285,
+          "por_fase": {
+            "A": 0.6268940552683272,
+            "B": 1.0195391664350995,
+            "C": 0.998359779610366
+          },
+          "origens_em_que_vence": 0.64,
+          "vence_nas_tres_fases": false
+        },
+        "theta": {
+          "rotulo": "Theta",
+          "mae": 22.52555546411587,
+          "mae_ingenua": 31.010476190476187,
+          "razao": 0.7263853455766613,
+          "por_fase": {
+            "A": 0.5632526099901479,
+            "B": 0.7427851023600138,
+            "C": 0.9655950357537407
+          },
+          "origens_em_que_vence": 0.88,
+          "vence_nas_tres_fases": true
+        },
+        "ingenua": {
+          "rotulo": "Ingênua: mesmo mês do ano anterior",
+          "mae": 31.010476190476187,
+          "mae_ingenua": 31.010476190476187,
+          "razao": 1.0,
+          "por_fase": {
+            "A": 1.0,
+            "B": 1.0,
+            "C": 1.0
+          },
+          "origens_em_que_vence": 0.0,
+          "vence_nas_tres_fases": false
+        }
+      },
+      "idosos": {
+        "conjunto": {
+          "rotulo": "Conjunto da #31 (nível por dia útil + XGBoost)",
+          "mae": 16.7679872679565,
+          "mae_ingenua": 22.165714285714284,
+          "razao": 0.756483055398914,
+          "por_fase": {
+            "A": 0.5754765348884425,
+            "B": 0.9533668152588665,
+            "C": 0.7985864623875684
+          },
+          "origens_em_que_vence": 0.92,
+          "vence_nas_tres_fases": true
+        },
+        "nivel_dia_util": {
+          "rotulo": "Nível por dia útil (180 dias)",
+          "mae": 16.471157797984205,
+          "mae_ingenua": 22.165714285714284,
+          "razao": 0.7430916768876608,
+          "por_fase": {
+            "A": 0.6199106427330507,
+            "B": 0.8330264835385428,
+            "C": 0.8222770393331085
+          },
+          "origens_em_que_vence": 0.92,
+          "vence_nas_tres_fases": true
+        },
+        "xgboost": {
+          "rotulo": "XGBoost global",
+          "mae": 19.40612087230724,
+          "mae_ingenua": 22.165714285714284,
+          "razao": 0.875501715043508,
+          "por_fase": {
+            "A": 0.6599494675754078,
+            "B": 1.1802919193922774,
+            "C": 0.8449623357487869
+          },
+          "origens_em_que_vence": 0.68,
+          "vence_nas_tres_fases": false
+        },
+        "sarima": {
+          "rotulo": "SARIMA (1,1,1)(0,1,1)12",
+          "mae": 40.841356089889686,
+          "mae_ingenua": 22.165714285714284,
+          "razao": 1.842546356207965,
+          "por_fase": {
+            "A": 0.804795707875113,
+            "B": 2.0399604214568194,
+            "C": 3.152332537260623
+          },
+          "origens_em_que_vence": 0.28,
+          "vence_nas_tres_fases": false
+        },
+        "ets": {
+          "rotulo": "ETS amortecido (Holt-Winters)",
+          "mae": 21.168005192545138,
+          "mae_ingenua": 22.165714285714284,
+          "razao": 0.9549886333321473,
+          "por_fase": {
+            "A": 0.779998272161395,
+            "B": 1.1793238859099273,
+            "C": 0.9566954586793018
+          },
+          "origens_em_que_vence": 0.56,
+          "vence_nas_tres_fases": false
+        },
+        "theta": {
+          "rotulo": "Theta",
+          "mae": 17.297974671980665,
+          "mae_ingenua": 22.165714285714284,
+          "razao": 0.7803932888880166,
+          "por_fase": {
+            "A": 0.62681249997056,
+            "B": 0.8993754102267154,
+            "C": 0.8712601716943099
+          },
+          "origens_em_que_vence": 0.92,
+          "vence_nas_tres_fases": true
+        },
+        "ingenua": {
+          "rotulo": "Ingênua: mesmo mês do ano anterior",
+          "mae": 22.165714285714284,
+          "mae_ingenua": 22.165714285714284,
+          "razao": 1.0,
+          "por_fase": {
+            "A": 1.0,
+            "B": 1.0,
+            "C": 1.0
+          },
+          "origens_em_que_vence": 0.0,
+          "vence_nas_tres_fases": false
+        }
+      }
+    },
+    "base": "disque100.fato_denuncias (série mensal e diária), disque100.registros_sc (sinais), tabnet_dive.notificacoes"
+  },
+  "espacial": {
+    "tipo_modelo_saida": "Estatística de autocorrelação espacial (global e local)",
+    "variavel": "taxa de casos por 100 mil da população-alvo por ano, 2021 a 2025, suavizada por Bayes empírico",
+    "vizinhanca": "contiguidade rainha da malha do IBGE, pesos padronizados por linha",
+    "permutacoes": 999,
+    "semente": 20261030,
+    "alfa": 0.05,
+    "municipios_sem_vizinho": 0,
+    "correcao_multiplos_testes": "Benjamini-Hochberg (FDR)",
+    "por_publico": {
+      "total": {
+        "moran_i": 0.058924600499299616,
+        "esperado": -0.003401360544217687,
+        "p_valor": 0.053,
+        "z_permutacao": 1.8122547940411529,
+        "municipios_significativos": 39,
+        "significativos_apos_fdr": 6,
+        "alto_alto": 4,
+        "alto_alto_apos_fdr": 0
+      },
+      "criancas": {
+        "moran_i": 0.0028159659091244755,
+        "esperado": -0.003401360544217687,
+        "p_valor": 0.35,
+        "z_permutacao": 0.18921929061984055,
+        "municipios_significativos": 40,
+        "significativos_apos_fdr": 0,
+        "alto_alto": 3,
+        "alto_alto_apos_fdr": 0
+      },
+      "idosos": {
+        "moran_i": 0.13317815202362965,
+        "esperado": -0.003401360544217687,
+        "p_valor": 0.002,
+        "z_permutacao": 3.7612250402685894,
+        "municipios_significativos": 49,
+        "significativos_apos_fdr": 0,
+        "alto_alto": 9,
+        "alto_alto_apos_fdr": 0
+      }
+    },
+    "base": "sc_zonas_prioritarias_municipios.parquet (#32) e sc_malha_municipios.geojson"
+  },
+  "associacao": {
+    "tipo_modelo_saida": "Regras de associação (descritivo)",
+    "suporte_minimo": 0.03,
+    "confianca_minima": 0.5,
+    "lift_minimo": 1.2,
+    "tamanho_maximo": 3,
+    "resumo": {
+      "transacoes": 68485,
+      "denuncias_periciais": 68485,
+      "itens_frequentes": 37,
+      "conjuntos_frequentes": 1305,
+      "regras": 726,
+      "regras_com_publico_no_antecedente": 99,
+      "lift_maximo": 3.3744550178097716,
+      "conferencia_contagem_direta": [
+        {
+          "antecedente": "público=pessoa idosa + violação=INTEGRIDADE>FÍSICA>ABANDONO",
+          "consequente": "relação=FILHO A",
+          "suporte": 0.10048915820982697,
+          "confianca": 0.7894012388162422
+        },
+        {
+          "antecedente": "público=pessoa idosa + violação=INTEGRIDADE>PSÍQUICA>INSUBSISTÊNCIA AFETIVA",
+          "consequente": "relação=FILHO A",
+          "suporte": 0.15404833175147842,
+          "confianca": 0.7600864553314121
+        }
+      ]
+    },
+    "sha256_transacoes": "91911bd30dc755a72a72986fc2619699420a338860edca323f96a33ae429b910",
+    "base": "disque100.fato_denuncias (público) e disque100.registros_sc (relação, local, gênero, violação, emergencial)"
+  },
+  "sha256_saidas": {
+    "sc_complementares_retroteste_series.parquet": "c1349aa0e5b1360bda7b87fa33c11c722115c339097214da7a3b558b94381222",
+    "sc_complementares_imprevisibilidade.parquet": "10d161b8e6a24f3eb1573778b42786758e9cad71b9957b1f98421be9e939837a",
+    "sc_complementares_lisa.parquet": "acae80c0ffa0d5f1a8eb5a3af6a33cac660d7c0c3aacdf385b0c99e47f8cf2c3",
+    "sc_complementares_regras.parquet": "87b5ea84607fd8e7ab4737ea9c607793794b8e2b68c00576a0b925e26bc6d4c4",
+    "sc_complementares_itens.parquet": "221514ef26ddc2fda2631cec783c6299230c9f24659bf72a2611c53f2f046b57"
+  },
+  "versoes": {
+    "statsmodels": "0.15.0",
+    "xgboost": "3.4.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "shapely": "2.2.0"
+  }
+}

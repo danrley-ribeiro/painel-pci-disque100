@@ -1,0 +1,91 @@
+# =============================================================================
+# Fonte osrm: tempo e distância pela estrada até a Polícia Científica (OSRM)
+# =============================================================================
+# Issue: CRISP 3, tempo de estrada via OSRM no repositório. Refaz em código a
+# análise de tempo de estrada da N2, que não tinha código versionado.
+#
+# Para cada município, uma consulta à API `table` do OSRM, do centroide (e da
+# sede, para comparar) até as 30 unidades da Polícia Científica. A unidade mais
+# próxima é a de menor tempo. Pontos de partida e unidades vêm da base da fonte
+# `geo` (geo.dim_municipios e geo.unidades_pci): rode `python -m pipeline geo` antes.
+
+[fonte]
+nome = "osrm"
+esquema = "osrm"
+descricao = "Tempo e distância pela estrada de cada município até a unidade da Polícia Científica mais próxima (OSRM)"
+responsaveis = ["Iago", "Olavo"]
+periodicidade_padrao = "mensal"
+
+# -----------------------------------------------------------------------------
+# A malha do servidor OSRM acompanha o OpenStreetMap; refazer uma vez por mês basta.
+# -----------------------------------------------------------------------------
+[recursos.matriz_tempo]
+descricao = "Tempo e distância de carro de cada município (centroide e sede) até as 30 unidades da PCI"
+periodicidade = "mensal"
+
+# Tempo de cada município (partida no centroide e na sede, como em matriz_tempo) até a sede de cada um
+# dos 295 municípios: é o tempo até um núcleo novo que ficasse nessa sede. Usado na comparação de cenários (#10).
+[recursos.matriz_municipios]
+descricao = "Tempo e distância de carro de cada município (centroide e sede) até a sede de cada município"
+periodicidade = "mensal"
+
+[osrm]
+# servidor público de demonstração do projeto OSRM (malha do OpenStreetMap, perfil carro).
+# Política de uso: no máximo 1 consulta por segundo. Para um servidor próprio, troque a URL.
+url_base = "https://router.project-osrm.org"
+perfil = "driving"
+pausa_s = 1.0
+# matriz_municipios: origens e destinos por consulta (o servidor público limita o tamanho da tabela)
+bloco_municipios = 50
+
+[limites]
+# mesmas faixas usadas na N2
+distante_km = 50.0
+longe_min = 90.0
+
+# Números da análise preliminar da N2 (sem código), para a comparação em osrm.comparacao_n2.
+[n2]
+municipios_acima_50km = 76
+habitantes_acima_50km = 598222
+municipios_acima_90min = 10
+rio_do_campo_km = 96.0
+rio_do_campo_min = 121.0
+mediana_min = 45.0
+
+# Conferência manual no Google Maps (carro, sem trânsito, saída do mesmo ponto do OSRM).
+# Preencha google_km e google_min depois de consultar; a gold calcula as diferenças.
+# O link de cada trajeto fica em osrm.conferencia_google (coluna link_google_maps).
+[[conferencia]]
+cod_ibge = "4214508"   # Rio do Campo: referência da N2
+google_km = 100.0
+google_min = 101
+consultado_em = "2026-10-24"
+observacao = "Google via BR-470; OSRM corta por estradas vicinais e SC-114 (4 km mais curto, 20 min mais lento)"
+[[conferencia]]
+cod_ibge = "4215679"   # Santa Terezinha: o mais distante em linha reta
+google_km = 85.1
+google_min = 111
+consultado_em = "2026-10-24"
+observacao = "Google via Rod. Pref. Teófilo Tavares; mesma distância, Google 9 min mais lento"
+[[conferencia]]
+cod_ibge = "4200705"   # Alfredo Wagner: serra
+google_km = 86.6
+google_min = 97
+consultado_em = "2026-10-24"
+observacao = "Mesmo caminho (SC-350); Google 9 min mais lento na serra"
+[[conferencia]]
+cod_ibge = "4218905"   # Urubici: serra
+google_km = 63.0
+google_min = 70
+consultado_em = "2026-10-24"
+observacao = "Mesmo caminho (SC-110, Rod. Manuel Corrêa Neto)"
+[[conferencia]]
+cod_ibge = "4211306"   # Navegantes: perto da PCI de Itajaí, mas com rio no meio
+google_km = 21.5
+google_min = 30
+consultado_em = "2026-10-24"
+observacao = "OSRM atravessa o rio Itajaí-Açu de balsa; Google contorna pela ponte da BR-101"
+
+[exportacao]
+json = "sc_municipios_tempo_pci.json"
+csv = "sc_municipios_tempo_pci.csv"

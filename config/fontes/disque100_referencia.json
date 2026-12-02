@@ -1,0 +1,204 @@
+{
+  "descricao": "Snapshot histórico de 2011 a 2026/1; alterações exigem revisão explícita da referência.",
+  "sha256_base_anterior": "8e5fd15f837a37eb1900c5ab53377b6314a093b4154f3f5e329fd1ac565c4f16",
+  "arquivos": [
+    {
+      "arquivo_origem": "disque100-2011.parquet",
+      "ano": 2011,
+      "semestre": 0,
+      "registros": 2697,
+      "denuncias": 0,
+      "penal": 1286,
+      "sha256": "c3dd2a59d67a10659a45ca3e85887aee0db7893d381f363c494a234fb4c501b4"
+    },
+    {
+      "arquivo_origem": "disque100-2012.parquet",
+      "ano": 2012,
+      "semestre": 0,
+      "registros": 10492,
+      "denuncias": 0,
+      "penal": 6579,
+      "sha256": "d1c6f40357222698e97c968e87d4f33e8fdb38f9d9a8f93d053cf43050a0a66f"
+    },
+    {
+      "arquivo_origem": "disque100-2013.parquet",
+      "ano": 2013,
+      "semestre": 0,
+      "registros": 14106,
+      "denuncias": 0,
+      "penal": 6263,
+      "sha256": "627e891d6597781591e69ee56336bac2e7b6f0e33745161a4c49c3e63fdd3308"
+    },
+    {
+      "arquivo_origem": "disque100-2014.parquet",
+      "ano": 2014,
+      "semestre": 0,
+      "registros": 11601,
+      "denuncias": 0,
+      "penal": 5066,
+      "sha256": "70457465c1cb923f2ab9a3f920fb89de031a7fd5fe949cfda438bae19083231a"
+    },
+    {
+      "arquivo_origem": "disque100-2015.parquet",
+      "ano": 2015,
+      "semestre": 0,
+      "registros": 9803,
+      "denuncias": 0,
+      "penal": 4054,
+      "sha256": "8cac1ad7e0db81f0a40730ef7664389387c225aabff93b9ec96dcb6df3722e76"
+    },
+    {
+      "arquivo_origem": "disque100-2016.parquet",
+      "ano": 2016,
+      "semestre": 0,
+      "registros": 9404,
+      "denuncias": 0,
+      "penal": 3947,
+      "sha256": "c53660f890ca144ae9faa34d85241d146e702039a2e30b43bd34db3b5709258b"
+    },
+    {
+      "arquivo_origem": "disque100-2017.parquet",
+      "ano": 2017,
+      "semestre": 0,
+      "registros": 10118,
+      "denuncias": 0,
+      "penal": 4144,
+      "sha256": "89ee9cedde0370348f26ba625fe4e46ef2c99e29547682feb79bb6728c191ff2"
+    },
+    {
+      "arquivo_origem": "disque100-2018.parquet",
+      "ano": 2018,
+      "semestre": 0,
+      "registros": 9827,
+      "denuncias": 0,
+      "penal": 3774,
+      "sha256": "3bbd24ec1da3a61eee139dd796ed3f92555b734f45f379dcac4873de166e1cad"
+    },
+    {
+      "arquivo_origem": "disque100-2019.parquet",
+      "ano": 2019,
+      "semestre": 0,
+      "registros": 11432,
+      "denuncias": 0,
+      "penal": 6994,
+      "sha256": "9611e118a36706b576e4066ca86d67ced927733880420df6717c3126fc2a47e1"
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2020.parquet",
+      "ano": 2020,
+      "semestre": 1,
+      "registros": 4547,
+      "denuncias": 0,
+      "penal": 4385,
+      "sha256": "f85ae308da698cf717c0bc4d3e092bfd04ed28824a9c2b545bc208417bc4cac2"
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2020.parquet",
+      "ano": 2020,
+      "semestre": 2,
+      "registros": 7943,
+      "denuncias": 3474,
+      "penal": 5758,
+      "sha256": "714ec0086e733f7f25b3daf8a2f65eaa76b78f4850416529cc8d6d7c11a71411"
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2021.parquet",
+      "ano": 2021,
+      "semestre": 1,
+      "registros": 13737,
+      "denuncias": 3559,
+      "penal": 9744,
+      "sha256": "821ff763aee5f0d5d381e63594899eb54dcfad6a648eb480a227094f626bb35a"
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2021.parquet",
+      "ano": 2021,
+      "semestre": 2,
+      "registros": 14339,
+      "denuncias": 3226,
+      "penal": 10106,
+      "sha256": "48827859efcd4830b7e66638821383c08eeee49dc9d1407e9d64f435ff179e2e"
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2022.parquet",
+      "ano": 2022,
+      "semestre": 1,
+      "registros": 24140,
+      "denuncias": 4907,
+      "penal": 16192,
+      "sha256": "71e749949e17dec5fa59a8dc3460a1b11b0b1f2651da2226a94ec136eb078d52"
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2022.parquet",
+      "ano": 2022,
+      "semestre": 2,
+      "registros": 31252,
+      "denuncias": 5332,
+      "penal": 20930,
+      "sha256": "e6427c70d50a3ebd6490b4a13906fb8cb50fcd5f8ce048f7155fbb432cca3d64"
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2023.parquet",
+      "ano": 2023,
+      "semestre": 1,
+      "registros": 49097,
+      "denuncias": 7638,
+      "penal": 31993,
+      "sha256": "ca4134dd9317fdd9250d24e4304defefd79529e7c9aa01d05fd31699f13a2178"
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2023.parquet",
+      "ano": 2023,
+      "semestre": 2,
+      "registros": 53968,
+      "denuncias": 8466,
+      "penal": 34066,
+      "sha256": "39afa797cd4520bbd5ebfb1ca7b52084c103bc853229822f5dbc5a2a69cd9bbf"
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2024.parquet",
+      "ano": 2024,
+      "semestre": 1,
+      "registros": 66962,
+      "denuncias": 10195,
+      "penal": 41291,
+      "sha256": "6998d6d108b68fa2b064e8f83d58ee524a9945509511cf0c46d6c7af97b8e9d5"
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2024.parquet",
+      "ano": 2024,
+      "semestre": 2,
+      "registros": 76116,
+      "denuncias": 11134,
+      "penal": 47730,
+      "sha256": "1767a0bfb23005f869a6537ba503b53999f94ee4c3d2632cdd55825f77790c4e"
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2025.parquet",
+      "ano": 2025,
+      "semestre": 1,
+      "registros": 82832,
+      "denuncias": 11927,
+      "penal": 51603,
+      "sha256": "9d71cac15e1c1d2260eba7fa785037cadeafe3d1fc758be8489aaee11996b026"
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2025.parquet",
+      "ano": 2025,
+      "semestre": 2,
+      "registros": 88766,
+      "denuncias": 12260,
+      "penal": 55535,
+      "sha256": "c03fe07f14e5ee3473dc8f8a9739feec473dc34ca064b9e0cb78e2725debd852"
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2026.parquet",
+      "ano": 2026,
+      "semestre": 1,
+      "registros": 95850,
+      "denuncias": 13140,
+      "penal": 57697,
+      "sha256": "9d0b9be1d972ae947bb80730df721fa7ad4894eaade56c6531008cbadbab75a4"
+    }
+  ]
+}

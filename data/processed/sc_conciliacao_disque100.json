@@ -1,0 +1,1427 @@
+{
+  "funil_pericial": [
+    {
+      "ordem": 0,
+      "etapa": "base_bruta",
+      "regra": "ano >= 2021",
+      "registros": 597059,
+      "denuncias": 91784,
+      "registros_n2": 597059,
+      "diferenca_registros": 0,
+      "denuncias_n2": 91784,
+      "diferenca_denuncias": 0
+    },
+    {
+      "ordem": 1,
+      "etapa": "territorial",
+      "regra": "ano >= 2021 AND cod_ibge IS NOT NULL",
+      "registros": 595267,
+      "denuncias": 91490,
+      "registros_n2": 595263,
+      "diferenca_registros": 4,
+      "denuncias_n2": 91489,
+      "diferenca_denuncias": 1
+    },
+    {
+      "ordem": 2,
+      "etapa": "pericial",
+      "regra": "ano >= 2021 AND cod_ibge IS NOT NULL AND categoria_penal IN ('CRIMES_INTEGRIDADE_FISICA_E_TORTURA','CRIMES_SEXUAIS')",
+      "registros": 237336,
+      "denuncias": 81638,
+      "registros_n2": 237335,
+      "diferenca_registros": 1,
+      "denuncias_n2": 81637,
+      "diferenca_denuncias": 1
+    },
+    {
+      "ordem": 3,
+      "etapa": "rotulado",
+      "regra": "ano >= 2021 AND cod_ibge IS NOT NULL AND categoria_penal IN ('CRIMES_INTEGRIDADE_FISICA_E_TORTURA','CRIMES_SEXUAIS') AND sem_grupo = 0",
+      "registros": 225151,
+      "denuncias": 76785,
+      "registros_n2": 225150,
+      "diferenca_registros": 1,
+      "denuncias_n2": 76784,
+      "diferenca_denuncias": 1
+    },
+    {
+      "ordem": 4,
+      "etapa": "criancas_idosos",
+      "regra": "ano >= 2021 AND cod_ibge IS NOT NULL AND categoria_penal IN ('CRIMES_INTEGRIDADE_FISICA_E_TORTURA','CRIMES_SEXUAIS') AND sem_grupo = 0 AND (is_crianca = 1 OR is_idoso = 1)",
+      "registros": 198765,
+      "denuncias": 68485,
+      "registros_n2": 198764,
+      "diferenca_registros": 1,
+      "denuncias_n2": 68484,
+      "diferenca_denuncias": 1
+    }
+  ],
+  "conciliacao_ano": [
+    {
+      "ano": 2011,
+      "registros": 2697,
+      "registros_anteriores": 2697,
+      "diferenca_registros": 0,
+      "denuncias": 0,
+      "denuncias_anteriores": 0,
+      "diferenca_denuncias": 0,
+      "penal": 1286,
+      "penal_anterior": 1286,
+      "diferenca_penal": 0
+    },
+    {
+      "ano": 2012,
+      "registros": 10492,
+      "registros_anteriores": 10492,
+      "diferenca_registros": 0,
+      "denuncias": 0,
+      "denuncias_anteriores": 0,
+      "diferenca_denuncias": 0,
+      "penal": 6579,
+      "penal_anterior": 6579,
+      "diferenca_penal": 0
+    },
+    {
+      "ano": 2013,
+      "registros": 14106,
+      "registros_anteriores": 14106,
+      "diferenca_registros": 0,
+      "denuncias": 0,
+      "denuncias_anteriores": 0,
+      "diferenca_denuncias": 0,
+      "penal": 6263,
+      "penal_anterior": 6263,
+      "diferenca_penal": 0
+    },
+    {
+      "ano": 2014,
+      "registros": 11601,
+      "registros_anteriores": 11601,
+      "diferenca_registros": 0,
+      "denuncias": 0,
+      "denuncias_anteriores": 0,
+      "diferenca_denuncias": 0,
+      "penal": 5066,
+      "penal_anterior": 5066,
+      "diferenca_penal": 0
+    },
+    {
+      "ano": 2015,
+      "registros": 9803,
+      "registros_anteriores": 9803,
+      "diferenca_registros": 0,
+      "denuncias": 0,
+      "denuncias_anteriores": 0,
+      "diferenca_denuncias": 0,
+      "penal": 4054,
+      "penal_anterior": 4054,
+      "diferenca_penal": 0
+    },
+    {
+      "ano": 2016,
+      "registros": 9404,
+      "registros_anteriores": 9404,
+      "diferenca_registros": 0,
+      "denuncias": 0,
+      "denuncias_anteriores": 0,
+      "diferenca_denuncias": 0,
+      "penal": 3947,
+      "penal_anterior": 3947,
+      "diferenca_penal": 0
+    },
+    {
+      "ano": 2017,
+      "registros": 10118,
+      "registros_anteriores": 10118,
+      "diferenca_registros": 0,
+      "denuncias": 0,
+      "denuncias_anteriores": 0,
+      "diferenca_denuncias": 0,
+      "penal": 4144,
+      "penal_anterior": 4144,
+      "diferenca_penal": 0
+    },
+    {
+      "ano": 2018,
+      "registros": 9827,
+      "registros_anteriores": 9827,
+      "diferenca_registros": 0,
+      "denuncias": 0,
+      "denuncias_anteriores": 0,
+      "diferenca_denuncias": 0,
+      "penal": 3774,
+      "penal_anterior": 3774,
+      "diferenca_penal": 0
+    },
+    {
+      "ano": 2019,
+      "registros": 11432,
+      "registros_anteriores": 11432,
+      "diferenca_registros": 0,
+      "denuncias": 0,
+      "denuncias_anteriores": 0,
+      "diferenca_denuncias": 0,
+      "penal": 6994,
+      "penal_anterior": 6994,
+      "diferenca_penal": 0
+    },
+    {
+      "ano": 2020,
+      "registros": 12490,
+      "registros_anteriores": 12490,
+      "diferenca_registros": 0,
+      "denuncias": 3474,
+      "denuncias_anteriores": 3474,
+      "diferenca_denuncias": 0,
+      "penal": 10143,
+      "penal_anterior": 10143,
+      "diferenca_penal": 0
+    },
+    {
+      "ano": 2021,
+      "registros": 28076,
+      "registros_anteriores": 28076,
+      "diferenca_registros": 0,
+      "denuncias": 6785,
+      "denuncias_anteriores": 6785,
+      "diferenca_denuncias": 0,
+      "penal": 19850,
+      "penal_anterior": 19850,
+      "diferenca_penal": 0
+    },
+    {
+      "ano": 2022,
+      "registros": 55392,
+      "registros_anteriores": 55392,
+      "diferenca_registros": 0,
+      "denuncias": 10239,
+      "denuncias_anteriores": 10239,
+      "diferenca_denuncias": 0,
+      "penal": 37122,
+      "penal_anterior": 37122,
+      "diferenca_penal": 0
+    },
+    {
+      "ano": 2023,
+      "registros": 103065,
+      "registros_anteriores": 103065,
+      "diferenca_registros": 0,
+      "denuncias": 16104,
+      "denuncias_anteriores": 16104,
+      "diferenca_denuncias": 0,
+      "penal": 66059,
+      "penal_anterior": 66059,
+      "diferenca_penal": 0
+    },
+    {
+      "ano": 2024,
+      "registros": 143078,
+      "registros_anteriores": 143078,
+      "diferenca_registros": 0,
+      "denuncias": 21329,
+      "denuncias_anteriores": 21329,
+      "diferenca_denuncias": 0,
+      "penal": 89021,
+      "penal_anterior": 89021,
+      "diferenca_penal": 0
+    },
+    {
+      "ano": 2025,
+      "registros": 171598,
+      "registros_anteriores": 171598,
+      "diferenca_registros": 0,
+      "denuncias": 24187,
+      "denuncias_anteriores": 24187,
+      "diferenca_denuncias": 0,
+      "penal": 107138,
+      "penal_anterior": 107138,
+      "diferenca_penal": 0
+    },
+    {
+      "ano": 2026,
+      "registros": 95850,
+      "registros_anteriores": 95850,
+      "diferenca_registros": 0,
+      "denuncias": 13140,
+      "denuncias_anteriores": 13140,
+      "diferenca_denuncias": 0,
+      "penal": 57697,
+      "penal_anterior": 57697,
+      "diferenca_penal": 0
+    }
+  ],
+  "qualidade_periodo": [
+    {
+      "ano": 2011,
+      "semestre": 0,
+      "registros": 2697,
+      "municipio_nao_identificado": 0,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 76,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2012,
+      "semestre": 0,
+      "registros": 10492,
+      "municipio_nao_identificado": 0,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 925,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2013,
+      "semestre": 0,
+      "registros": 14106,
+      "municipio_nao_identificado": 0,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 1589,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2014,
+      "semestre": 0,
+      "registros": 11601,
+      "municipio_nao_identificado": 0,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 1564,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2015,
+      "semestre": 0,
+      "registros": 9803,
+      "municipio_nao_identificado": 0,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 1333,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2016,
+      "semestre": 0,
+      "registros": 9404,
+      "municipio_nao_identificado": 2,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 1591,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2017,
+      "semestre": 0,
+      "registros": 10118,
+      "municipio_nao_identificado": 1,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 2111,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2018,
+      "semestre": 0,
+      "registros": 9827,
+      "municipio_nao_identificado": 6,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 1940,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2019,
+      "semestre": 0,
+      "registros": 11432,
+      "municipio_nao_identificado": 0,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 1698,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2020,
+      "semestre": 1,
+      "registros": 4547,
+      "municipio_nao_identificado": 11,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 1180,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2020,
+      "semestre": 2,
+      "registros": 7943,
+      "municipio_nao_identificado": 111,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 579,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2021,
+      "semestre": 1,
+      "registros": 13737,
+      "municipio_nao_identificado": 0,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 519,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2021,
+      "semestre": 2,
+      "registros": 14339,
+      "municipio_nao_identificado": 4,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 316,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2022,
+      "semestre": 1,
+      "registros": 24140,
+      "municipio_nao_identificado": 75,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 491,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2022,
+      "semestre": 2,
+      "registros": 31252,
+      "municipio_nao_identificado": 34,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 251,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2023,
+      "semestre": 1,
+      "registros": 49097,
+      "municipio_nao_identificado": 90,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 257,
+      "coluna_grupo_ausente": 49097
+    },
+    {
+      "ano": 2023,
+      "semestre": 2,
+      "registros": 53968,
+      "municipio_nao_identificado": 190,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 272,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2024,
+      "semestre": 1,
+      "registros": 66962,
+      "municipio_nao_identificado": 173,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 368,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2024,
+      "semestre": 2,
+      "registros": 76116,
+      "municipio_nao_identificado": 190,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 360,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2025,
+      "semestre": 1,
+      "registros": 82832,
+      "municipio_nao_identificado": 240,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 277,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2025,
+      "semestre": 2,
+      "registros": 88766,
+      "municipio_nao_identificado": 409,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 498,
+      "coluna_grupo_ausente": 0
+    },
+    {
+      "ano": 2026,
+      "semestre": 1,
+      "registros": 95850,
+      "municipio_nao_identificado": 387,
+      "data_invalida": 0,
+      "data_ausente": 0,
+      "relacao_ausente": 1210,
+      "coluna_grupo_ausente": 0
+    }
+  ],
+  "ajustes_municipios": [
+    {
+      "ano": 2020,
+      "semestre": 1,
+      "municipio_original": "Piçarras",
+      "codigo_anterior": "4200000",
+      "cod_ibge": "4212809",
+      "registros": 11
+    },
+    {
+      "ano": 2020,
+      "semestre": 2,
+      "municipio_original": "PIÇARRAS",
+      "codigo_anterior": "4200000",
+      "cod_ibge": "4212809",
+      "registros": 1
+    },
+    {
+      "ano": 2023,
+      "semestre": 2,
+      "municipio_original": "421280 | PIÇARRAS",
+      "codigo_anterior": "4200000",
+      "cod_ibge": "4212809",
+      "registros": 4
+    }
+  ],
+  "decisao_crimes_contra_a_vida": {
+    "incluidos": false,
+    "justificativa": "Manter o recorte operacional da N2: integridade fisica/tortura (incluindo maus-tratos) e crimes sexuais. Crimes contra a vida ficam fora da base final; sua inclusao exige revisar a definicao pericial e a referencia do funil.",
+    "registros_sc_desde_2021": 475,
+    "registros_com_municipio_desde_2021": 458
+  },
+  "registros_sem_grupo_periciais": 12185,
+  "referencia_n2": {
+    "base_bruta": 597059,
+    "territorial": 595263,
+    "pericial": 237335,
+    "rotulado": 225150,
+    "criancas_idosos": 198764,
+    "denuncias_base_bruta": 91784,
+    "denuncias_territorial": 91489,
+    "denuncias_pericial": 81637,
+    "denuncias_rotulado": 76784,
+    "denuncias_criancas_idosos": 68484
+  },
+  "hash_base_anterior": "8e5fd15f837a37eb1900c5ab53377b6314a093b4154f3f5e329fd1ac565c4f16",
+  "inventario": [
+    {
+      "recurso": "disque100_2011",
+      "arquivo": "disque100-2011.parquet",
+      "sha256": "c3dd2a59d67a10659a45ca3e85887aee0db7893d381f363c494a234fb4c501b4",
+      "total_colunas_arquivo": 35,
+      "campos_resolvidos": {
+        "cenario_violacao": "cenario_local",
+        "data_cadastro": "data_atendimento",
+        "faixa_etaria_vitima": "vitima_faixa_etaria",
+        "genero_vitima": "vitima_sexo",
+        "grupo_vulneravel": "grupo_violacao",
+        "municipio": "vitima_cod_municipio",
+        "orientacao_sexual_vitima": "vitima_orientacao_sexual",
+        "relacao_vitima_suspeito": "relacao_suspeito",
+        "subgrupo_violacao": "sub_grupo_violacao",
+        "uf": "vitima_uf",
+        "violacao": "violacoes"
+      },
+      "campos_ausentes": [
+        "deficiencia_vitima",
+        "denuncia_emergencial",
+        "id_denuncia",
+        "motivacao",
+        "suspeito_preso",
+        "vitima_presa"
+      ]
+    },
+    {
+      "recurso": "disque100_2012",
+      "arquivo": "disque100-2012.parquet",
+      "sha256": "d1c6f40357222698e97c968e87d4f33e8fdb38f9d9a8f93d053cf43050a0a66f",
+      "total_colunas_arquivo": 35,
+      "campos_resolvidos": {
+        "cenario_violacao": "cenario_local",
+        "data_cadastro": "data_atendimento",
+        "faixa_etaria_vitima": "vitima_faixa_etaria",
+        "genero_vitima": "vitima_sexo",
+        "grupo_vulneravel": "grupo_violacao",
+        "municipio": "vitima_cod_municipio",
+        "orientacao_sexual_vitima": "vitima_orientacao_sexual",
+        "relacao_vitima_suspeito": "relacao_suspeito",
+        "subgrupo_violacao": "sub_grupo_violacao",
+        "uf": "vitima_uf",
+        "violacao": "violacoes"
+      },
+      "campos_ausentes": [
+        "deficiencia_vitima",
+        "denuncia_emergencial",
+        "id_denuncia",
+        "motivacao",
+        "suspeito_preso",
+        "vitima_presa"
+      ]
+    },
+    {
+      "recurso": "disque100_2013",
+      "arquivo": "disque100-2013.parquet",
+      "sha256": "627e891d6597781591e69ee56336bac2e7b6f0e33745161a4c49c3e63fdd3308",
+      "total_colunas_arquivo": 35,
+      "campos_resolvidos": {
+        "cenario_violacao": "cenario_local",
+        "data_cadastro": "data_atendimento",
+        "faixa_etaria_vitima": "vitima_faixa_etaria",
+        "genero_vitima": "vitima_sexo",
+        "grupo_vulneravel": "grupo_violacao",
+        "municipio": "vitima_cod_municipio",
+        "orientacao_sexual_vitima": "vitima_orientacao_sexual",
+        "relacao_vitima_suspeito": "relacao_suspeito",
+        "subgrupo_violacao": "sub_grupo_violacao",
+        "uf": "vitima_uf",
+        "violacao": "violacoes"
+      },
+      "campos_ausentes": [
+        "deficiencia_vitima",
+        "denuncia_emergencial",
+        "id_denuncia",
+        "motivacao",
+        "suspeito_preso",
+        "vitima_presa"
+      ]
+    },
+    {
+      "recurso": "disque100_2014",
+      "arquivo": "disque100-2014.parquet",
+      "sha256": "70457465c1cb923f2ab9a3f920fb89de031a7fd5fe949cfda438bae19083231a",
+      "total_colunas_arquivo": 35,
+      "campos_resolvidos": {
+        "cenario_violacao": "cenario_local",
+        "data_cadastro": "data_atendimento",
+        "faixa_etaria_vitima": "vitima_faixa_etaria",
+        "genero_vitima": "vitima_sexo",
+        "grupo_vulneravel": "grupo_violacao",
+        "municipio": "vitima_cod_municipio",
+        "orientacao_sexual_vitima": "vitima_orientacao_sexual",
+        "relacao_vitima_suspeito": "relacao_suspeito",
+        "subgrupo_violacao": "sub_grupo_violacao",
+        "uf": "vitima_uf",
+        "violacao": "violacoes"
+      },
+      "campos_ausentes": [
+        "deficiencia_vitima",
+        "denuncia_emergencial",
+        "id_denuncia",
+        "motivacao",
+        "suspeito_preso",
+        "vitima_presa"
+      ]
+    },
+    {
+      "recurso": "disque100_2015",
+      "arquivo": "disque100-2015.parquet",
+      "sha256": "8cac1ad7e0db81f0a40730ef7664389387c225aabff93b9ec96dcb6df3722e76",
+      "total_colunas_arquivo": 35,
+      "campos_resolvidos": {
+        "cenario_violacao": "cenario_local",
+        "data_cadastro": "data_atendimento",
+        "faixa_etaria_vitima": "vitima_faixa_etaria",
+        "genero_vitima": "vitima_sexo",
+        "grupo_vulneravel": "grupo_violacao",
+        "municipio": "vitima_cod_municipio",
+        "orientacao_sexual_vitima": "vitima_orientacao_sexual",
+        "relacao_vitima_suspeito": "relacao_suspeito",
+        "subgrupo_violacao": "sub_grupo_violacao",
+        "uf": "vitima_uf",
+        "violacao": "violacoes"
+      },
+      "campos_ausentes": [
+        "deficiencia_vitima",
+        "denuncia_emergencial",
+        "id_denuncia",
+        "motivacao",
+        "suspeito_preso",
+        "vitima_presa"
+      ]
+    },
+    {
+      "recurso": "disque100_2016",
+      "arquivo": "disque100-2016.parquet",
+      "sha256": "c53660f890ca144ae9faa34d85241d146e702039a2e30b43bd34db3b5709258b",
+      "total_colunas_arquivo": 35,
+      "campos_resolvidos": {
+        "cenario_violacao": "cenario_local",
+        "data_cadastro": "data_atendimento",
+        "faixa_etaria_vitima": "vitima_faixa_etaria",
+        "genero_vitima": "vitima_sexo",
+        "grupo_vulneravel": "grupo_violacao",
+        "municipio": "vitima_cod_municipio",
+        "orientacao_sexual_vitima": "vitima_orientacao_sexual",
+        "relacao_vitima_suspeito": "relacao_suspeito",
+        "subgrupo_violacao": "sub_grupo_violacao",
+        "uf": "vitima_uf",
+        "violacao": "violacoes"
+      },
+      "campos_ausentes": [
+        "deficiencia_vitima",
+        "denuncia_emergencial",
+        "id_denuncia",
+        "motivacao",
+        "suspeito_preso",
+        "vitima_presa"
+      ]
+    },
+    {
+      "recurso": "disque100_2017",
+      "arquivo": "disque100-2017.parquet",
+      "sha256": "89ee9cedde0370348f26ba625fe4e46ef2c99e29547682feb79bb6728c191ff2",
+      "total_colunas_arquivo": 35,
+      "campos_resolvidos": {
+        "cenario_violacao": "cenario_local",
+        "data_cadastro": "data_atendimento",
+        "faixa_etaria_vitima": "vitima_faixa_etaria",
+        "genero_vitima": "vitima_sexo",
+        "grupo_vulneravel": "grupo_violacao",
+        "municipio": "vitima_cod_municipio",
+        "orientacao_sexual_vitima": "vitima_orientacao_sexual",
+        "relacao_vitima_suspeito": "relacao_suspeito",
+        "subgrupo_violacao": "sub_grupo_violacao",
+        "uf": "vitima_uf",
+        "violacao": "violacoes"
+      },
+      "campos_ausentes": [
+        "deficiencia_vitima",
+        "denuncia_emergencial",
+        "id_denuncia",
+        "motivacao",
+        "suspeito_preso",
+        "vitima_presa"
+      ]
+    },
+    {
+      "recurso": "disque100_2018",
+      "arquivo": "disque100-2018.parquet",
+      "sha256": "3bbd24ec1da3a61eee139dd796ed3f92555b734f45f379dcac4873de166e1cad",
+      "total_colunas_arquivo": 35,
+      "campos_resolvidos": {
+        "cenario_violacao": "cenario_local",
+        "data_cadastro": "data_atendimento",
+        "faixa_etaria_vitima": "vitima_faixa_etaria",
+        "genero_vitima": "vitima_sexo",
+        "grupo_vulneravel": "grupo_violacao",
+        "municipio": "vitima_cod_municipio",
+        "orientacao_sexual_vitima": "vitima_orientacao_sexual",
+        "relacao_vitima_suspeito": "relacao_suspeito",
+        "subgrupo_violacao": "sub_grupo_violacao",
+        "uf": "vitima_uf",
+        "violacao": "violacoes"
+      },
+      "campos_ausentes": [
+        "deficiencia_vitima",
+        "denuncia_emergencial",
+        "id_denuncia",
+        "motivacao",
+        "suspeito_preso",
+        "vitima_presa"
+      ]
+    },
+    {
+      "recurso": "disque100_2019",
+      "arquivo": "disque100-2019.parquet",
+      "sha256": "9611e118a36706b576e4066ca86d67ced927733880420df6717c3126fc2a47e1",
+      "total_colunas_arquivo": 35,
+      "campos_resolvidos": {
+        "cenario_violacao": "cenario_local",
+        "data_cadastro": "data_atendimento",
+        "faixa_etaria_vitima": "vitima_faixa_etaria",
+        "genero_vitima": "vitima_sexo",
+        "grupo_vulneravel": "grupo_violacao",
+        "municipio": "vitima_cod_municipio",
+        "orientacao_sexual_vitima": "vitima_orientacao_sexual",
+        "relacao_vitima_suspeito": "relacao_suspeito",
+        "subgrupo_violacao": "sub_grupo_violacao",
+        "uf": "vitima_uf",
+        "violacao": "violacoes"
+      },
+      "campos_ausentes": [
+        "deficiencia_vitima",
+        "denuncia_emergencial",
+        "id_denuncia",
+        "motivacao",
+        "suspeito_preso",
+        "vitima_presa"
+      ]
+    },
+    {
+      "recurso": "disque100_primeiro_semestre_2020",
+      "arquivo": "disque100-primeiro-semestre-2020.parquet",
+      "sha256": "f85ae308da698cf717c0bc4d3e092bfd04ed28824a9c2b545bc208417bc4cac2",
+      "total_colunas_arquivo": 34,
+      "campos_resolvidos": {
+        "cenario_violacao": "Cenário_da_violação",
+        "data_cadastro": "Data_da_denúncia",
+        "deficiencia_vitima": "deficiencia_vitima",
+        "denuncia_emergencial": "Denúncia_Emergencial",
+        "faixa_etaria_vitima": "idade_vitima",
+        "genero_vitima": "Gênero_da_vítima",
+        "grupo_vulneravel": "Grupo_vulnerável",
+        "id_denuncia": "hash_par_vitima_suspeito",
+        "motivacao": "motivacoes",
+        "municipio": "Município",
+        "orientacao_sexual_vitima": "orientacao_sexual",
+        "relacao_vitima_suspeito": "Relação_Suspeito_x_Vítima",
+        "uf": "UF",
+        "violacao": "violacoes"
+      },
+      "campos_ausentes": [
+        "subgrupo_violacao",
+        "suspeito_preso",
+        "vitima_presa"
+      ]
+    },
+    {
+      "recurso": "disque100_primeiro_semestre_2021",
+      "arquivo": "disque100-primeiro-semestre-2021.parquet",
+      "sha256": "821ff763aee5f0d5d381e63594899eb54dcfad6a648eb480a227094f626bb35a",
+      "total_colunas_arquivo": 62,
+      "campos_resolvidos": {
+        "cenario_violacao": "Cenário da violação",
+        "data_cadastro": "Data de cadastro",
+        "deficiencia_vitima": "Deficiência da vítima",
+        "denuncia_emergencial": "Denúncia emergencial",
+        "faixa_etaria_vitima": "Faixa etária da vítima",
+        "genero_vitima": "Gênero da vítima",
+        "grupo_vulneravel": "Grupo vulnerável",
+        "id_denuncia": "hash",
+        "motivacao": "Motivação",
+        "municipio": "Município",
+        "orientacao_sexual_vitima": "Orientação sexual da vítima",
+        "relacao_vitima_suspeito": "Relação vítima-suspeito",
+        "suspeito_preso": "Suspeito preso",
+        "uf": "UF",
+        "violacao": "violacao",
+        "vitima_presa": "Vítima preso(a)"
+      },
+      "campos_ausentes": [
+        "subgrupo_violacao"
+      ]
+    },
+    {
+      "recurso": "disque100_primeiro_semestre_2022",
+      "arquivo": "disque100-primeiro-semestre-2022.parquet",
+      "sha256": "71e749949e17dec5fa59a8dc3460a1b11b0b1f2651da2226a94ec136eb078d52",
+      "total_colunas_arquivo": 62,
+      "campos_resolvidos": {
+        "cenario_violacao": "Cenário da violação",
+        "data_cadastro": "Data de cadastro",
+        "deficiencia_vitima": "Deficiência da vítima",
+        "denuncia_emergencial": "Denúncia emergencial",
+        "faixa_etaria_vitima": "Faixa etária da vítima",
+        "genero_vitima": "Gênero da vítima",
+        "grupo_vulneravel": "Grupo vulnerável",
+        "id_denuncia": "hash",
+        "motivacao": "Motivação",
+        "municipio": "Município",
+        "orientacao_sexual_vitima": "Orientação sexual da vítima",
+        "relacao_vitima_suspeito": "Relação vítima-suspeito",
+        "suspeito_preso": "Suspeito preso",
+        "uf": "UF",
+        "violacao": "violacao",
+        "vitima_presa": "Vítima preso(a)"
+      },
+      "campos_ausentes": [
+        "subgrupo_violacao"
+      ]
+    },
+    {
+      "recurso": "disque100_primeiro_semestre_2023",
+      "arquivo": "disque100-primeiro-semestre-2023.parquet",
+      "sha256": "ca4134dd9317fdd9250d24e4304defefd79529e7c9aa01d05fd31699f13a2178",
+      "total_colunas_arquivo": 62,
+      "campos_resolvidos": {
+        "cenario_violacao": "Cenário_da_violação",
+        "data_cadastro": "Data_de_cadastro",
+        "deficiencia_vitima": "Deficiência_da_vítima",
+        "denuncia_emergencial": "Denúncia_emergencial",
+        "faixa_etaria_vitima": "Faixa_etária_da_vítima",
+        "genero_vitima": "Gênero_da_vítima",
+        "id_denuncia": "hash",
+        "motivacao": "Motivação",
+        "municipio": "Município",
+        "orientacao_sexual_vitima": "Orientação_sexual_da_vítima",
+        "relacao_vitima_suspeito": "Relação_vítima_suspeito",
+        "suspeito_preso": "Suspeito_preso",
+        "uf": "UF",
+        "violacao": "violacao",
+        "vitima_presa": "Vítima_preso_a"
+      },
+      "campos_ausentes": [
+        "grupo_vulneravel",
+        "subgrupo_violacao"
+      ]
+    },
+    {
+      "recurso": "disque100_primeiro_semestre_2024",
+      "arquivo": "disque100-primeiro-semestre-2024.parquet",
+      "sha256": "6998d6d108b68fa2b064e8f83d58ee524a9945509511cf0c46d6c7af97b8e9d5",
+      "total_colunas_arquivo": 62,
+      "campos_resolvidos": {
+        "cenario_violacao": "Cenário_da_violação",
+        "data_cadastro": "Data_de_cadastro",
+        "deficiencia_vitima": "Deficiência_da_vítima",
+        "denuncia_emergencial": "Denúncia_emergencial",
+        "faixa_etaria_vitima": "Faixa_etária_da_vítima",
+        "genero_vitima": "Gênero_da_vítima",
+        "grupo_vulneravel": "Grupo_vulnerável",
+        "id_denuncia": "hash",
+        "motivacao": "Motivação",
+        "municipio": "Município",
+        "orientacao_sexual_vitima": "Orientação_sexual_da_vítima",
+        "relacao_vitima_suspeito": "Relação_vítima_suspeito",
+        "suspeito_preso": "Suspeito_preso",
+        "uf": "UF",
+        "violacao": "violacao",
+        "vitima_presa": "Vítima_preso_a"
+      },
+      "campos_ausentes": [
+        "subgrupo_violacao"
+      ]
+    },
+    {
+      "recurso": "disque100_primeiro_semestre_2025",
+      "arquivo": "disque100-primeiro-semestre-2025.parquet",
+      "sha256": "9d71cac15e1c1d2260eba7fa785037cadeafe3d1fc758be8489aaee11996b026",
+      "total_colunas_arquivo": 62,
+      "campos_resolvidos": {
+        "cenario_violacao": "Cenário_da_violação",
+        "data_cadastro": "Data_de_cadastro",
+        "deficiencia_vitima": "Deficiência_da_vítima",
+        "denuncia_emergencial": "Denúncia_emergencial",
+        "faixa_etaria_vitima": "Faixa_etária_da_vítima",
+        "genero_vitima": "Genero_da_vítima",
+        "grupo_vulneravel": "Grupo_vulnerável",
+        "id_denuncia": "hash",
+        "motivacao": "Motivação",
+        "municipio": "Município",
+        "orientacao_sexual_vitima": "Orientação_sexual_da_vítima",
+        "relacao_vitima_suspeito": "Relação_vítima_suspeito",
+        "suspeito_preso": "Suspeito_preso",
+        "uf": "UF",
+        "violacao": "violacao",
+        "vitima_presa": "Vítima_preso_a"
+      },
+      "campos_ausentes": [
+        "subgrupo_violacao"
+      ]
+    },
+    {
+      "recurso": "disque100_primeiro_semestre_2026",
+      "arquivo": "disque100-primeiro-semestre-2026.parquet",
+      "sha256": "9d0b9be1d972ae947bb80730df721fa7ad4894eaade56c6531008cbadbab75a4",
+      "total_colunas_arquivo": 62,
+      "campos_resolvidos": {
+        "cenario_violacao": "Cenário_da_violação",
+        "data_cadastro": "Data_de_cadastro",
+        "deficiencia_vitima": "Deficiência_da_vítima",
+        "denuncia_emergencial": "Denúncia_emergencial",
+        "faixa_etaria_vitima": "Faixa_etária_da_vítima",
+        "genero_vitima": "Gênero_da_vítima",
+        "grupo_vulneravel": "Grupo_vulnerável",
+        "id_denuncia": "hash",
+        "motivacao": "Motivação",
+        "municipio": "Município",
+        "orientacao_sexual_vitima": "Orientação_sexual_da_vítima",
+        "relacao_vitima_suspeito": "Relação_vítima_suspeito",
+        "suspeito_preso": "Suspeito_preso",
+        "uf": "UF",
+        "violacao": "violacao",
+        "vitima_presa": "Vítima_preso_a"
+      },
+      "campos_ausentes": [
+        "subgrupo_violacao"
+      ]
+    },
+    {
+      "recurso": "disque100_segundo_semestre_2020",
+      "arquivo": "disque100-segundo-semestre-2020.parquet",
+      "sha256": "714ec0086e733f7f25b3daf8a2f65eaa76b78f4850416529cc8d6d7c11a71411",
+      "total_colunas_arquivo": 62,
+      "campos_resolvidos": {
+        "cenario_violacao": "Cenário da violação",
+        "data_cadastro": "Data de cadastro",
+        "deficiencia_vitima": "Deficiência da vítima",
+        "denuncia_emergencial": "Denúncia emergencial",
+        "faixa_etaria_vitima": "Faixa etária da vítima",
+        "genero_vitima": "Gênero da vítima",
+        "grupo_vulneravel": "Grupo vulnerável",
+        "id_denuncia": "hash",
+        "motivacao": "Motivação",
+        "municipio": "Município",
+        "orientacao_sexual_vitima": "Orientação sexual da vítima",
+        "relacao_vitima_suspeito": "Relação vítima-suspeito",
+        "suspeito_preso": "Suspeito preso",
+        "uf": "UF",
+        "violacao": "violacao",
+        "vitima_presa": "Vítima preso(a)"
+      },
+      "campos_ausentes": [
+        "subgrupo_violacao"
+      ]
+    },
+    {
+      "recurso": "disque100_segundo_semestre_2021",
+      "arquivo": "disque100-segundo-semestre-2021.parquet",
+      "sha256": "48827859efcd4830b7e66638821383c08eeee49dc9d1407e9d64f435ff179e2e",
+      "total_colunas_arquivo": 62,
+      "campos_resolvidos": {
+        "cenario_violacao": "Cenário da violação",
+        "data_cadastro": "Data de cadastro",
+        "deficiencia_vitima": "Deficiência da vítima",
+        "denuncia_emergencial": "Denúncia emergencial",
+        "faixa_etaria_vitima": "Faixa etária da vítima",
+        "genero_vitima": "Gênero da vítima",
+        "grupo_vulneravel": "Grupo vulnerável",
+        "id_denuncia": "hash",
+        "motivacao": "Motivação",
+        "municipio": "Município",
+        "orientacao_sexual_vitima": "Orientação sexual da vítima",
+        "relacao_vitima_suspeito": "Relação vítima-suspeito",
+        "suspeito_preso": "Suspeito preso",
+        "uf": "UF",
+        "violacao": "violacao",
+        "vitima_presa": "Vítima preso(a)"
+      },
+      "campos_ausentes": [
+        "subgrupo_violacao"
+      ]
+    },
+    {
+      "recurso": "disque100_segundo_semestre_2022",
+      "arquivo": "disque100-segundo-semestre-2022.parquet",
+      "sha256": "e6427c70d50a3ebd6490b4a13906fb8cb50fcd5f8ce048f7155fbb432cca3d64",
+      "total_colunas_arquivo": 62,
+      "campos_resolvidos": {
+        "cenario_violacao": "Cenário_da_violação",
+        "data_cadastro": "Data_de_cadastro",
+        "deficiencia_vitima": "Deficiência_da_vítima",
+        "denuncia_emergencial": "Denúncia_emergencial",
+        "faixa_etaria_vitima": "Faixa_etária_da_vítima",
+        "genero_vitima": "Gênero_da_vítima",
+        "grupo_vulneravel": "Grupo_vulnerável",
+        "id_denuncia": "hash",
+        "motivacao": "Motivação",
+        "municipio": "Município",
+        "orientacao_sexual_vitima": "Orientação_sexual_da_vítima",
+        "relacao_vitima_suspeito": "Relação_vítima_suspeito",
+        "suspeito_preso": "Suspeito_preso",
+        "uf": "UF",
+        "violacao": "violacao",
+        "vitima_presa": "Vítima_preso_a"
+      },
+      "campos_ausentes": [
+        "subgrupo_violacao"
+      ]
+    },
+    {
+      "recurso": "disque100_segundo_semestre_2023",
+      "arquivo": "disque100-segundo-semestre-2023.parquet",
+      "sha256": "39afa797cd4520bbd5ebfb1ca7b52084c103bc853229822f5dbc5a2a69cd9bbf",
+      "total_colunas_arquivo": 62,
+      "campos_resolvidos": {
+        "cenario_violacao": "Cenário_da_violação",
+        "data_cadastro": "Data_de_cadastro",
+        "deficiencia_vitima": "Deficiência_da_vítima",
+        "denuncia_emergencial": "Denúncia_emergencial",
+        "faixa_etaria_vitima": "Faixa_etária_da_vítima",
+        "genero_vitima": "Gênero_da_vítima",
+        "grupo_vulneravel": "Grupo_vulnerável",
+        "id_denuncia": "hash",
+        "motivacao": "Motivação",
+        "municipio": "Município",
+        "orientacao_sexual_vitima": "Orientação_sexual_da_vítima",
+        "relacao_vitima_suspeito": "Relação_vítima_suspeito",
+        "suspeito_preso": "Suspeito_preso",
+        "uf": "UF",
+        "violacao": "violacao",
+        "vitima_presa": "Vítima_preso_a"
+      },
+      "campos_ausentes": [
+        "subgrupo_violacao"
+      ]
+    },
+    {
+      "recurso": "disque100_segundo_semestre_2024",
+      "arquivo": "disque100-segundo-semestre-2024.parquet",
+      "sha256": "1767a0bfb23005f869a6537ba503b53999f94ee4c3d2632cdd55825f77790c4e",
+      "total_colunas_arquivo": 62,
+      "campos_resolvidos": {
+        "cenario_violacao": "Cenário_da_violação",
+        "data_cadastro": "Data_de_cadastro",
+        "deficiencia_vitima": "Deficiência_da_vítima",
+        "denuncia_emergencial": "Denúncia_emergencial",
+        "faixa_etaria_vitima": "Faixa_etária_da_vítima",
+        "genero_vitima": "Sexo_da_vítima",
+        "grupo_vulneravel": "Grupo_vulnerável",
+        "id_denuncia": "hash",
+        "motivacao": "Motivação",
+        "municipio": "Município",
+        "orientacao_sexual_vitima": "Orientação_sexual_da_vítima",
+        "relacao_vitima_suspeito": "Relação_vítima_suspeito",
+        "suspeito_preso": "Suspeito_preso",
+        "uf": "UF",
+        "violacao": "violacao",
+        "vitima_presa": "Vítima_preso_a"
+      },
+      "campos_ausentes": [
+        "subgrupo_violacao"
+      ]
+    },
+    {
+      "recurso": "disque100_segundo_semestre_2025",
+      "arquivo": "disque100-segundo-semestre-2025.parquet",
+      "sha256": "c03fe07f14e5ee3473dc8f8a9739feec473dc34ca064b9e0cb78e2725debd852",
+      "total_colunas_arquivo": 62,
+      "campos_resolvidos": {
+        "cenario_violacao": "Cenário_da_violação",
+        "data_cadastro": "Data_de_cadastro",
+        "deficiencia_vitima": "Deficiência_da_vítima",
+        "denuncia_emergencial": "Denúncia_emergencial",
+        "faixa_etaria_vitima": "Faixa_etária_da_vítima",
+        "genero_vitima": "Gênero_da_vítima",
+        "grupo_vulneravel": "Grupo_vulnerável",
+        "id_denuncia": "hash",
+        "motivacao": "Motivação",
+        "municipio": "Município",
+        "orientacao_sexual_vitima": "Orientação_sexual_da_vítima",
+        "relacao_vitima_suspeito": "Relação_vítima_suspeito",
+        "suspeito_preso": "Suspeito_preso",
+        "uf": "UF",
+        "violacao": "violacao",
+        "vitima_presa": "Vítima_preso_a"
+      },
+      "campos_ausentes": [
+        "subgrupo_violacao"
+      ]
+    }
+  ],
+  "conciliacao_arquivos": [
+    {
+      "arquivo_origem": "disque100-2011.parquet",
+      "ano": 2011,
+      "semestre": 0,
+      "status": "conciliado",
+      "sha256": "c3dd2a59d67a10659a45ca3e85887aee0db7893d381f363c494a234fb4c501b4",
+      "sha256_referencia": "c3dd2a59d67a10659a45ca3e85887aee0db7893d381f363c494a234fb4c501b4",
+      "registros": 2697,
+      "denuncias": 0,
+      "penal": 1286,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-2012.parquet",
+      "ano": 2012,
+      "semestre": 0,
+      "status": "conciliado",
+      "sha256": "d1c6f40357222698e97c968e87d4f33e8fdb38f9d9a8f93d053cf43050a0a66f",
+      "sha256_referencia": "d1c6f40357222698e97c968e87d4f33e8fdb38f9d9a8f93d053cf43050a0a66f",
+      "registros": 10492,
+      "denuncias": 0,
+      "penal": 6579,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-2013.parquet",
+      "ano": 2013,
+      "semestre": 0,
+      "status": "conciliado",
+      "sha256": "627e891d6597781591e69ee56336bac2e7b6f0e33745161a4c49c3e63fdd3308",
+      "sha256_referencia": "627e891d6597781591e69ee56336bac2e7b6f0e33745161a4c49c3e63fdd3308",
+      "registros": 14106,
+      "denuncias": 0,
+      "penal": 6263,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-2014.parquet",
+      "ano": 2014,
+      "semestre": 0,
+      "status": "conciliado",
+      "sha256": "70457465c1cb923f2ab9a3f920fb89de031a7fd5fe949cfda438bae19083231a",
+      "sha256_referencia": "70457465c1cb923f2ab9a3f920fb89de031a7fd5fe949cfda438bae19083231a",
+      "registros": 11601,
+      "denuncias": 0,
+      "penal": 5066,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-2015.parquet",
+      "ano": 2015,
+      "semestre": 0,
+      "status": "conciliado",
+      "sha256": "8cac1ad7e0db81f0a40730ef7664389387c225aabff93b9ec96dcb6df3722e76",
+      "sha256_referencia": "8cac1ad7e0db81f0a40730ef7664389387c225aabff93b9ec96dcb6df3722e76",
+      "registros": 9803,
+      "denuncias": 0,
+      "penal": 4054,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-2016.parquet",
+      "ano": 2016,
+      "semestre": 0,
+      "status": "conciliado",
+      "sha256": "c53660f890ca144ae9faa34d85241d146e702039a2e30b43bd34db3b5709258b",
+      "sha256_referencia": "c53660f890ca144ae9faa34d85241d146e702039a2e30b43bd34db3b5709258b",
+      "registros": 9404,
+      "denuncias": 0,
+      "penal": 3947,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-2017.parquet",
+      "ano": 2017,
+      "semestre": 0,
+      "status": "conciliado",
+      "sha256": "89ee9cedde0370348f26ba625fe4e46ef2c99e29547682feb79bb6728c191ff2",
+      "sha256_referencia": "89ee9cedde0370348f26ba625fe4e46ef2c99e29547682feb79bb6728c191ff2",
+      "registros": 10118,
+      "denuncias": 0,
+      "penal": 4144,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-2018.parquet",
+      "ano": 2018,
+      "semestre": 0,
+      "status": "conciliado",
+      "sha256": "3bbd24ec1da3a61eee139dd796ed3f92555b734f45f379dcac4873de166e1cad",
+      "sha256_referencia": "3bbd24ec1da3a61eee139dd796ed3f92555b734f45f379dcac4873de166e1cad",
+      "registros": 9827,
+      "denuncias": 0,
+      "penal": 3774,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-2019.parquet",
+      "ano": 2019,
+      "semestre": 0,
+      "status": "conciliado",
+      "sha256": "9611e118a36706b576e4066ca86d67ced927733880420df6717c3126fc2a47e1",
+      "sha256_referencia": "9611e118a36706b576e4066ca86d67ced927733880420df6717c3126fc2a47e1",
+      "registros": 11432,
+      "denuncias": 0,
+      "penal": 6994,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2020.parquet",
+      "ano": 2020,
+      "semestre": 1,
+      "status": "conciliado",
+      "sha256": "f85ae308da698cf717c0bc4d3e092bfd04ed28824a9c2b545bc208417bc4cac2",
+      "sha256_referencia": "f85ae308da698cf717c0bc4d3e092bfd04ed28824a9c2b545bc208417bc4cac2",
+      "registros": 4547,
+      "denuncias": 0,
+      "penal": 4385,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2020.parquet",
+      "ano": 2020,
+      "semestre": 2,
+      "status": "conciliado",
+      "sha256": "714ec0086e733f7f25b3daf8a2f65eaa76b78f4850416529cc8d6d7c11a71411",
+      "sha256_referencia": "714ec0086e733f7f25b3daf8a2f65eaa76b78f4850416529cc8d6d7c11a71411",
+      "registros": 7943,
+      "denuncias": 3474,
+      "penal": 5758,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2021.parquet",
+      "ano": 2021,
+      "semestre": 1,
+      "status": "conciliado",
+      "sha256": "821ff763aee5f0d5d381e63594899eb54dcfad6a648eb480a227094f626bb35a",
+      "sha256_referencia": "821ff763aee5f0d5d381e63594899eb54dcfad6a648eb480a227094f626bb35a",
+      "registros": 13737,
+      "denuncias": 3559,
+      "penal": 9744,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2021.parquet",
+      "ano": 2021,
+      "semestre": 2,
+      "status": "conciliado",
+      "sha256": "48827859efcd4830b7e66638821383c08eeee49dc9d1407e9d64f435ff179e2e",
+      "sha256_referencia": "48827859efcd4830b7e66638821383c08eeee49dc9d1407e9d64f435ff179e2e",
+      "registros": 14339,
+      "denuncias": 3226,
+      "penal": 10106,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2022.parquet",
+      "ano": 2022,
+      "semestre": 1,
+      "status": "conciliado",
+      "sha256": "71e749949e17dec5fa59a8dc3460a1b11b0b1f2651da2226a94ec136eb078d52",
+      "sha256_referencia": "71e749949e17dec5fa59a8dc3460a1b11b0b1f2651da2226a94ec136eb078d52",
+      "registros": 24140,
+      "denuncias": 4907,
+      "penal": 16192,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2022.parquet",
+      "ano": 2022,
+      "semestre": 2,
+      "status": "conciliado",
+      "sha256": "e6427c70d50a3ebd6490b4a13906fb8cb50fcd5f8ce048f7155fbb432cca3d64",
+      "sha256_referencia": "e6427c70d50a3ebd6490b4a13906fb8cb50fcd5f8ce048f7155fbb432cca3d64",
+      "registros": 31252,
+      "denuncias": 5332,
+      "penal": 20930,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2023.parquet",
+      "ano": 2023,
+      "semestre": 1,
+      "status": "conciliado",
+      "sha256": "ca4134dd9317fdd9250d24e4304defefd79529e7c9aa01d05fd31699f13a2178",
+      "sha256_referencia": "ca4134dd9317fdd9250d24e4304defefd79529e7c9aa01d05fd31699f13a2178",
+      "registros": 49097,
+      "denuncias": 7638,
+      "penal": 31993,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2023.parquet",
+      "ano": 2023,
+      "semestre": 2,
+      "status": "conciliado",
+      "sha256": "39afa797cd4520bbd5ebfb1ca7b52084c103bc853229822f5dbc5a2a69cd9bbf",
+      "sha256_referencia": "39afa797cd4520bbd5ebfb1ca7b52084c103bc853229822f5dbc5a2a69cd9bbf",
+      "registros": 53968,
+      "denuncias": 8466,
+      "penal": 34066,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2024.parquet",
+      "ano": 2024,
+      "semestre": 1,
+      "status": "conciliado",
+      "sha256": "6998d6d108b68fa2b064e8f83d58ee524a9945509511cf0c46d6c7af97b8e9d5",
+      "sha256_referencia": "6998d6d108b68fa2b064e8f83d58ee524a9945509511cf0c46d6c7af97b8e9d5",
+      "registros": 66962,
+      "denuncias": 10195,
+      "penal": 41291,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2024.parquet",
+      "ano": 2024,
+      "semestre": 2,
+      "status": "conciliado",
+      "sha256": "1767a0bfb23005f869a6537ba503b53999f94ee4c3d2632cdd55825f77790c4e",
+      "sha256_referencia": "1767a0bfb23005f869a6537ba503b53999f94ee4c3d2632cdd55825f77790c4e",
+      "registros": 76116,
+      "denuncias": 11134,
+      "penal": 47730,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2025.parquet",
+      "ano": 2025,
+      "semestre": 1,
+      "status": "conciliado",
+      "sha256": "9d71cac15e1c1d2260eba7fa785037cadeafe3d1fc758be8489aaee11996b026",
+      "sha256_referencia": "9d71cac15e1c1d2260eba7fa785037cadeafe3d1fc758be8489aaee11996b026",
+      "registros": 82832,
+      "denuncias": 11927,
+      "penal": 51603,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2025.parquet",
+      "ano": 2025,
+      "semestre": 2,
+      "status": "conciliado",
+      "sha256": "c03fe07f14e5ee3473dc8f8a9739feec473dc34ca064b9e0cb78e2725debd852",
+      "sha256_referencia": "c03fe07f14e5ee3473dc8f8a9739feec473dc34ca064b9e0cb78e2725debd852",
+      "registros": 88766,
+      "denuncias": 12260,
+      "penal": 55535,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2026.parquet",
+      "ano": 2026,
+      "semestre": 1,
+      "status": "conciliado",
+      "sha256": "9d0b9be1d972ae947bb80730df721fa7ad4894eaade56c6531008cbadbab75a4",
+      "sha256_referencia": "9d0b9be1d972ae947bb80730df721fa7ad4894eaade56c6531008cbadbab75a4",
+      "registros": 95850,
+      "denuncias": 13140,
+      "penal": 57697,
+      "diferenca_registros": 0,
+      "diferenca_denuncias": 0,
+      "diferenca_penal": 0
+    }
+  ]
+}

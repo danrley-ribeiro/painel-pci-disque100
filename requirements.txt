@@ -1,0 +1,38 @@
+# Dados (scripts, painel e notebook)
+pandas>=2.0.0,<4.0.0
+polars>=1.0.0,<2.0.0
+pyarrow>=15.0.0,<26.0.0
+duckdb>=1.0.0,<2.0.0
+# o DuckDB precisa do pytz para devolver colunas TIMESTAMPTZ (tabelas meta.*)
+pytz>=2023.3
+
+# Geometria e rede viária do pipeline geo (pipeline/fontes/geo)
+shapely>=2.0.0,<3.0.0
+scipy>=1.11.0,<2.0.0
+
+# Coleta: download do Disque 100 e raspagem das unidades da PCI-SC
+requests>=2.31.0,<3.0.0
+beautifulsoup4>=4.12.0,<5.0.0
+rich>=13.0.0,<16.0.0
+
+# Modelagem (modelagem/): previsão de demanda pericial (#31), grupo vulnerável (#33) e cenários (#10)
+scikit-learn>=1.4.0,<2.0.0
+xgboost>=2.0.0,<4.0.0
+# binomial negativa da demanda municipal (#10)
+statsmodels>=0.14.0,<1.0.0
+
+# Gráficos e mapa
+plotly>=5.18.0,<8.0.0
+folium>=0.15.0,<1.0.0
+
+# Painel. `width="stretch"` em st.dataframe exige 1.45 ou superior.
+streamlit>=1.45.0,<2.0.0
+
+# Notebook. `kaleido` gera a versão PNG dos gráficos do Plotly, que é a que
+# aparece quando o notebook é aberto fora do Jupyter.
+jupyterlab>=4.0.0,<5.0.0
+ipykernel>=6.29.0,<7.0.0
+kaleido>=1.0.0
+# notebooks em formato .py (percent) <-> .ipynb, e execução para salvar as saídas
+jupytext>=1.16.0
+nbconvert>=7.0.0

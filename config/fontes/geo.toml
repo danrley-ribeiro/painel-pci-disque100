@@ -1,0 +1,140 @@
+# =============================================================================
+# Fonte GEO: municípios, malha territorial, malha viária e transportes de SC
+# =============================================================================
+# Issue #43. Gera a dimensão única de municípios (chave: código IBGE de 7
+# dígitos) que todas as outras fontes usam para se cruzar, mais as camadas de
+# rodovias, ferrovias e pontos de transporte e a acessibilidade às unidades da
+# Polícia Científica (PCI-SC).
+
+[fonte]
+nome = "geo"
+esquema = "geo"           # esquema da base DuckDB compartilhada
+descricao = "Municípios, malha territorial, malha viária e transportes de SC"
+responsaveis = ["Jiliard", "Danrley"]
+# periodicidade dos recursos que não declaram a sua
+periodicidade_padrao = "semanal"
+
+# -----------------------------------------------------------------------------
+# Recursos coletados. `periodicidade` diz de quanto em quanto tempo a fonte é
+# consultada: enquanto a última coleta estiver dentro do prazo, o pipeline
+# reaproveita o bronze e não chama a fonte. Os nomes válidos (diaria, semanal,
+# mensal...) ficam em config/pipeline.toml [atualizacao.periodicidades], comuns
+# a todas as fontes. Para um prazo fora da lista: `ttl_horas = <número>`.
+# Mudou o conteúdo (hash diferente), as camadas seguintes são refeitas.
+# -----------------------------------------------------------------------------
+[recursos.ibge_municipios]
+descricao = "Lista de municípios de SC com a hierarquia regional (API de Localidades v1)"
+periodicidade = "mensal"
+
+[recursos.ibge_malha_minima]
+descricao = "Polígonos dos municípios, qualidade mínima (para o painel)"
+periodicidade = "trimestral"
+qualidade = "minima"
+
+[recursos.ibge_malha_analise]
+descricao = "Polígonos dos municípios, qualidade intermediária (para os cálculos)"
+periodicidade = "trimestral"
+qualidade = "intermediaria"
+
+[recursos.ibge_malha_metadados]
+descricao = "Centroide oficial e área de cada município (API de Malhas v4)"
+periodicidade = "trimestral"
+
+[recursos.ibge_censo_2022]
+descricao = "População residente, área e densidade do Censo 2022 (SIDRA, tabela 4714)"
+periodicidade = "semestral"
+tabela = 4714
+variaveis = [93, 6318, 614]
+periodo = 2022
+
+[recursos.osm_sedes]
+descricao = "Ponto da sede de cada município (OpenStreetMap, admin_centre)"
+periodicidade = "semanal"
+
+[recursos.osm_rodovias]
+descricao = "Rodovias principais (OpenStreetMap)"
+periodicidade = "semanal"
+# classes da hierarquia viária do OSM que entram na rede
+classes = [
+  "motorway", "motorway_link",
+  "trunk", "trunk_link",
+  "primary", "primary_link",
+  "secondary", "secondary_link",
+]
+
+[recursos.osm_ferrovias]
+descricao = "Ferrovias em operação, desativadas e abandonadas (OpenStreetMap)"
+periodicidade = "mensal"
+
+[recursos.osm_transportes]
+descricao = "Aeródromos, rodoviárias, terminais de balsa e portos (OpenStreetMap)"
+periodicidade = "semanal"
+
+[recursos.pci_unidades]
+descricao = "Unidades da Polícia Científica levantadas pela dupla Manuela e Vinicius"
+# fonte local: o arquivo é da outra dupla; aqui só é lido e conferido
+arquivo = "data/processed/unidades_policia_cientifica_sc.json"
+periodicidade = "a_cada_execucao"
+
+# -----------------------------------------------------------------------------
+# Overpass (OpenStreetMap). Os servidores públicos ficam sobrecarregados com
+# frequência; o cliente tenta o próximo espelho quando um falha.
+# -----------------------------------------------------------------------------
+[overpass]
+espelhos = [
+  "https://overpass-api.de/api/interpreter",
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+]
+timeout_consulta_s = 240
+area = 'area["ISO3166-2"="BR-SC"]'
+
+# -----------------------------------------------------------------------------
+# Regras de negócio e de qualidade
+# -----------------------------------------------------------------------------
+[municipios]
+quantidade_esperada = 295
+# Nomes antigos ou grafias alternativas que aparecem nas outras fontes.
+# Chave: código IBGE; valor: lista de apelidos. Só entra aqui o que foi
+# conferido contra a lista oficial (ver notebook 03, seção de apelidos).
+[municipios.apelidos]
+"4212809" = ["Piçarras"]                    # Balneário Piçarras (Disque 100, 455 registros)
+"4213906" = ["Presidente Castelo Branco"]   # IBGE grafa "Castello" (Disque 100, 19 registros)
+"4209300" = ["Lajes"]                       # grafia antiga de Lages (Disque 100, 3 registros)
+
+[limites]
+# Retângulo envolvente de SC (API de Malhas do IBGE, metadados da UF 42) com
+# folga. Ponto fora disso é erro de coordenada (lat/lon trocadas, sinal errado).
+lon_min = -54.0
+lon_max = -48.2
+lat_min = -29.5
+lat_max = -25.8
+# extensão mínima da rede coletada; menos que isso indica resposta truncada
+km_minimo_rodovias = 8000.0
+
+[centroides]
+# distância máxima aceitável entre o centroide calculado e o oficial do IBGE
+tolerancia_km = 2.0
+
+[acessibilidade]
+# Faixas de distância até a unidade pericial. Valem tanto para linha reta
+# quanto para distância rodoviária. Não são isócronas: não falar em tempo.
+faixa_proxima_km = 25.0
+faixa_intermediaria_km = 50.0
+faixa_proxima = "Até 25 km da unidade pericial"
+faixa_intermediaria = "De 25 a 50 km da unidade pericial"
+faixa_distante = "Acima de 50 km da unidade pericial"
+# acima disto, o trecho de acesso entre o ponto e a rede é sinalizado
+alerta_acesso_km = 5.0
+# abaixo desta linha reta (unidade na própria cidade) a sinuosidade não tem
+# sentido (0,4 km de reta e 1,4 km de rua dão 3,5) e fica nula
+sinuosidade_reta_minima_km = 2.0
+# A unidade pericial precisa cair dentro do polígono do município declarado;
+# fora dele, aceita-se uma folga (unidade na divisa).
+folga_unidade_km = 1.0
+
+[exportacao]
+# tolerância de simplificação (graus) do traçado das rodovias que vai para o painel
+simplificar_graus = 0.003
+# só estas classes entram no mapa do painel (as demais ficam na base)
+classes_painel = ["motorway", "trunk", "primary"]

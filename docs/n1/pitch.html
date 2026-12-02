@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de Inteligência Pericial • Disque 100 em Santa Catarina</title>
+
+  <!-- Tailwind CSS e Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap');
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .flat-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 28px;
+      box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+      word-wrap: break-word;
+    }
+
+    .nota {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #64748b;
+    }
+
+    .slide-section {
+      display: none;
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+
+    .slide-section.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-blue-600 selection:text-white antialiased bg-slate-50">
+
+  <header class="w-full border-b border-slate-200 bg-white/90 backdrop-blur px-6 sm:px-12 py-4 flex items-center justify-between">
+    <div></div>
+    <div class="flex items-center space-x-5">
+      <span class="font-mono text-lg font-bold text-blue-600 tracking-wider">
+        <span id="currentSlideIndicator">01</span> / 15
+      </span>
+      <div class="flex items-center bg-slate-100 border border-slate-200 rounded-xl p-1">
+        <button onclick="prevSlide()" class="p-2 hover:bg-white text-slate-700 hover:text-slate-950 rounded-lg transition shadow-sm" title="Anterior">
+          <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+        <button onclick="nextSlide()" class="p-2 hover:bg-white text-slate-700 hover:text-slate-950 rounded-lg transition shadow-sm" title="Próximo">
+          <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <button onclick="toggleFullScreen()" class="text-slate-500 hover:text-slate-950 p-2 rounded-xl hover:bg-slate-100 transition" title="Tela cheia">
+        <i data-lucide="maximize-2" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="w-full bg-slate-200 h-2">
+    <div id="slideProgressBar" class="h-full bg-blue-600 transition-all duration-300 w-[6.67%]"></div>
+  </div>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-6 sm:px-12 py-10 flex items-center justify-center">
+
+    <section id="slide-1" class="slide-section active flex-col justify-center w-full space-y-10">
+      <div class="space-y-4">
+        <span class="text-base font-bold uppercase tracking-widest text-blue-600">Grupo 03 • Ciência de Dados • UFSC</span>
+        <h1 class="text-6xl sm:text-7xl lg:text-8xl font-display font-extrabold text-slate-950 tracking-tight leading-none max-w-5xl">
+          Dashboard de Inteligência Pericial
+        </h1>
+        <p class="text-xl sm:text-2xl text-slate-600 max-w-3xl leading-relaxed">
+          Suporte à decisão logística para a Polícia Científica de Santa Catarina,
+          a partir dos microdados abertos do Disque 100.
+        </p>
+      </div>
+
+      <div class="flat-card p-6 sm:p-8 space-y-2 max-w-3xl">
+        <div class="text-sm font-bold uppercase tracking-widest text-slate-400">Base auditada</div>
+        <div class="text-2xl sm:text-3xl font-display font-bold text-slate-900">2021 a 2026</div>
+        <p class="nota">
+          A base completa vai de 2011 a 2026. O recorte de 2021 em diante não é arbitrário:
+          é exatamente o período em que os microdados trazem o identificador da denúncia,
+          o único em que o número de denúncias pode ser apurado. 2026 tem apenas o primeiro semestre.
+        </p>
+      </div>
+    </section>
+
+    <section id="slide-2" class="slide-section flex-col justify-center w-full space-y-8">
+      <div class="space-y-3">
+        <span class="text-base font-bold uppercase tracking-widest text-blue-600">Metodologia</span>
+        <h2 class="text-5xl sm:text-6xl font-display font-extrabold text-slate-950">
+          Etapas do projeto
+        </h2>
+        <p class="text-xl text-slate-600 max-w-3xl leading-relaxed">
+          Ciclo de seis fases, em que cada volta refina a pergunta, os dados e a solução.
+          Nesta entrega, o que já foi feito em cada fase:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="flat-card p-6 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold uppercase tracking-widest text-blue-600">Fase 1</span>
+            <span class="text-xs font-bold px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700">Feito</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-display font-bold text-slate-950">Entendimento do negócio</h3>
+          <p class="text-base text-slate-600 leading-relaxed">
+            Onde a Polícia Científica precisa de reforço pericial, medido de forma proporcional.
+          </p>
+        </div>
+        <div class="flat-card p-6 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold uppercase tracking-widest text-blue-600">Fase 2</span>
+            <span class="text-xs font-bold px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700">Feito</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-display font-bold text-slate-950">Entendimento dos dados</h3>
+          <p class="text-base text-slate-600 leading-relaxed">
+            22 arquivos do Disque 100, três eras de esquema e a diferença entre registro e denúncia.
+          </p>
+        </div>
+        <div class="flat-card p-6 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold uppercase tracking-widest text-blue-600">Fase 3</span>
+            <span class="text-xs font-bold px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700">Feito</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-display font-bold text-slate-950">Preparação dos dados</h3>
+          <p class="text-base text-slate-600 leading-relaxed">
+            Triagem penal e social, base em DuckDB, malha do IBGE e distância até as 30 unidades.
+          </p>
+        </div>
+        <div class="flat-card p-6 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold uppercase tracking-widest text-blue-600">Fase 4</span>
+            <span class="text-xs font-bold px-2 py-1 rounded-lg bg-amber-50 text-amber-700">Inicial</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-display font-bold text-slate-950">Modelagem</h3>
+          <p class="text-base text-slate-600 leading-relaxed">
+            Indicadores proporcionais por município, com piso populacional para taxas estáveis.
+          </p>
+        </div>
+        <div class="flat-card p-6 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold uppercase tracking-widest text-blue-600">Fase 5</span>
+            <span class="text-xs font-bold px-2 py-1 rounded-lg bg-amber-50 text-amber-700">Parcial</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-display font-bold text-slate-950">Avaliação</h3>
+          <p class="text-base text-slate-600 leading-relaxed">
+            Reconciliação com o balanço oficial do MDHC e auditoria de cada arquivo.
+          </p>
+        </div>
+        <div class="flat-card p-6 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold uppercase tracking-widest text-blue-600">Fase 6</span>
+            <span class="text-xs font-bold px-2 py-1 rounded-lg bg-blue-50 text-blue-700">Protótipo</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-display font-bold text-slate-950">Implantação</h3>
+          <p class="text-base text-slate-600 leading-relaxed">
+            Painel Streamlit e mapa interativo como prova de conceito.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-3" class="slide-section flex-col justify-center w-full space-y-8">
+      <div class="space-y-3">
+        <span class="text-base font-bold uppercase tracking-widest text-rose-600">Fase 1 • Entendimento do negócio</span>
+        <h2 class="text-5xl sm:text-6xl font-display font-extrabold text-slate-950">
+          Decisão logística sem dados centralizados
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flat-card p-8 space-y-4">
+          <i data-lucide="compass" class="w-10 h-10 text-rose-600"></i>
+          <h3 class="text-3xl sm:text-4xl font-display font-bold text-slate-950">Alocação empírica</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Efetivo e recursos periciais distribuídos por percepção ou pelo volume bruto dos
+            grandes centros, sem medida proporcional de demanda.
+          </p>
+        </div>
+        <div class="flat-card p-8 space-y-4">
+          <i data-lucide="layers" class="w-10 h-10 text-rose-600"></i>
+          <h3 class="text-3xl sm:text-4xl font-display font-bold text-slate-950">Fontes isoladas</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Microdados do Disque 100, Censo do IBGE e localização das unidades periciais
+            presos em relatórios estáticos, sem cruzamento territorial.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-4" class="slide-section flex-col justify-center w-full space-y-8">
+      <div class="space-y-3">
+        <span class="text-base font-bold uppercase tracking-widest text-rose-600">Fase 2 • Entendimento dos dados</span>
+        <h2 class="text-5xl sm:text-6xl font-display font-extrabold text-slate-950">
+          A distorção dos números absolutos
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flat-card p-6 sm:p-8 space-y-3">
+          <div class="text-sm sm:text-base font-bold uppercase tracking-widest text-slate-400">Base 2021 a 2026</div>
+          <div class="text-5xl sm:text-6xl font-display font-black text-slate-900">91.784</div>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Denúncias únicas nos 295 municípios de Santa Catarina, equivalentes a
+            <strong>597.059 registros de violação</strong>.
+          </p>
+          <p class="nota">
+            Cada linha dos microdados é uma combinação de violação, vítima e suspeito, não uma
+            denúncia. Contar linhas como denúncias multiplica o volume por 6,5.
+          </p>
+        </div>
+
+        <div class="flat-card p-6 sm:p-8 space-y-3">
+          <div class="text-sm sm:text-base font-bold uppercase tracking-widest text-blue-600">Volume bruto</div>
+          <div class="text-4xl sm:text-5xl font-display font-black text-blue-600 tracking-tight">Litoral</div>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Florianópolis, Joinville e Blumenau lideram em quantidade, puxadas pelo tamanho
+            da população, não pela severidade relativa.
+          </p>
+        </div>
+
+        <div class="flat-card p-6 sm:p-8 space-y-3 border-rose-200 bg-rose-50/30">
+          <div class="text-sm sm:text-base font-bold uppercase tracking-widest text-rose-600">Per capita</div>
+          <div class="text-4xl sm:text-5xl font-display font-black text-rose-600 tracking-tight">2,1x</div>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            A taxa anual por 10 mil habitantes do município mais exposto chega a
+            <strong>2,1 vezes a média do estado</strong>, e o topo não é uma capital.
+          </p>
+          <p class="nota">
+            Razão calculada entre municípios acima de 20 mil habitantes. Sem esse piso, o topo é
+            ocupado por municípios de poucos milhares de habitantes, cuja taxa oscila em ordens
+            de magnitude a cada denúncia.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-5" class="slide-section flex-col justify-center w-full space-y-8">
+      <div class="space-y-3">
+        <span class="text-base font-bold uppercase tracking-widest text-rose-600">Fase 2 • Entendimento dos dados</span>
+        <h2 class="text-5xl sm:text-6xl font-display font-extrabold text-slate-950">
+          Distância pericial e a janela da prova
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flat-card p-6 sm:p-8 space-y-3 border-rose-200">
+          <div class="text-sm sm:text-base font-bold uppercase tracking-widest text-rose-600">Municípios distantes</div>
+          <div class="text-5xl sm:text-6xl font-display font-black text-rose-600">11</div>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Municípios a mais de <strong>50 km em linha reta</strong> da unidade da Polícia
+            Científica mais próxima, somando 77.684 habitantes.
+          </p>
+        </div>
+
+        <div class="flat-card p-6 sm:p-8 space-y-3">
+          <div class="text-sm sm:text-base font-bold uppercase tracking-widest text-amber-600">Distância máxima</div>
+          <div class="text-5xl sm:text-6xl font-display font-black text-slate-900 tracking-tight">64,7 km</div>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Santa Terezinha é o município mais distante do estado. A mediana estadual é de
+            26,1 km.
+          </p>
+          <p class="nota">
+            Distância geodésica, medida em linha reta por haversine. Não é distância rodoviária:
+            em relevo de serra o percurso por estrada chega a uma vez e meia esse valor. O
+            projeto não dispõe de modelo de tempo de deslocamento.
+          </p>
+        </div>
+
+        <div class="flat-card p-6 sm:p-8 space-y-3 border-amber-200 bg-amber-50/30">
+          <div class="text-sm sm:text-base font-bold uppercase tracking-widest text-amber-600">Janela da prova</div>
+          <div class="text-5xl sm:text-6xl font-display font-black text-amber-600">72h</div>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Prazo de referência clínica para coleta de vestígios biológicos em crimes sexuais.
+          </p>
+          <p class="nota">
+            Parâmetro da literatura forense, externo a esta base. Não é medido pelo projeto.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-6" class="slide-section flex-col justify-center w-full space-y-8">
+      <div class="space-y-3">
+        <span class="text-base font-bold uppercase tracking-widest text-blue-600">Fase 1 • Objetivo da solução</span>
+        <h2 class="text-5xl sm:text-6xl font-display font-extrabold text-slate-950">
+          Painel central de decisão logística
+        </h2>
+        <p class="text-xl text-slate-600 max-w-3xl leading-relaxed">
+          Ambiente visual unificado que conecta indicadores de violência, mapa municipal e
+          distância até a perícia, com a unidade de medida declarada em cada número.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flat-card p-6 sm:p-8 space-y-3">
+          <i data-lucide="filter" class="w-9 h-9 text-blue-600"></i>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Mapeamento</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Filtros por período, grupo vulnerável, natureza da ocorrência e região, aplicados
+            simultaneamente aos 295 municípios e ao mapa.
+          </p>
+        </div>
+        <div class="flat-card p-6 sm:p-8 space-y-3">
+          <i data-lucide="route" class="w-9 h-9 text-blue-600"></i>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Apoio direto</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Categoria penal, grau do indício e órgão de encaminhamento sugerido por recorte,
+            para orientar o envio de peritos e unidades móveis.
+          </p>
+        </div>
+        <div class="flat-card p-6 sm:p-8 space-y-3">
+          <i data-lucide="sliders-horizontal" class="w-9 h-9 text-blue-600"></i>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Simulação</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Faixas de distância e piso populacional ajustáveis, para avaliar impacto territorial
+            antes de propor novos postos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-7" class="slide-section flex-col justify-center w-full space-y-8">
+      <div class="space-y-3">
+        <span class="text-base font-bold uppercase tracking-widest text-blue-600">Fase 3 • Preparação dos dados</span>
+        <h2 class="text-5xl sm:text-6xl font-display font-extrabold text-slate-950">
+          Georreferenciação e inteligência espacial
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flat-card p-6 sm:p-8 space-y-3">
+          <i data-lucide="map" class="w-9 h-9 text-blue-600"></i>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Malha vetorial</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Limites oficiais dos 295 municípios e das 7 regiões intermediárias, da API de Malhas
+            do IBGE, versionados no projeto para funcionar sem rede.
+          </p>
+        </div>
+        <div class="flat-card p-6 sm:p-8 space-y-3">
+          <i data-lucide="circle-dot" class="w-9 h-9 text-blue-600"></i>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Faixas de distância</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Três faixas até a unidade pericial mais próxima: até 25 km, de 25 a 50 km e acima de
+            50 km, para as 30 unidades da Polícia Científica.
+          </p>
+          <p class="nota">
+            São faixas de distância em linha reta, não isócronas: o nome de cada faixa não
+            afirma tempo de deslocamento.
+          </p>
+        </div>
+        <div class="flat-card p-6 sm:p-8 space-y-3">
+          <i data-lucide="target" class="w-9 h-9 text-blue-600"></i>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Pontos de foco</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Destaque dos municípios de maior incidência proporcional no recorte ativo, com piso
+            populacional para conter taxas instáveis.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-8" class="slide-section flex-col justify-center w-full space-y-8">
+      <div class="space-y-3">
+        <span class="text-base font-bold uppercase tracking-widest text-slate-500">Fases 2 a 6 • Arquitetura</span>
+        <h2 class="text-5xl sm:text-6xl font-display font-extrabold text-slate-950">
+          Fluxo de dados
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flat-card p-8 space-y-3">
+          <div class="text-sm font-bold uppercase tracking-widest text-slate-400">Fase 2 • Entrada</div>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Dados brutos</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            22 arquivos de microdados do Disque 100, Censo 2022 do IBGE e coordenadas das
+            unidades periciais, raspadas do portal oficial.
+          </p>
+        </div>
+        <div class="flat-card p-8 space-y-3">
+          <div class="text-sm font-bold uppercase tracking-widest text-slate-400">Fase 3 • Processamento</div>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Pipeline Python</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Resolução das grafias de coluna das três eras de esquema, triagem penal por
+            taxonomia, contagem de denúncias distintas e matriz de distância geodésica.
+          </p>
+        </div>
+        <div class="flat-card p-8 space-y-3">
+          <div class="text-sm font-bold uppercase tracking-widest text-slate-400">Fase 3 • Saída</div>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Base analítica</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Modelagem dimensional em DuckDB e Parquet, com relatório de auditoria que traz
+            inventário por arquivo, cobertura por semestre e SHA-256 de cada artefato.
+          </p>
+        </div>
+        <div class="flat-card p-8 space-y-3">
+          <div class="text-sm font-bold uppercase tracking-widest text-slate-400">Fase 6 • Uso</div>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Escala pericial</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Painel Streamlit e mapas interativos para decisão sobre posicionamento de peritos e
+            unidades móveis em Santa Catarina.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-9" class="slide-section flex-col justify-center w-full space-y-8">
+      <div class="space-y-3">
+        <span class="text-base font-bold uppercase tracking-widest text-blue-600">Fase 3 • Preparação dos dados</span>
+        <h2 class="text-5xl sm:text-6xl font-display font-extrabold text-slate-950">
+          Separação penal e assistencial
+        </h2>
+        <p class="text-lg text-slate-600 max-w-4xl leading-relaxed">
+          Proporções apuradas em registros de violação, de 2021 a 2026.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flat-card p-8 space-y-4 border-blue-200">
+          <div class="text-sm font-bold uppercase tracking-widest text-blue-600">Foco pericial</div>
+          <h3 class="text-3xl sm:text-4xl font-display font-bold text-slate-950">
+            Demanda penal: 63,1%
+          </h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            376.887 registros cujo relato corresponde a um tipo penal e que exigem apuração
+            policial, exame de corpo de delito ou coleta de vestígios.
+          </p>
+          <p class="nota">
+            Medida também no nível da denúncia: 63,2% das denúncias têm a maioria de suas
+            violações tipificadas, resultado coerente com a proporção apurada em registros.
+          </p>
+        </div>
+        <div class="flat-card p-8 space-y-4 border-orange-200">
+          <div class="text-sm font-bold uppercase tracking-widest text-orange-600">Foco social</div>
+          <h3 class="text-3xl sm:text-4xl font-display font-bold text-slate-950">
+            Demanda social: 36,9%
+          </h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            220.172 registros de vulnerabilidade socioeconômica, conflito familiar e negligência
+            sem dolo aparente, direcionados a CRAS, CREAS e Conselhos Tutelares.
+          </p>
+        </div>
+      </div>
+
+      <div class="flat-card p-6 space-y-2">
+        <p class="nota">
+          A triagem é automatizada por taxonomia de palavras-chave sobre o texto da violação
+          relatada, com fundamentação no Código Penal, no ECA, na Lei Henry Borel, no Estatuto da
+          Pessoa Idosa e na Lei Maria da Penha. Indica onde há indício a apurar; não é decisão
+          jurídica, não foi validada contra inquérito ou laudo, e sua precisão não foi medida.
+          A proporção penal não é comparável entre as eras de esquema dos microdados.
+        </p>
+      </div>
+    </section>
+
+    <section id="slide-10" class="slide-section flex-col justify-center w-full space-y-8">
+      <div class="space-y-3">
+        <span class="text-base font-bold uppercase tracking-widest text-slate-500">Viabilidade</span>
+        <h2 class="text-5xl sm:text-6xl font-display font-extrabold text-slate-950">
+          Cronograma estimado
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flat-card p-8 space-y-3">
+          <div class="text-sm font-bold uppercase tracking-widest text-blue-600">Etapa 1 • Fases 2 e 3</div>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Ingestão e carga</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Tratamento dos 597.059 registros de violação em DuckDB, com resolução das grafias de
+            coluna e identificação das denúncias distintas.
+          </p>
+        </div>
+        <div class="flat-card p-8 space-y-3">
+          <div class="text-sm font-bold uppercase tracking-widest text-blue-600">Etapa 2 • Fase 3</div>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Geoprocessamento</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Centroides dos 295 municípios a partir da malha do IBGE e matriz de distância
+            geodésica até as 30 unidades periciais.
+          </p>
+        </div>
+        <div class="flat-card p-8 space-y-3">
+          <div class="text-sm font-bold uppercase tracking-widest text-blue-600">Etapa 3 • Fase 6</div>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Painel Streamlit</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Seis visões integradas, mapa coroplético nativo com camadas de contexto e exportação
+            dos dados do recorte ativo.
+          </p>
+        </div>
+        <div class="flat-card p-8 space-y-3">
+          <div class="text-sm font-bold uppercase tracking-widest text-blue-600">Etapa 4 • Fase 5</div>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Validação</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Reconciliação contra o balanço oficial do MDHC, ajustes de usabilidade e entrega da
+            prova de conceito.
+          </p>
+        </div>
+      </div>
+
+      <p class="nota">
+        A Fase 4 (modelagem) desta versão se limita a indicadores proporcionais: taxa por
+        10 mil habitantes com piso populacional. Modelos estatísticos entram na próxima entrega.
+      </p>
+    </section>
+
+    <section id="slide-11" class="slide-section flex-col justify-center w-full space-y-8">
+      <div class="space-y-3">
+        <span class="text-base font-bold uppercase tracking-widest text-blue-600">Fase 6 • Implantação</span>
+        <h2 class="text-5xl sm:text-6xl font-display font-extrabold text-slate-950">
+          Entregas operacionais
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flat-card p-6 sm:p-8 space-y-3">
+          <i data-lucide="layout-dashboard" class="w-9 h-9 text-blue-600"></i>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Painel Streamlit</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Seis visões: território, grupos vulneráveis, natureza penal, capacidade forense,
+            tabela municipal e metodologia com auditoria.
+          </p>
+        </div>
+        <div class="flat-card p-6 sm:p-8 space-y-3">
+          <i data-lucide="map-pinned" class="w-9 h-9 text-blue-600"></i>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Mapa interativo</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Coroplético dos 295 municípios com eixos rodoviários, as 30 unidades periciais e os
+            pontos de foco do recorte ativo.
+          </p>
+        </div>
+        <div class="flat-card p-6 sm:p-8 space-y-3">
+          <i data-lucide="database" class="w-9 h-9 text-blue-600"></i>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Banco analítico</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Modelagem dimensional em DuckDB e Parquet, consultável em SQL, com relatório de
+            auditoria e hashes de integridade.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-12" class="slide-section flex-col justify-center w-full space-y-8">
+      <div class="space-y-3">
+        <span class="text-base font-bold uppercase tracking-widest text-blue-600">Capacidades técnicas</span>
+        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-slate-950">
+          Equipe e divisão de papéis
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="flat-card p-5 space-y-2">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 font-display font-bold flex items-center justify-center">MS</div>
+          <h3 class="font-display font-bold text-base text-slate-950">Manuela Schmitz</h3>
+          <p class="text-sm text-slate-600">Analista de Dados</p>
+        </div>
+        <div class="flat-card p-5 space-y-2">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 font-display font-bold flex items-center justify-center">OA</div>
+          <h3 class="font-display font-bold text-base text-slate-950">Olavo Ançay</h3>
+          <p class="text-sm text-slate-600">Analista de Geoprocessamento (GIS)</p>
+        </div>
+        <div class="flat-card p-5 space-y-2">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 font-display font-bold flex items-center justify-center">VR</div>
+          <h3 class="font-display font-bold text-base text-slate-950">Vinicius Dias de Paula Ramos</h3>
+          <p class="text-sm text-slate-600">Desenvolvedor Front-end</p>
+        </div>
+        <div class="flat-card p-5 space-y-2">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 font-display font-bold flex items-center justify-center">MS</div>
+          <h3 class="font-display font-bold text-base text-slate-950">Matheus Steinbach dos Santos</h3>
+          <p class="text-sm text-slate-600">Engenheiro de Dados</p>
+        </div>
+        <div class="flat-card p-5 space-y-2">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 font-display font-bold flex items-center justify-center">DS</div>
+          <h3 class="font-display font-bold text-base text-slate-950">Davi Vitorino da Silva</h3>
+          <p class="text-sm text-slate-600">Cientista de Dados</p>
+        </div>
+        <div class="flat-card p-5 space-y-2">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 font-display font-bold flex items-center justify-center">DR</div>
+          <h3 class="font-display font-bold text-base text-slate-950">Danrley Moreira Ribeiro</h3>
+          <p class="text-sm text-slate-600">Analista de Governança de Dados e LGPD</p>
+        </div>
+        <div class="flat-card p-5 space-y-2">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 font-display font-bold flex items-center justify-center">JP</div>
+          <h3 class="font-display font-bold text-base text-slate-950">Jiliard Mai Peifer</h3>
+          <p class="text-sm text-slate-600">Analista de Negócios e Validação Pericial</p>
+        </div>
+        <div class="flat-card p-5 space-y-2">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 font-display font-bold flex items-center justify-center">IM</div>
+          <h3 class="font-display font-bold text-base text-slate-950">Iago Rodrigues Munoz</h3>
+          <p class="text-sm text-slate-600">Engenheiro DevOps e Arquiteto de Soluções</p>
+        </div>
+      </div>
+
+      <p class="nota">Grupo 03 • Ciência de Dados • UFSC</p>
+    </section>
+
+    <section id="slide-13" class="slide-section flex-col justify-center w-full space-y-8">
+      <div class="space-y-3">
+        <span class="text-base font-bold uppercase tracking-widest text-slate-500">Todas as fases • Governança e ética</span>
+        <h2 class="text-5xl sm:text-6xl font-display font-extrabold text-slate-950">
+          Supervisão humana e vieses
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flat-card p-6 sm:p-8 space-y-3">
+          <i data-lucide="user-check" class="w-9 h-9 text-slate-700"></i>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Decisão humana</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            O painel é estritamente suporte à decisão. A triagem penal é heurística e indica
+            onde há indício a apurar; a alocação final cabe à direção da Polícia Científica.
+          </p>
+        </div>
+        <div class="flat-card p-6 sm:p-8 space-y-3">
+          <i data-lucide="alert-triangle" class="w-9 h-9 text-amber-600"></i>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Subnotificação</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            A base mede demanda notificada, não violência ocorrida. Áreas com menor acesso ao
+            canal aparecem com menos denúncias, e o painel não as trata como menos expostas.
+          </p>
+        </div>
+        <div class="flat-card p-6 sm:p-8 space-y-3">
+          <i data-lucide="shield-check" class="w-9 h-9 text-slate-700"></i>
+          <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-950">Auditoria</h3>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Os microdados são agregados por município, sem identificação de vítimas. Cada
+            artefato tem SHA-256 publicado, e o relatório de auditoria declara as limitações
+            conhecidas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-14" class="slide-section flex-col justify-center w-full space-y-8">
+      <div class="space-y-3">
+        <span class="text-base font-bold uppercase tracking-widest text-blue-600">Conclusão</span>
+        <h2 class="text-5xl sm:text-6xl font-display font-extrabold text-slate-950">
+          Proposta de valor
+        </h2>
+      </div>
+
+      <div class="flat-card p-8 sm:p-10">
+        <p class="text-2xl sm:text-3xl font-display font-medium text-slate-800 leading-snug">
+          Prova de conceito para apoiar a Polícia Científica de Santa Catarina no planejamento
+          de postos periciais e unidades móveis, a partir de dado público auditado.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flat-card p-8 space-y-3">
+          <div class="text-sm font-bold uppercase tracking-widest text-blue-600">Benefício direto</div>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Identificação dos <strong>11 municípios</strong> acima de 50 km de uma unidade
+            pericial e do volume com indício penal que depende desse deslocamento, para
+            dimensionar coleta avançada dentro da janela de 72 horas.
+          </p>
+        </div>
+        <div class="flat-card p-8 space-y-3">
+          <div class="text-sm font-bold uppercase tracking-widest text-blue-600">Redução de risco</div>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Substituição da decisão por percepção por indicador proporcional rastreável, com
+            custo zero de licenças e pipeline reproduzível de ponta a ponta.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-15" class="slide-section flex-col justify-center items-center text-center w-full space-y-10 py-12">
+      <div class="space-y-6 max-w-4xl">
+        <div class="inline-flex items-center space-x-2 text-blue-600 font-bold text-base tracking-widest uppercase">
+          <i data-lucide="check-circle" class="w-5 h-5"></i>
+          <span>Grupo 03 • Polícia Científica de Santa Catarina</span>
+        </div>
+        <h1 class="text-6xl sm:text-7xl lg:text-8xl font-display font-extrabold text-slate-950 tracking-tight leading-tight">
+          Muito obrigado
+        </h1>
+      </div>
+
+      <div class="flat-card p-6 sm:p-8 max-w-2xl text-left space-y-3">
+        <div class="text-sm font-bold uppercase tracking-widest text-slate-400">Executar o painel</div>
+        <pre class="text-sm sm:text-base bg-slate-50 border border-slate-200 rounded-xl p-4 overflow-x-auto"><code>pip install -r requirements.txt
+streamlit run streamlit_app/app.py</code></pre>
+        <p class="nota">
+          O repositório já traz a base processada, portanto o painel sobe sem executar o
+          pipeline. O notebook em <code>notebooks/</code> documenta a análise, e o relatório de
+          auditoria em <code>data/processed/</code> traz o inventário das fontes.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 15;
+
+    function updatePresentationUI() {
+      document.getElementById('currentSlideIndicator').innerText = String(currentSlide).padStart(2, '0');
+
+      for (let i = 1; i <= totalSlides; i++) {
+        const slideEl = document.getElementById(`slide-${i}`);
+        if (slideEl) {
+          slideEl.classList.toggle('active', i === currentSlide);
+        }
+      }
+
+      const progressPercent = (currentSlide / totalSlides) * 100;
+      document.getElementById('slideProgressBar').style.width = `${progressPercent}%`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) { currentSlide++; updatePresentationUI(); }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) { currentSlide--; updatePresentationUI(); }
+    }
+
+    function goToSlide(n) {
+      if (n >= 1 && n <= totalSlides) { currentSlide = n; updatePresentationUI(); }
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Home') {
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        goToSlide(totalSlides);
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      updatePresentationUI();
+    });
+  </script>
+</body>
+</html>

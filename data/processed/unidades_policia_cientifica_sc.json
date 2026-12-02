@@ -1,0 +1,1016 @@
+[
+  {
+    "slug": "ararangua",
+    "municipio": "Araranguá",
+    "ibge_code": "4201406",
+    "latitude": -28.926843700000003,
+    "longitude": -49.4785975,
+    "rodovia_principal": "BR-101 (km 412)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/ararangua/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em Araranguá – PCI/SCRI/NRARA",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Criciúma",
+    "responsavel": "Perito Regional Rafael Olivo da Luz",
+    "email": "nrara@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Avenida Sete de Setembro, nº 2909, Bairro Vila São José",
+        "telefone": "(48) 3529-0190",
+        "horario": "Segunda a Sexta – 13h às 19h"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Avenida Sete de Setembro, nº 2909, Bairro Vila São José",
+        "telefone": "(48) 3529-0322",
+        "horario": "Segunda a Sexta – 13h às 17h"
+      }
+    }
+  },
+  {
+    "slug": "balneario-camboriu",
+    "municipio": "Balneário Camboriú",
+    "ibge_code": "4202008",
+    "latitude": -26.985779483096128,
+    "longitude": -48.63713678495345,
+    "rodovia_principal": "BR-101 (km 135)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/balneario-camboriu/",
+    "nome_unidade": "Superintendência Regional de Polícia Científica em Balneário Camboriú – PCI/SRBCA",
+    "vinculacao": null,
+    "responsavel": "Superintendente Regional Rudy Cezar Bedin Oliveira",
+    "email": "srbca@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Av. Brasil, 1271 – Sala LE29 – 1º piso – Atlântico Shopping – Centro",
+        "telefone": "",
+        "horario": "Segunda a Sexta – 10h às 18h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      }
+    }
+  },
+  {
+    "slug": "blumenau",
+    "municipio": "Blumenau",
+    "ibge_code": "4202404",
+    "latitude": -26.886159931908395,
+    "longitude": -49.07405181302353,
+    "rodovia_principal": "BR-470 / SC-108 (Vale do Itajaí)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/blumenau/",
+    "nome_unidade": "Superintendência Regional de Polícia Científica em Blumenau – PCI/SRBLU",
+    "vinculacao": null,
+    "responsavel": "Superintendente Regional Iury Alves e Silva",
+    "email": "srblu@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Rua São Paulo, 1569 – Itoupava Seca",
+        "telefone": "(47) 3378-8246",
+        "horario": "Segunda a Sexta – 08h às 19h"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Rodovia Paul Fritz Kuehnrich, 1600 (sala ao lado da Polícia Federal) – 2º Piso – Itoupava Norte (Shopping Park Europeu)",
+        "telefone": "",
+        "horario": "Segunda a Sexta – 09h às 17h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua São Paulo, 1569 – Itoupava Seca",
+        "telefone": "(47) 3378-8250",
+        "horario": "Segunda a Sexta – 09h às 12h | 13h às 17h"
+      }
+    }
+  },
+  {
+    "slug": "brusque",
+    "municipio": "Brusque",
+    "ibge_code": "4202909",
+    "latitude": -27.0910506006802,
+    "longitude": -48.90942792376001,
+    "rodovia_principal": "SC-486 (Acesso à BR-101 / Itajaí)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/brusque/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em Brusque – PCI/SRBCA/NRBRQ",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Balneário Camboriú",
+    "responsavel": "Perita Regional Rossana Aparecia Liberato Lessa",
+    "email": "nrbrq@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Av. Arno Carlos Gracher, 412 – Centro",
+        "telefone": "(47) 3251-8253",
+        "horario": "Segunda a Sexta – 08h às 12h | 13h às 17h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      }
+    }
+  },
+  {
+    "slug": "campos-novos",
+    "municipio": "Campos Novos",
+    "ibge_code": "4203600",
+    "latitude": -27.402269813837997,
+    "longitude": -51.227941423749726,
+    "rodovia_principal": "BR-282 / BR-470 (Trevo Central)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/campos-novos/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em Campos Novos – PCI/SRCDR/NRCNV",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Caçador",
+    "responsavel": "Perito Regional Artur Franceschini Richter",
+    "email": "nrcnv@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Rua Coronel Pedro Carlos, 1001 – Centro",
+        "telefone": "(49) 3541-3530",
+        "horario": ""
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua Coronel Pedro Carlos, 1001 – Centro",
+        "telefone": "(49) 3541-3534",
+        "horario": ""
+      }
+    }
+  },
+  {
+    "slug": "canoinhas",
+    "municipio": "Canoinhas",
+    "ibge_code": "4203808",
+    "latitude": -26.175264562797583,
+    "longitude": -50.39980402378918,
+    "rodovia_principal": "BR-280 / SC-477 (Planalto Norte)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/canoinhas/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em Canoinhas – PCI/SRJOI/NRCAN",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Joinville",
+    "responsavel": "Perito Regional Marcelo Sanseverino Mello",
+    "email": "nrcan@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Rua João Allage, 197 – Centro",
+        "telefone": "(47) 3627-4062",
+        "horario": "Segunda a Sexta – 13h às 17h"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Rua João Allage, 197 – Centro",
+        "telefone": "(47) 3627-4063",
+        "horario": "Segunda a Sexta – 08h30 às 17h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua João Allage, 197 – Centro",
+        "telefone": "(47) 3627-4064",
+        "horario": "Segunda a Sexta – 13h às 14h30"
+      }
+    }
+  },
+  {
+    "slug": "cacador",
+    "municipio": "Caçador",
+    "ibge_code": "4203006",
+    "latitude": -26.768528187196345,
+    "longitude": -51.02016837377045,
+    "rodovia_principal": "SC-350 / SC-135 (Meio-Oeste)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/cacador/",
+    "nome_unidade": "Superintendência Regional de Polícia Científica em Caçador – PCI/SRCDR",
+    "vinculacao": null,
+    "responsavel": "Superintendente Regional Gustavo Silva Leite",
+    "email": "srcdr@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Rua Carlos Coelho de Souza, 120 – DER",
+        "telefone": "(49) 3561-6850",
+        "horario": "Segunda a Sexta – 13h às 19h"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Rua Carlos Coelho de Souza, 120 – DER",
+        "telefone": "(49) 3561-6850",
+        "horario": "Segunda a Sexta – 09h às 12h | 13h às 18h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua Carlos Coelho de Souza, 120 – DER",
+        "telefone": "(49) 3561-6850",
+        "horario": "Segunda a Sexta – 13h às 19h"
+      }
+    }
+  },
+  {
+    "slug": "chapeco",
+    "municipio": "Chapecó",
+    "ibge_code": "4204202",
+    "latitude": -27.087276840025584,
+    "longitude": -52.619948713130235,
+    "rodovia_principal": "BR-282 / BR-480 / SC-480 (Oeste)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/chapeco/",
+    "nome_unidade": "Superintendência Regional de Polícia Científica em Chapecó – PCI/SRCCO",
+    "vinculacao": null,
+    "responsavel": "Superintendente Regional Felipe Salata Braga",
+    "email": "srcco@policiacientifica.sc.gov.br",
+    "servicos": {}
+  },
+  {
+    "slug": "concordia",
+    "municipio": "Concórdia",
+    "ibge_code": "4204301",
+    "latitude": -27.22381337646314,
+    "longitude": -52.01847502454969,
+    "rodovia_principal": "BR-153 (Transbrasiliana) / SC-283",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/concordia/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em Concórdia – PCI/SRCCO/NRCDA",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Chapecó",
+    "responsavel": "Perito Regional Alex Sandro Vergana Borges",
+    "email": "nrcda@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Rua João Suzin Marini, 155 – Salete",
+        "telefone": "(48) 3482-6195",
+        "horario": ""
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Rua João Suzin Marini, 155 – Salete",
+        "telefone": "(49) 3482-6196",
+        "horario": "Segunda a Sexta – 08h às 12h | 13h às 17h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua João Suzin Marini, 155 – Salete",
+        "telefone": "(48) 3482-6194",
+        "horario": ""
+      }
+    }
+  },
+  {
+    "slug": "criciuma",
+    "municipio": "Criciúma",
+    "ibge_code": "4204608",
+    "latitude": -28.678598969293372,
+    "longitude": -49.37257222370729,
+    "rodovia_principal": "SC-445 / Via Rápida (Acesso BR-101)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/criciuma/",
+    "nome_unidade": "Superintendência Regional de Polícia Científica em Criciúma – PCI/SRCRI",
+    "vinculacao": null,
+    "responsavel": "Superintendente Regional Jones Cambruzzi Pereira",
+    "email": "srcri@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Rodovia SC-443 KM 01, 670 – Próspera",
+        "telefone": "(48) 3403-7189",
+        "horario": "Segunda a Sexta – 12h às 19h"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Rua Mal. Floriano Peixoto, 220 – 1º andar – Shopping Della – Centro",
+        "telefone": "(48) 98858-4342",
+        "horario": "Segunda a Sexta – 09h às 18h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua Bom Jardim da Serra, S/N – Santa Augusta",
+        "telefone": "(48) 3403-7195",
+        "horario": "Segunda a Sexta – 10h às 12 | 14h às 18h"
+      }
+    }
+  },
+  {
+    "slug": "curitibanos",
+    "municipio": "Curitibanos",
+    "ibge_code": "4204806",
+    "latitude": -27.29389250923974,
+    "longitude": -50.57525542375329,
+    "rodovia_principal": "BR-470 / SC-120 (Região Central)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/curitibanos/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em Curitibanos – PCI/SRLGS/NRCTB",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Lages",
+    "responsavel": "Perito Regional Anderson Stevens",
+    "email": "nrctb@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Avenida Coronel Vidal Ramos, 1026 – Sala 01 – Centro",
+        "telefone": "(49) 3412-3131",
+        "horario": "Segunda a Sexta – 13h às 17h"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Avenida Coronel Vidal Ramos, 1026 – Sala 01 – Centro",
+        "telefone": "(49) 3412-3134",
+        "horario": "Segunda a Sexta – 08hàs 17h15"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Avenida Coronel Vidal Ramos, 1026 – Sala 01 – Centro",
+        "telefone": "(49) 3412-3132",
+        "horario": "Segunda a Sexta – 08h às 12h"
+      }
+    }
+  },
+  {
+    "slug": "florianopolis",
+    "municipio": "Florianópolis",
+    "ibge_code": "4205407",
+    "latitude": -27.594064622018145,
+    "longitude": -48.55484802374349,
+    "rodovia_principal": "BR-282 (Via Expressa) / SC-401 / SC-405",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/florianopolis/",
+    "nome_unidade": "Superintendência Regional de Polícia Científica em Florianópolis – PCI/SRFLN",
+    "vinculacao": null,
+    "responsavel": "Superintendente Regional Cassiano Mozar Fachinello Bremm",
+    "email": "srfln@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Rodovia João Paulo, no 3185 – João Paulo",
+        "telefone": "(48) 3665-9336",
+        "horario": "Segunda a Sexta – 08h às 18h"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua Pastor William Richard Schisler Filho, 590 – Itacorubi",
+        "telefone": "(48) 3665-9321",
+        "horario": "Segunda a Sexta – 08h às 18h"
+      }
+    }
+  },
+  {
+    "slug": "itajai",
+    "municipio": "Itajaí",
+    "ibge_code": "4208203",
+    "latitude": -26.903610992824984,
+    "longitude": -48.66296502376618,
+    "rodovia_principal": "BR-101 (km 118) / BR-470 (Acesso Porto)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/itajai/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em Itajaí – PCI/SRBCA/NRITJ",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Balneário Camboriú",
+    "responsavel": "Superintendente Regional Rudy Cezar Bedin Oliveira",
+    "email": "nritj@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Rua Samuel Heusi, 234 – Loja SS 02/03 – Centro",
+        "telefone": "(47) 98861-1054",
+        "horario": "Segunda a Sexta – 10h às 18h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Avenida Joca Brandão, 516 – Centro",
+        "telefone": "(47) 3398-6076",
+        "horario": "Segunda a Sexta – 09h às 13h"
+      }
+    }
+  },
+  {
+    "slug": "jaragua-do-sul",
+    "municipio": "Jaraguá do Sul",
+    "ibge_code": "4208906",
+    "latitude": -26.479667199999998,
+    "longitude": -49.085143200000005,
+    "rodovia_principal": "BR-280 / SC-110 (Norte)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/jaragua-do-sul/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em Jaraguá do Sul – PCI/SRJOI/NRJDS",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Joinville",
+    "responsavel": "Perita Regional Marina Brunheri Paim",
+    "email": "nrjds@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Rua Guilherme Dancker, 50 – Centro",
+        "telefone": "(47) 3276-9386",
+        "horario": "Segunda a Sexta – 08h às 12h | 13h às 17h"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Avenida Getúlio Vargas, 268 – Centro (SHOPPING PARTAGE), Subsolo – em frente à academia SMART FIT.",
+        "telefone": "(47) 3276-9388",
+        "horario": "Segunda a Sexta – 10h às 12h | 13h às 18h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua Guilherme Dancker, 50 – Centro",
+        "telefone": "(47) 3276-9386",
+        "horario": "Segunda a Sexta – 08h às 12h | 13h às 17h"
+      }
+    }
+  },
+  {
+    "slug": "joacaba",
+    "municipio": "Joaçaba",
+    "ibge_code": "4209003",
+    "latitude": -27.190434296772505,
+    "longitude": -51.51342947006447,
+    "rodovia_principal": "BR-282 / SC-150 (Vale do Rio do Peixe)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/joacaba/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em Joaçaba – PCI/SRCDR/NRJBA",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Caçador",
+    "responsavel": "Perito Regional Geraldo Camara Mariz",
+    "email": "nrjba@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      }
+    }
+  },
+  {
+    "slug": "joinville",
+    "municipio": "Joinville",
+    "ibge_code": "4209102",
+    "latitude": -26.29092870825384,
+    "longitude": -48.84930141328851,
+    "rodovia_principal": "BR-101 (km 40) / BR-280 / SC-418",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/joinville/",
+    "nome_unidade": "Superintendência Regional de Polícia Científica em Joinville – PCI/SRJOI",
+    "vinculacao": null,
+    "responsavel": "Superintendente Regional Iury Nunes Lopes",
+    "email": "srjoi@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Rua Helmuth Fallgatter, 215 – Boa Vista",
+        "telefone": "",
+        "horario": "Segunda a Sexta – 8h00 às 17h00"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua Helmuth Fallgatter, 215 – Boa Vista",
+        "telefone": "(47) 3481-4312",
+        "horario": "Segunda a Sexta – 08h às 12h | 13h30 às 17h30"
+      }
+    }
+  },
+  {
+    "slug": "lages",
+    "municipio": "Lages",
+    "ibge_code": "4209300",
+    "latitude": -27.824125431902008,
+    "longitude": -50.321176023735866,
+    "rodovia_principal": "BR-282 (km 215) / BR-116 (km 245) / SC-114",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/lages/",
+    "nome_unidade": "Superintendência Regional de Polícia Científica em Lages – PCI/SRLGS",
+    "vinculacao": null,
+    "responsavel": "Superintendente Regional Juliana Stefani Monteiro",
+    "email": "srlgs@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Rua Alcinda Passos Varela, 325 – Universitário",
+        "telefone": "(49) 3289-8370",
+        "horario": "Segunda a Sexta – 13h30 às 17h30"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Rua Alcinda Passos Varela, 325 – Universitário",
+        "telefone": "(49) 3289-8370",
+        "horario": "Segunda a Sexta – 08:00 às 12:00 | 13:00 às 17:00"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua Alcinda Passos Varela, 325 – Universitário",
+        "telefone": "(49) 3289-8370",
+        "horario": "Segunda a Sexta – 13h às 18h"
+      }
+    }
+  },
+  {
+    "slug": "laguna",
+    "municipio": "Laguna",
+    "ibge_code": "4209409",
+    "latitude": -28.476477560352023,
+    "longitude": -48.78683982371418,
+    "rodovia_principal": "BR-101 (Ponte Anita Garibaldi) / SC-100",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/laguna/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em Laguna – PCI/SRCRI/NRLAG",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Criciúma",
+    "responsavel": "Perito Regional João Guilherme Gomes Aguiar",
+    "email": "nrlag@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Rua Coronel Fernandes Martins, 330 – Progresso",
+        "telefone": "(48) 3647-7808",
+        "horario": "Segunda a Sexta – 08h às 12h | 13h às 17h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua Coronel Fernandes Martins, 330 – Progresso",
+        "telefone": "(48) 3647-7490",
+        "horario": "Segunda a Sexta – 14h às 16h"
+      }
+    }
+  },
+  {
+    "slug": "mafra",
+    "municipio": "Mafra",
+    "ibge_code": "4210100",
+    "latitude": -26.1164378,
+    "longitude": -49.80705220000001,
+    "rodovia_principal": "BR-116 (km 4) / BR-280 (Planalto Norte)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/mafra/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em Mafra – PCI/SRJOI/NRMAF",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Joinville",
+    "responsavel": "Perito Regional Allison Durigan Ganzert",
+    "email": "nrmaf@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Avenida Prefeito Frederico Heyse, 639 – Centro",
+        "telefone": "(47) 3647-0376",
+        "horario": "Segunda a Sexta – 12h às 18h"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Avenida Prefeito Frederico Heyse, 639 – Centro",
+        "telefone": "(47) 3647-0376",
+        "horario": "Segunda a Sexta – 08h às 12h | 13h às 17h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Avenida Prefeito Frederico Heyse, 639 – Centro",
+        "telefone": "(47) 3647-0376",
+        "horario": "Segunda a Sexta – 14h30 às 16h"
+      }
+    }
+  },
+  {
+    "slug": "palhoca",
+    "municipio": "Palhoça",
+    "ibge_code": "4211900",
+    "latitude": -27.655444024647334,
+    "longitude": -48.68496532374144,
+    "rodovia_principal": "BR-101 (km 212) / BR-282 (Trevo Palhoça)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/palhoca/",
+    "nome_unidade": "Superintendência Regional de Polícia Científica em Palhoça – PCI/SRPAL",
+    "vinculacao": null,
+    "responsavel": "Superintendente Regional Carlos Augusto Nogueira Junior",
+    "email": "srpal@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Rua José Cosme Pamplona, 1447 – C.E. Dom Jaime de B. Câmara – Bela Vista",
+        "telefone": "(48) 3665-6519",
+        "horario": "Segunda a Sexta – 08h às 12h | 13h às 17h"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Rua José Cosme Pamplona, 1447 – C.E. Dom Jaime de B. Câmara – Bairro Bela Vista",
+        "telefone": "(48) 99144-8416",
+        "horario": "Segunda a Sexta – 09h às 12h | 13h às 17h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua José Cosme Pamplona, 1447 – C.E. Dom Jaime de B. Câmara – Bela Vista",
+        "telefone": "(48) 3665-6498",
+        "horario": "Segunda a Sexta – 08h às 12h"
+      }
+    }
+  },
+  {
+    "slug": "porto-uniao",
+    "municipio": "Porto União",
+    "ibge_code": "4213609",
+    "latitude": -26.23807666535593,
+    "longitude": -51.08431502378732,
+    "rodovia_principal": "BR-280 / BR-153 (Divisa SC/PR)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/porto-uniao/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em Porto União – PCI/SRCDR/NRPOU",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Caçador",
+    "responsavel": "Perito Regional Leonardo Piluski Bilinski",
+    "email": "nrpou@policiacientifica.sc.gov.br",
+    "servicos": {}
+  },
+  {
+    "slug": "rio-do-sul",
+    "municipio": "Rio do Sul",
+    "ibge_code": "4214805",
+    "latitude": -27.21342680583706,
+    "longitude": -49.652425723755954,
+    "rodovia_principal": "BR-470 (km 140) / SC-350 (Alto Vale)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/rio-do-sul/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em Rio do Sul – PCI/SRBLU/NRRDS",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Blumenau",
+    "responsavel": "Perito Regional Murilo Augusto Cassolatti de Barros",
+    "email": "nrrds@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Rua Porto União, 50 – Centro de Atendimento ao Cidadão Armin Stassun (CAC) – Bairro Canoas",
+        "telefone": "(47) 3531-1235",
+        "horario": "Segunda a Sexta – 07h30 às 11h45 | 12h45 às 17h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      }
+    }
+  },
+  {
+    "slug": "sao-bento-do-sul",
+    "municipio": "São Bento do Sul",
+    "ibge_code": "4215802",
+    "latitude": -26.2392123,
+    "longitude": -49.398601199999995,
+    "rodovia_principal": "SC-418 / Acesso BR-280",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/sao-bento-do-sul/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em São Bento do Sul – PCI/SRJOI/NRSBS",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Joinville",
+    "responsavel": "Perito Regional Rogério Aurich Bomvechio",
+    "email": "nrsbs@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Avenida São Bento, esquina com Rua Joao Stoeberl, 710 – Rio Negro",
+        "telefone": "(47) 3647-0140",
+        "horario": "Segunda a Sexta – 08h às 12h | 13h às 18h"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Avenida São Bento, esquina com Rua João Stoeberl, 710 – Rio Negro",
+        "telefone": "(47) 3647-0140",
+        "horario": "Segunda a Sexta – 08h às 12h | 13h às 17h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "",
+        "telefone": "(47) 3647-0142",
+        "horario": "Segunda a Sexta – 15h às 18h"
+      }
+    }
+  },
+  {
+    "slug": "sao-joaquim",
+    "municipio": "São Joaquim",
+    "ibge_code": "4216503",
+    "latitude": -28.292033152244688,
+    "longitude": -49.935764223720454,
+    "rodovia_principal": "SC-114 / SC-390 (Serra do Rio do Rastro)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/sao-joaquim/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em São Joaquim – PCI/SRLGS/NRSJQ",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Lages",
+    "responsavel": "Perita Regional Tatiane Almeida Medeiros",
+    "email": "nrsjq@policiacientifica.sc.gov.br",
+    "servicos": {}
+  },
+  {
+    "slug": "sao-jose",
+    "municipio": "São José",
+    "ibge_code": "4216602",
+    "latitude": -27.585233621640235,
+    "longitude": -48.61672012374381,
+    "rodovia_principal": "BR-101 (km 205) / BR-282 (Continente)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/sao-jose/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em São José – PCI/SRPAL/NRSJS",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Palhoça",
+    "responsavel": "Perito Regional Mateus Veit Braun",
+    "email": "nrsjs@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Rua Dr. Homero de Miranda Gomes, s/n, esquina com a R. Coletor Irineu Comeli – Centro Histórico",
+        "telefone": "(48) 3665-9848",
+        "horario": "Segunda a Sexta – 13h às 17h"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua Dr. Homero de Miranda Gomes, s/n, esquina com a R. Coletor Irineu Comeli – Centro Histórico",
+        "telefone": "(48) 3665-9850",
+        "horario": "Segunda a Sexta – 13h às 17h"
+      }
+    }
+  },
+  {
+    "slug": "sao-lourenco-do-oeste",
+    "municipio": "São Lourenço do Oeste",
+    "ibge_code": "4216909",
+    "latitude": -26.353917870089653,
+    "longitude": -52.85360132378383,
+    "rodovia_principal": "SC-157 / SC-480 (Noroeste)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/sao-lourenco-do-oeste/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em São Lourenço do Oeste – PCI/SRCCO/NRSLO",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Chapecó",
+    "responsavel": "Perito Regional Renan Locatelli",
+    "email": "nrslo@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Avenida Brasil, 1097 – Centro",
+        "telefone": "(49) 3372-1141",
+        "horario": "Segunda a Sexta – 13h às 18h"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Avenida Brasil, 1097 – Centro",
+        "telefone": "(49) 3372-1141",
+        "horario": "Segunda a Sexta – 08h às 11h | 12h às 17h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Avenida Brasil, 1097 – Centro",
+        "telefone": "(49) 3372-1141",
+        "horario": "Segunda a Sexta – 13h às 17h"
+      }
+    }
+  },
+  {
+    "slug": "sao-miguel-do-oeste",
+    "municipio": "São Miguel do Oeste",
+    "ibge_code": "4217204",
+    "latitude": -26.74456342623101,
+    "longitude": -53.51813951319919,
+    "rodovia_principal": "BR-282 / BR-163 (Extremo Oeste)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/sao-miguel-do-oeste/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em São Miguel do Oeste – PCI/SRCCO/NRSMO",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Chapecó",
+    "responsavel": "Perito Regional Felipe Micoski Luz",
+    "email": "nrsmo@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "",
+        "telefone": "",
+        "horario": ""
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Rua Marcílio Dias, nº 2633, Bairro São Luiz",
+        "telefone": "(49) 3631-3291",
+        "horario": "Segunda a Sexta – 08h às 12h | 13h às 17h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua Rudolfo Spier, 304 – Sagrado Coração",
+        "telefone": "(49) 3631-3952",
+        "horario": "Segunda a Sexta – 13h às 19h"
+      }
+    }
+  },
+  {
+    "slug": "tubarao",
+    "municipio": "Tubarão",
+    "ibge_code": "4218707",
+    "latitude": -28.483783935014152,
+    "longitude": -49.02267678291691,
+    "rodovia_principal": "BR-101 (km 335) / SC-370",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/tubarao/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em Tubarão – PCI/SRCRI/NRTUB",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Criciúma",
+    "responsavel": "Perita Regional Jéssica Ceolin de Bona",
+    "email": "nrtub@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Rua Capitão Alexandre de Sá, 549 – Dehon",
+        "telefone": "(48) 3631-9773",
+        "horario": "Segunda a Sexta – 13h às 19h"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Rua Teresa Cristina, 236 –",
+        "telefone": "(48) 3631-9965",
+        "horario": "Segunda a Sexta – 08h às 10h | 12h às 18h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua Jorge Lacerda, S/N – Humaitá de Cima",
+        "telefone": "(48) 3631-9687",
+        "horario": "Segunda a Sexta – 08h às 11h20"
+      }
+    }
+  },
+  {
+    "slug": "videira",
+    "municipio": "Videira",
+    "ibge_code": "4219309",
+    "latitude": -27.008868336853464,
+    "longitude": -51.15177141314624,
+    "rodovia_principal": "SC-355 / SC-135 (Meio-Oeste)",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/videira/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em Videira – PCI/SRCDR/NRVDA",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Caçador",
+    "responsavel": "Perito Regional Jaison Borsatti Moreira dos Santos",
+    "email": "nrvda@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Rua Antônio Ferlin, 122 – Alvorada",
+        "telefone": "(49) 3533-5436",
+        "horario": "Segunda a Sexta – 13h às 18h"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Rua Antônio Ferlin, 122 – Alvorada",
+        "telefone": "(49) 3533-5439",
+        "horario": "Segunda a Sexta – 07h30 às 11h30 | 13h às 17h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua Antônio Ferlin, 122 – Alvorada",
+        "telefone": "(49) 3533-5460",
+        "horario": "Segunda a Sexta – 13h às 18h"
+      }
+    }
+  },
+  {
+    "slug": "xanxere",
+    "municipio": "Xanxerê",
+    "ibge_code": "4219507",
+    "latitude": -26.87700449171442,
+    "longitude": -52.421831023688604,
+    "rodovia_principal": "BR-282 (km 500) / SC-480",
+    "url_oficial": "https://www.policiacientifica.sc.gov.br/unidades/xanxere/",
+    "nome_unidade": "Núcleo Regional de Polícia Científica em Xanxerê – PCI/SRCCO/NRXXE",
+    "vinculacao": "Superintendência Regional de Polícia Científica em Chapecó",
+    "responsavel": "Perito Regional Dionatan Vidal Lopes Machado",
+    "email": "nrxxe@policiacientifica.sc.gov.br",
+    "servicos": {
+      "criminalistica": {
+        "disponivel": true,
+        "nome": "Criminalística e Perícias Forenses",
+        "endereco": "Rua Ângelo Bonfilio Corso, 422 – Bairro Veneza – Xanxerê/SC – CEP 89820-000",
+        "telefone": "(49) 3382-2205",
+        "horario": "Segunda a Sexta – 13h às 18h"
+      },
+      "identificacao": {
+        "disponivel": true,
+        "nome": "Identificação Civil e Criminal (CIN)",
+        "endereco": "Rua Ângelo Bonfilio Corso, 422, Bairro Veneza, Xanxerê/SC – CEP 89820-000",
+        "telefone": "",
+        "horario": "Segunda a Sexta – 07h às 11h | 13h às 17h"
+      },
+      "medicina_legal": {
+        "disponivel": true,
+        "nome": "Medicina Legal (IML / Lesão Corporal / Necropsia)",
+        "endereco": "Rua Ângelo Bonfilio Corso, 422 – Bairro Veneza – Xanxerê/SC – CEP 89820-000",
+        "telefone": "(49) 3382-2195",
+        "horario": "Segunda a Sexta – 13h às 18h"
+      }
+    }
+  }
+]

@@ -1,0 +1,768 @@
+{
+  "issue": 31,
+  "versao_contrato": 5,
+  "situacao": "gerada",
+  "tipo_modelo_saida": "Regressão de série temporal (conjunto de nível por dia útil e XGBoost global): contagem esperada contínua de denúncias/mês; pico booleano derivado de limiar móvel",
+  "alvo_principal": "denúncias únicas periciais de crianças, adolescentes e idosos, por região e mês de cadastro",
+  "alvo_foco": "mesma série restrita a crianças e adolescentes (is_crianca), em arquivos com sufixo _criancas",
+  "alvo_idosos": "mesma série restrita a pessoas idosas (is_idoso), em arquivos com sufixo _idosos; DIVE do grupo idoso",
+  "bases_avaliacao": {
+    "base_principal": "disque100.fato_denuncias (alvo, diário e mensal) e disque100.registros_sc (sinais auxiliares do universo de SC)",
+    "regioes": "geo.dim_municipios (sete regiões intermediárias do IBGE)",
+    "variaveis_do_modelo": {
+      "disque100": "crescimento e tendência de 3 meses das denúncias de SC (todas, com indício penal, de crianças em qualquer categoria e sexuais), proporção do recorte pericial entre as denúncias de crianças e das crianças entre todas",
+      "tabnet_dive.notificacoes": "crescimento anual e nível relativo das notificações do grupo (ano anterior; ano corrente nunca usado)",
+      "serie": "médias de 3, 6 e 12 meses, crescimento sobre o ano anterior, mesmo mês do ano anterior (região e estado), mês do ano e horizonte"
+    },
+    "baseline": "A mesma série Disque 100, mês correspondente do ano anterior",
+    "testadas_e_descartadas": [
+      "ibge.populacao_anual (piorou o XGBoost no alvo de crianças)",
+      "osrm.tempo_pci e anatel_cobertura (retratos estáticos; só identificam a região)",
+      "Prophet, ETS e Theta (ver docs/modelos/previsao_pericial.md)"
+    ],
+    "fontes_apenas_contextuais": [
+      "ibge.censo_2022",
+      "ibge.populacao_anual",
+      "tabnet_dive.notificacoes",
+      "osrm.tempo_pci",
+      "anatel_cobertura.cobertura_municipio"
+    ]
+  },
+  "integracoes": {
+    "sha256": {
+      "geo.dim_municipios": "fd8fb06104341f55fc7bcfac9b0db769439ee7f22ae75d7aba02798981095950",
+      "ibge.populacao_anual": "dca0c3c5fa507d1b750445740f026a272907a558afbab99819878225a0ea3ae7",
+      "ibge.censo_2022": "f9d5be57c4189788e957178774646671105c0534aaf57a8ec178b0137dca4d85",
+      "osrm.tempo_pci": "f2cdce48a6ca776f6c8dd097136d5fb78e3f862229c22a4ae4d5101095fa02f7",
+      "anatel_cobertura.cobertura_municipio": "716ee75e63198dd68d5e79879b2d7b64e2e48d5f1177bd75813c1d87c11191cb",
+      "tabnet_dive.notificacoes": "666d5d8e599b3da4cb2ec4b85fcccf1c650d7883aa1e9f1b90ee201b36c93b4c"
+    },
+    "periodo_anatel": "2026-09",
+    "anos_populacao": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2024,
+      2025,
+      2026
+    ],
+    "anos_dive": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "referencia_operacional": "Retratos da base comum atual; não reconstituem condições históricas dos meses previstos",
+    "dive": "Total anual de notificações de saúde de crianças 0–11 e idosos 60+; não somar a denúncias nem aos tipos de violência",
+    "isolamento": "km_estrada > 50 no OSRM (centroide); não reutiliza a flag isolado da Anatel, calculada pela malha geo",
+    "ponderacao": "Tempo OSRM ponderado pela população municipal do Censo 2022; média de área 4G/5G sem ponderação"
+  },
+  "fonte_tabela": "disque100.fato_denuncias",
+  "unidade": "denuncias_unicas_por_mes_regiao",
+  "tipo_regiao": "intermediaria_ibge",
+  "auditoria": {
+    "inicio_historico": "2021-01-01",
+    "ultimo_mes_completo": "2026-06-01",
+    "cobertura_semestres": [
+      [
+        2021,
+        1
+      ],
+      [
+        2021,
+        2
+      ],
+      [
+        2022,
+        1
+      ],
+      [
+        2022,
+        2
+      ],
+      [
+        2023,
+        1
+      ],
+      [
+        2023,
+        2
+      ],
+      [
+        2024,
+        1
+      ],
+      [
+        2024,
+        2
+      ],
+      [
+        2025,
+        1
+      ],
+      [
+        2025,
+        2
+      ],
+      [
+        2026,
+        1
+      ]
+    ],
+    "registros_excluidos_meses_incompletos": 0,
+    "denuncias_unicas_estaduais": 68485,
+    "denuncias_em_multiplas_regioes": 3,
+    "soma_denuncias_regionais": 68488,
+    "regra_multiplas_regioes": "Contar uma vez em cada região onde a denúncia aparece",
+    "denuncias_criancas_adolescentes": 42790,
+    "denuncias_idosos": 25722
+  },
+  "sha256_entrada_modelo": "d94c62b46ed887af44c4f7419ff5b6726da4c33441c664a5bc2f652e343bf68d",
+  "sha256_sinais_auxiliares_disque100": "ce26f5a2c5399c054251f5b2030159b0c91c1115c165216d9f9d05583a53df65",
+  "sha256_populacao_avaliacao": "dca0c3c5fa507d1b750445740f026a272907a558afbab99819878225a0ea3ae7",
+  "avaliacao": "2025-01 a 2025-12, em duas origens semestrais (12/2024 e 06/2025), horizonte de 6 meses",
+  "selecao": {
+    "metodo": "Benchmark de 21 métodos em 25 origens móveis (12/2023 a 12/2025; horizonte de 6 meses; três fases) sobre os dois alvos",
+    "conjunto": "Média simples (0,5 e 0,5, sem otimização) do nível por dia útil (janela de 180 dias, índice sazonal anual do estado) e de um XGBoost global",
+    "periodicidade": "Sazonalidade anual, semestral, trimestral ou nenhuma deram o mesmo resultado (±0,01); a janela do nível pesa mais",
+    "ressalva": "O desenho foi escolhido olhando 2025 e 2026; a confirmação independente exige os meses seguintes a 06/2026",
+    "limite": "Dias úteis: segunda a sexta, sem desconto de feriados"
+  },
+  "parametros": {
+    "modelo": "Conjunto: nível por dia útil + XGBoost global",
+    "horizonte_meses": 6,
+    "antecedencia_meses": 1,
+    "pesos_conjunto": {
+      "nivel_dia_util": 0.5,
+      "xgboost": 0.5
+    },
+    "janela_dias_nivel": 180,
+    "xgboost": {
+      "n_estimators": 120,
+      "max_depth": 2,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 5.0,
+      "random_state": 0,
+      "n_jobs": 2
+    },
+    "quantil_pico": 0.75,
+    "periodo_limiar": "últimos 12 meses observados antes da origem da previsão (limiar móvel)",
+    "comparacao_pico": "previsao > limiar_pico",
+    "intervalo": "Previsão x (1 +- q); q = quantil 80% do erro relativo absoluto do conjunto já realizado na origem",
+    "previsoes_negativas": "truncadas em zero; sem arredondamento"
+  },
+  "metricas": {
+    "por_regiao": [
+      {
+        "regiao": "Blumenau",
+        "meses": 12,
+        "mae_modelo": 41.37158353724621,
+        "mae_ingenua": 51.583333333333336,
+        "modelo_supera_ingenua": true,
+        "modelo_selecionado": "nivel_dia_util+xgboost",
+        "mae_2025_nivel_dia_util": 34.75295963777762,
+        "mae_2025_xgboost": 60.8169474875421,
+        "cobertura_intervalo_80_2025": 1.0,
+        "pico_acerto_modelo": 0.5,
+        "pico_acerto_ingenua": 0.6666666666666666,
+        "pico_relativo_acerto_modelo": 0.3333333333333333,
+        "pico_relativo_acerto_ingenua": 0.6666666666666666,
+        "mae_movel_modelo": 33.665389765510916,
+        "mae_movel_ingenua": 70.32
+      },
+      {
+        "regiao": "Caçador",
+        "meses": 12,
+        "mae_modelo": 11.569489646219807,
+        "mae_ingenua": 16.25,
+        "modelo_supera_ingenua": true,
+        "modelo_selecionado": "nivel_dia_util+xgboost",
+        "mae_2025_nivel_dia_util": 10.833069231826437,
+        "mae_2025_xgboost": 13.413452468635493,
+        "cobertura_intervalo_80_2025": 0.5,
+        "pico_acerto_modelo": 0.5833333333333334,
+        "pico_acerto_ingenua": 0.4166666666666667,
+        "pico_relativo_acerto_modelo": 0.0,
+        "pico_relativo_acerto_ingenua": 0.0,
+        "mae_movel_modelo": 10.515155979467295,
+        "mae_movel_ingenua": 16.72
+      },
+      {
+        "regiao": "Chapecó",
+        "meses": 12,
+        "mae_modelo": 55.73956748431391,
+        "mae_ingenua": 43.25,
+        "modelo_supera_ingenua": false,
+        "modelo_selecionado": "nivel_dia_util+xgboost",
+        "mae_2025_nivel_dia_util": 45.547183142103016,
+        "mae_2025_xgboost": 69.46882241361389,
+        "cobertura_intervalo_80_2025": 0.4166666666666667,
+        "pico_acerto_modelo": 0.3333333333333333,
+        "pico_acerto_ingenua": 0.6666666666666666,
+        "pico_relativo_acerto_modelo": 0.0,
+        "pico_relativo_acerto_ingenua": 0.3333333333333333,
+        "mae_movel_modelo": 37.644496250904226,
+        "mae_movel_ingenua": 54.09333333333334
+      },
+      {
+        "regiao": "Criciúma",
+        "meses": 12,
+        "mae_modelo": 22.469719217190786,
+        "mae_ingenua": 31.0,
+        "modelo_supera_ingenua": true,
+        "modelo_selecionado": "nivel_dia_util+xgboost",
+        "mae_2025_nivel_dia_util": 25.06520709881298,
+        "mae_2025_xgboost": 27.55036119975571,
+        "cobertura_intervalo_80_2025": 1.0,
+        "pico_acerto_modelo": 0.5,
+        "pico_acerto_ingenua": 0.6666666666666666,
+        "pico_relativo_acerto_modelo": 0.6666666666666666,
+        "pico_relativo_acerto_ingenua": 0.6666666666666666,
+        "mae_movel_modelo": 25.55025646512689,
+        "mae_movel_ingenua": 36.42666666666666
+      },
+      {
+        "regiao": "Florianópolis",
+        "meses": 12,
+        "mae_modelo": 38.732687662292854,
+        "mae_ingenua": 48.75,
+        "modelo_supera_ingenua": true,
+        "modelo_selecionado": "nivel_dia_util+xgboost",
+        "mae_2025_nivel_dia_util": 47.03827855739803,
+        "mae_2025_xgboost": 39.0221257270239,
+        "cobertura_intervalo_80_2025": 0.75,
+        "pico_acerto_modelo": 0.6666666666666666,
+        "pico_acerto_ingenua": 0.4166666666666667,
+        "pico_relativo_acerto_modelo": 0.3333333333333333,
+        "pico_relativo_acerto_ingenua": 0.3333333333333333,
+        "mae_movel_modelo": 33.80307240502361,
+        "mae_movel_ingenua": 50.62000000000001
+      },
+      {
+        "regiao": "Joinville",
+        "meses": 12,
+        "mae_modelo": 50.70355877298584,
+        "mae_ingenua": 44.583333333333336,
+        "modelo_supera_ingenua": false,
+        "modelo_selecionado": "nivel_dia_util+xgboost",
+        "mae_2025_nivel_dia_util": 40.32538035477888,
+        "mae_2025_xgboost": 63.46659258796917,
+        "cobertura_intervalo_80_2025": 0.75,
+        "pico_acerto_modelo": 0.3333333333333333,
+        "pico_acerto_ingenua": 0.75,
+        "pico_relativo_acerto_modelo": 0.0,
+        "pico_relativo_acerto_ingenua": 0.3333333333333333,
+        "mae_movel_modelo": 40.48467974437449,
+        "mae_movel_ingenua": 54.80666666666667
+      },
+      {
+        "regiao": "Lages",
+        "meses": 12,
+        "mae_modelo": 17.325695479387196,
+        "mae_ingenua": 16.416666666666668,
+        "modelo_supera_ingenua": false,
+        "modelo_selecionado": "nivel_dia_util+xgboost",
+        "mae_2025_nivel_dia_util": 14.847550208147211,
+        "mae_2025_xgboost": 23.178264763193933,
+        "cobertura_intervalo_80_2025": 0.6666666666666666,
+        "pico_acerto_modelo": 0.5833333333333334,
+        "pico_acerto_ingenua": 0.75,
+        "pico_relativo_acerto_modelo": 0.3333333333333333,
+        "pico_relativo_acerto_ingenua": 0.3333333333333333,
+        "mae_movel_modelo": 15.592700932033825,
+        "mae_movel_ingenua": 21.58
+      }
+    ],
+    "media_simples_regioes": {
+      "mae_modelo": 33.98747168566238,
+      "mae_ingenua": 35.976190476190474,
+      "mae_2025_nivel_dia_util": 31.201375461549162,
+      "mae_2025_xgboost": 42.41665237824774,
+      "cobertura_intervalo_80_2025": 0.7261904761904763,
+      "pico_acerto_modelo": 0.5000000000000001,
+      "pico_acerto_ingenua": 0.619047619047619,
+      "pico_relativo_acerto_modelo": 0.23809523809523808,
+      "pico_relativo_acerto_ingenua": 0.38095238095238093,
+      "mae_movel_modelo": 28.179393077491607,
+      "mae_movel_ingenua": 43.509523809523806
+    },
+    "modelo_supera_ingenua_na_media": true,
+    "regioes_em_que_supera_ingenua": 4,
+    "retroteste_movel": {
+      "origens": 25,
+      "primeira_origem": "2023-12",
+      "ultima_origem": "2025-12",
+      "horizonte_meses": 6,
+      "mae_modelo": 28.17939307749161,
+      "mae_ingenua": 43.509523809523806,
+      "mae_nivel_dia_util": 30.893250545936635,
+      "mae_xgboost": 37.13607999210817,
+      "razao_modelo_ingenua": 0.6476603421553287,
+      "origens_em_que_supera_ingenua": 0.88,
+      "por_fase": {
+        "A": {
+          "origens": [
+            "2023-12",
+            "2024-08"
+          ],
+          "mae_modelo": 23.188935103773005,
+          "mae_ingenua": 56.04761904761905,
+          "razao": 0.4137363102627299
+        },
+        "B": {
+          "origens": [
+            "2024-09",
+            "2025-04"
+          ],
+          "mae_modelo": 34.63139508065672,
+          "mae_ingenua": 39.714285714285715,
+          "razao": 0.8720135451963923
+        },
+        "C": {
+          "origens": [
+            "2025-05",
+            "2025-12"
+          ],
+          "mae_modelo": 27.341656294759918,
+          "mae_ingenua": 33.19940476190476,
+          "razao": 0.8235586297659644
+        }
+      }
+    },
+    "retroteste_2026": {
+      "meses": 6,
+      "treino_ate": "2025-12-01",
+      "mae_modelo": 28.23980943008033,
+      "mae_ingenua": 36.04761904761905,
+      "cobertura_intervalo_80": 0.8571428571428571
+    },
+    "proporcao_meses_pico_previstos": 0.21428571428571427,
+    "semilargura_relativa_intervalo_80": {
+      "avaliacao_origem_2024-12": 0.23816303827981794,
+      "avaliacao_origem_2025-06": 0.23420798118816882,
+      "previsao_futura": 0.2462886690966358
+    }
+  },
+  "grupos": {
+    "criancas_adolescentes": {
+      "por_regiao": [
+        {
+          "regiao": "Blumenau",
+          "meses": 12,
+          "mae_modelo": 25.132430382396915,
+          "mae_ingenua": 40.083333333333336,
+          "modelo_supera_ingenua": true,
+          "modelo_selecionado": "nivel_dia_util+xgboost",
+          "mae_2025_nivel_dia_util": 23.905207337698133,
+          "mae_2025_xgboost": 31.13929182878938,
+          "cobertura_intervalo_80_2025": 1.0,
+          "pico_acerto_modelo": 0.5833333333333334,
+          "pico_acerto_ingenua": 0.6666666666666666,
+          "pico_relativo_acerto_modelo": 0.6666666666666666,
+          "pico_relativo_acerto_ingenua": 0.6666666666666666,
+          "mae_movel_modelo": 27.114912222507805,
+          "mae_movel_ingenua": 51.099999999999994
+        },
+        {
+          "regiao": "Caçador",
+          "meses": 12,
+          "mae_modelo": 9.288854755855573,
+          "mae_ingenua": 13.333333333333334,
+          "modelo_supera_ingenua": true,
+          "modelo_selecionado": "nivel_dia_util+xgboost",
+          "mae_2025_nivel_dia_util": 10.07266795885323,
+          "mae_2025_xgboost": 9.29709272928703,
+          "cobertura_intervalo_80_2025": 0.6666666666666666,
+          "pico_acerto_modelo": 0.6666666666666666,
+          "pico_acerto_ingenua": 0.5,
+          "pico_relativo_acerto_modelo": 0.3333333333333333,
+          "pico_relativo_acerto_ingenua": 0.0,
+          "mae_movel_modelo": 8.896145689771911,
+          "mae_movel_ingenua": 13.920000000000002
+        },
+        {
+          "regiao": "Chapecó",
+          "meses": 12,
+          "mae_modelo": 35.898134880163816,
+          "mae_ingenua": 27.0,
+          "modelo_supera_ingenua": false,
+          "modelo_selecionado": "nivel_dia_util+xgboost",
+          "mae_2025_nivel_dia_util": 27.379931315249355,
+          "mae_2025_xgboost": 45.879873848662506,
+          "cobertura_intervalo_80_2025": 0.6666666666666666,
+          "pico_acerto_modelo": 0.3333333333333333,
+          "pico_acerto_ingenua": 0.6666666666666666,
+          "pico_relativo_acerto_modelo": 0.0,
+          "pico_relativo_acerto_ingenua": 0.3333333333333333,
+          "mae_movel_modelo": 26.21744687953499,
+          "mae_movel_ingenua": 36.32666666666667
+        },
+        {
+          "regiao": "Criciúma",
+          "meses": 12,
+          "mae_modelo": 10.091635654601523,
+          "mae_ingenua": 26.0,
+          "modelo_supera_ingenua": true,
+          "modelo_selecionado": "nivel_dia_util+xgboost",
+          "mae_2025_nivel_dia_util": 14.48064023762799,
+          "mae_2025_xgboost": 9.50105425510005,
+          "cobertura_intervalo_80_2025": 1.0,
+          "pico_acerto_modelo": 0.8333333333333334,
+          "pico_acerto_ingenua": 0.4166666666666667,
+          "pico_relativo_acerto_modelo": 0.6666666666666666,
+          "pico_relativo_acerto_ingenua": 0.3333333333333333,
+          "mae_movel_modelo": 19.552231688679417,
+          "mae_movel_ingenua": 28.19333333333333
+        },
+        {
+          "regiao": "Florianópolis",
+          "meses": 12,
+          "mae_modelo": 24.569305159281395,
+          "mae_ingenua": 27.666666666666668,
+          "modelo_supera_ingenua": true,
+          "modelo_selecionado": "nivel_dia_util+xgboost",
+          "mae_2025_nivel_dia_util": 28.19222220490073,
+          "mae_2025_xgboost": 26.883536174968537,
+          "cobertura_intervalo_80_2025": 1.0,
+          "pico_acerto_modelo": 0.5833333333333334,
+          "pico_acerto_ingenua": 0.6666666666666666,
+          "pico_relativo_acerto_modelo": 0.3333333333333333,
+          "pico_relativo_acerto_ingenua": 0.3333333333333333,
+          "mae_movel_modelo": 23.264406089460117,
+          "mae_movel_ingenua": 34.98
+        },
+        {
+          "regiao": "Joinville",
+          "meses": 12,
+          "mae_modelo": 27.59463677424432,
+          "mae_ingenua": 28.416666666666668,
+          "modelo_supera_ingenua": true,
+          "modelo_selecionado": "nivel_dia_util+xgboost",
+          "mae_2025_nivel_dia_util": 25.7334096644466,
+          "mae_2025_xgboost": 35.114432859492375,
+          "cobertura_intervalo_80_2025": 0.8333333333333334,
+          "pico_acerto_modelo": 0.5,
+          "pico_acerto_ingenua": 0.6666666666666666,
+          "pico_relativo_acerto_modelo": 0.0,
+          "pico_relativo_acerto_ingenua": 0.0,
+          "mae_movel_modelo": 22.3930433871175,
+          "mae_movel_ingenua": 33.53333333333333
+        },
+        {
+          "regiao": "Lages",
+          "meses": 12,
+          "mae_modelo": 14.873032161011798,
+          "mae_ingenua": 17.333333333333332,
+          "modelo_supera_ingenua": true,
+          "modelo_selecionado": "nivel_dia_util+xgboost",
+          "mae_2025_nivel_dia_util": 11.844402375249503,
+          "mae_2025_xgboost": 19.48887093235182,
+          "cobertura_intervalo_80_2025": 0.6666666666666666,
+          "pico_acerto_modelo": 0.75,
+          "pico_acerto_ingenua": 0.6666666666666666,
+          "pico_relativo_acerto_modelo": 0.3333333333333333,
+          "pico_relativo_acerto_ingenua": 0.0,
+          "mae_movel_modelo": 13.003071071187858,
+          "mae_movel_ingenua": 19.02
+        }
+      ],
+      "media_simples_regioes": {
+        "mae_modelo": 21.064004252507907,
+        "mae_ingenua": 25.690476190476193,
+        "mae_2025_nivel_dia_util": 20.22978301343222,
+        "mae_2025_xgboost": 25.329164661235957,
+        "cobertura_intervalo_80_2025": 0.8333333333333333,
+        "pico_acerto_modelo": 0.6071428571428571,
+        "pico_acerto_ingenua": 0.607142857142857,
+        "pico_relativo_acerto_modelo": 0.3333333333333333,
+        "pico_relativo_acerto_ingenua": 0.23809523809523808,
+        "mae_movel_modelo": 20.0630367183228,
+        "mae_movel_ingenua": 31.01047619047619
+      },
+      "modelo_supera_ingenua_na_media": true,
+      "regioes_em_que_supera_ingenua": 6,
+      "retroteste_movel": {
+        "origens": 25,
+        "primeira_origem": "2023-12",
+        "ultima_origem": "2025-12",
+        "horizonte_meses": 6,
+        "mae_modelo": 20.063036718322802,
+        "mae_ingenua": 31.010476190476187,
+        "mae_nivel_dia_util": 22.11808506205248,
+        "mae_xgboost": 23.81200581854765,
+        "razao_modelo_ingenua": 0.6469760926949094,
+        "origens_em_que_supera_ingenua": 1.0,
+        "por_fase": {
+          "A": {
+            "origens": [
+              "2023-12",
+              "2024-08"
+            ],
+            "mae_modelo": 17.555277859026596,
+            "mae_ingenua": 37.36507936507937,
+            "razao": 0.4698311406621391
+          },
+          "B": {
+            "origens": [
+              "2024-09",
+              "2025-04"
+            ],
+            "mae_modelo": 21.10759035504846,
+            "mae_ingenua": 28.133928571428573,
+            "razao": 0.7502539256634171
+          },
+          "C": {
+            "origens": [
+              "2025-05",
+              "2025-12"
+            ],
+            "mae_modelo": 21.839711798305373,
+            "mae_ingenua": 26.738095238095237,
+            "razao": 0.81680133172647
+          }
+        }
+      },
+      "retroteste_2026": {
+        "meses": 6,
+        "treino_ate": "2025-12-01",
+        "mae_modelo": 22.57158406865538,
+        "mae_ingenua": 26.666666666666668,
+        "cobertura_intervalo_80": 0.8571428571428571
+      },
+      "proporcao_meses_pico_previstos": 0.2857142857142857,
+      "semilargura_relativa_intervalo_80": {
+        "avaliacao_origem_2024-12": 0.2967372229043816,
+        "avaliacao_origem_2025-06": 0.2931209251403568,
+        "previsao_futura": 0.2960720145720496
+      }
+    },
+    "idosos": {
+      "por_regiao": [
+        {
+          "regiao": "Blumenau",
+          "meses": 12,
+          "mae_modelo": 25.947405396937388,
+          "mae_ingenua": 27.166666666666668,
+          "modelo_supera_ingenua": true,
+          "modelo_selecionado": "nivel_dia_util+xgboost",
+          "mae_2025_nivel_dia_util": 22.718916960005505,
+          "mae_2025_xgboost": 32.43156109098745,
+          "cobertura_intervalo_80_2025": 0.9166666666666666,
+          "pico_acerto_modelo": 0.5833333333333334,
+          "pico_acerto_ingenua": 0.75,
+          "pico_relativo_acerto_modelo": 0.3333333333333333,
+          "pico_relativo_acerto_ingenua": 0.3333333333333333,
+          "mae_movel_modelo": 24.01727896191411,
+          "mae_movel_ingenua": 32.986666666666665
+        },
+        {
+          "regiao": "Caçador",
+          "meses": 12,
+          "mae_modelo": 5.641248602137151,
+          "mae_ingenua": 6.916666666666667,
+          "modelo_supera_ingenua": true,
+          "modelo_selecionado": "nivel_dia_util+xgboost",
+          "mae_2025_nivel_dia_util": 5.29352260691732,
+          "mae_2025_xgboost": 6.073266080695725,
+          "cobertura_intervalo_80_2025": 0.3333333333333333,
+          "pico_acerto_modelo": 0.6666666666666666,
+          "pico_acerto_ingenua": 0.5,
+          "pico_relativo_acerto_modelo": 0.3333333333333333,
+          "pico_relativo_acerto_ingenua": 0.3333333333333333,
+          "mae_movel_modelo": 5.010931765570511,
+          "mae_movel_ingenua": 7.2799999999999985
+        },
+        {
+          "regiao": "Chapecó",
+          "meses": 12,
+          "mae_modelo": 28.081153475750686,
+          "mae_ingenua": 28.333333333333332,
+          "modelo_supera_ingenua": true,
+          "modelo_selecionado": "nivel_dia_util+xgboost",
+          "mae_2025_nivel_dia_util": 24.720143562472003,
+          "mae_2025_xgboost": 31.442163389029364,
+          "cobertura_intervalo_80_2025": 0.4166666666666667,
+          "pico_acerto_modelo": 0.5,
+          "pico_acerto_ingenua": 0.5,
+          "pico_relativo_acerto_modelo": 0.0,
+          "pico_relativo_acerto_ingenua": 0.3333333333333333,
+          "mae_movel_modelo": 19.839105026524745,
+          "mae_movel_ingenua": 27.126666666666665
+        },
+        {
+          "regiao": "Criciúma",
+          "meses": 12,
+          "mae_modelo": 20.922117103747365,
+          "mae_ingenua": 17.416666666666668,
+          "modelo_supera_ingenua": false,
+          "modelo_selecionado": "nivel_dia_util+xgboost",
+          "mae_2025_nivel_dia_util": 21.343821575418385,
+          "mae_2025_xgboost": 22.34111867486888,
+          "cobertura_intervalo_80_2025": 0.6666666666666666,
+          "pico_acerto_modelo": 0.5833333333333334,
+          "pico_acerto_ingenua": 0.6666666666666666,
+          "pico_relativo_acerto_modelo": 0.0,
+          "pico_relativo_acerto_ingenua": 0.0,
+          "mae_movel_modelo": 16.175852074886453,
+          "mae_movel_ingenua": 19.58
+        },
+        {
+          "regiao": "Florianópolis",
+          "meses": 12,
+          "mae_modelo": 22.78204921405376,
+          "mae_ingenua": 27.5,
+          "modelo_supera_ingenua": true,
+          "modelo_selecionado": "nivel_dia_util+xgboost",
+          "mae_2025_nivel_dia_util": 25.25641545162326,
+          "mae_2025_xgboost": 22.187276528571314,
+          "cobertura_intervalo_80_2025": 0.6666666666666666,
+          "pico_acerto_modelo": 0.6666666666666666,
+          "pico_acerto_ingenua": 0.6666666666666666,
+          "pico_relativo_acerto_modelo": 0.3333333333333333,
+          "pico_relativo_acerto_ingenua": 0.6666666666666666,
+          "mae_movel_modelo": 19.86522315835232,
+          "mae_movel_ingenua": 25.86666666666667
+        },
+        {
+          "regiao": "Joinville",
+          "meses": 12,
+          "mae_modelo": 24.60817700316349,
+          "mae_ingenua": 22.916666666666668,
+          "modelo_supera_ingenua": false,
+          "modelo_selecionado": "nivel_dia_util+xgboost",
+          "mae_2025_nivel_dia_util": 18.89929956157444,
+          "mae_2025_xgboost": 31.67195176528241,
+          "cobertura_intervalo_80_2025": 0.75,
+          "pico_acerto_modelo": 0.4166666666666667,
+          "pico_acerto_ingenua": 0.6666666666666666,
+          "pico_relativo_acerto_modelo": 0.0,
+          "pico_relativo_acerto_ingenua": 0.3333333333333333,
+          "mae_movel_modelo": 23.292627427333176,
+          "mae_movel_ingenua": 29.973333333333336
+        },
+        {
+          "regiao": "Lages",
+          "meses": 12,
+          "mae_modelo": 12.119042916838838,
+          "mae_ingenua": 12.5,
+          "modelo_supera_ingenua": true,
+          "modelo_selecionado": "nivel_dia_util+xgboost",
+          "mae_2025_nivel_dia_util": 11.147313533752985,
+          "mae_2025_xgboost": 13.7160889605293,
+          "cobertura_intervalo_80_2025": 0.6666666666666666,
+          "pico_acerto_modelo": 0.5,
+          "pico_acerto_ingenua": 0.5833333333333334,
+          "pico_relativo_acerto_modelo": 0.0,
+          "pico_relativo_acerto_ingenua": 0.3333333333333333,
+          "mae_movel_modelo": 9.174892461114156,
+          "mae_movel_ingenua": 12.346666666666668
+        }
+      ],
+      "media_simples_regioes": {
+        "mae_modelo": 20.01445624466124,
+        "mae_ingenua": 20.392857142857142,
+        "mae_2025_nivel_dia_util": 18.48277617882341,
+        "mae_2025_xgboost": 22.837632355709207,
+        "cobertura_intervalo_80_2025": 0.630952380952381,
+        "pico_acerto_modelo": 0.5595238095238095,
+        "pico_acerto_ingenua": 0.619047619047619,
+        "pico_relativo_acerto_modelo": 0.14285714285714285,
+        "pico_relativo_acerto_ingenua": 0.3333333333333333,
+        "mae_movel_modelo": 16.767987267956496,
+        "mae_movel_ingenua": 22.165714285714284
+      },
+      "modelo_supera_ingenua_na_media": true,
+      "regioes_em_que_supera_ingenua": 5,
+      "retroteste_movel": {
+        "origens": 25,
+        "primeira_origem": "2023-12",
+        "ultima_origem": "2025-12",
+        "horizonte_meses": 6,
+        "mae_modelo": 16.7679872679565,
+        "mae_ingenua": 22.165714285714284,
+        "mae_nivel_dia_util": 16.471157797984205,
+        "mae_xgboost": 19.40612087230724,
+        "razao_modelo_ingenua": 0.756483055398914,
+        "origens_em_que_supera_ingenua": 0.92,
+        "por_fase": {
+          "A": {
+            "origens": [
+              "2023-12",
+              "2024-08"
+            ],
+            "mae_modelo": 14.459989757593721,
+            "mae_ingenua": 25.126984126984127,
+            "razao": 0.5754765348884425
+          },
+          "B": {
+            "origens": [
+              "2024-09",
+              "2025-04"
+            ],
+            "mae_modelo": 20.8832730961466,
+            "mae_ingenua": 21.904761904761905,
+            "razao": 0.9533668152588665
+          },
+          "C": {
+            "origens": [
+              "2025-05",
+              "2025-12"
+            ],
+            "mae_modelo": 15.249198638924518,
+            "mae_ingenua": 19.095238095238095,
+            "razao": 0.7985864623875684
+          }
+        }
+      },
+      "retroteste_2026": {
+        "meses": 6,
+        "treino_ate": "2025-12-01",
+        "mae_modelo": 12.63631703971777,
+        "mae_ingenua": 21.761904761904763,
+        "cobertura_intervalo_80": 0.8333333333333334
+      },
+      "proporcao_meses_pico_previstos": 0.09523809523809523,
+      "semilargura_relativa_intervalo_80": {
+        "avaliacao_origem_2024-12": 0.3106854080206656,
+        "avaliacao_origem_2025-06": 0.334176084964847,
+        "previsao_futura": 0.36335116935723694
+      }
+    }
+  },
+  "sha256_saidas": {
+    "sc_serie_mensal_pericial.parquet": "6908261f7ab73ce1ca04faa5f57494a34afdcbcaeeb71b18a510a8b90eaf372f",
+    "sc_avaliacao_previsao_pericial.parquet": "7a15407d7f8e7f84610b767a12fa5c7713cce8c024fce970a300dc064ffdd653",
+    "sc_previsao_pericial.parquet": "19ec586a0352f209f2f717ff985ec3915d0cec7180c91d78bec3f08d173d664f",
+    "sc_calendario_unidades_moveis.parquet": "721bd93fdbcde479fc63fcb5b7495938db1429001395a71b09a04165c0c567ee",
+    "sc_serie_mensal_pericial_criancas.parquet": "419cd7b7229b968bf9543b6a77a814875a781b12c1c546badb45188dbfca1faa",
+    "sc_avaliacao_previsao_pericial_criancas.parquet": "f9f3e4f9a7c7edb9ab5340ba77803b6f1da2c05f9c0df69b6cbe0eddcbec2194",
+    "sc_previsao_pericial_criancas.parquet": "287ee2805b778919ed6a8fb17675158b23b4bb8a17d709b84f8b6d7b4eac5761",
+    "sc_calendario_unidades_moveis_criancas.parquet": "ca1cf245402f873d779b291fc019baadf1a720ca0c686c143d7755ea7f98e0e6",
+    "sc_serie_mensal_pericial_idosos.parquet": "baab284524a45b7339e05e8884956dc6dd511bf1e71ee21c31d236db801d7cc9",
+    "sc_avaliacao_previsao_pericial_idosos.parquet": "f7a0a141edfcd67184819cdc011b8dea47f8eeab8f9f0dbc69f47d374ec96198",
+    "sc_previsao_pericial_idosos.parquet": "4250dab5722b461d1192a0dcb0feb7afadd8ec93a8adda0e5c41744e56cf8107",
+    "sc_calendario_unidades_moveis_idosos.parquet": "12e8043f55937a1d2254ee7f101e9ddb85307b574b3b7af84b39826c3b3d37a8",
+    "sc_contexto_operacional_pericial.parquet": "4de8796d78d590278d0bb7436e6ad319af9f5f878be517a6e18a9ff1e4edef36",
+    "sc_contexto_regional_pericial.parquet": "a42de3495c3ca6984e89352c338f96339c63b4def800142e5e6b8077838dd384",
+    "sc_contexto_anual_pericial.parquet": "bbd83db046706c59c10eaa7c15e8daaf5c1eadd1a5e848f0d537033672a47811"
+  },
+  "versoes": {
+    "xgboost": "3.4.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "duckdb": "1.5.6",
+    "pyarrow": "25.0.1"
+  }
+}

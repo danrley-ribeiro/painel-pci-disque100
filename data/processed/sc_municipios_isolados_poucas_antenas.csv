@@ -1,0 +1,4 @@
+cod_ibge,municipio,regiao_intermediaria,populacao_2022,distancia_rodoviaria_km,pci_rodoviaria_municipio,erbs,operadoras,operadoras_dados,erbs_dados,cobertura,lista_operadoras
+4209805,Leoberto Leal,Blumenau,3330,73.51,Rio do Sul,2,2,2,2,baixa,"CLARO, TIM"
+4215604,Santa Rosa de Lima,Criciúma,2088,72.167,Tubarão,3,1,1,2,baixa,TIM
+4210852,Mirim Doce,Blumenau,2511,51.027,Rio do Sul,2,2,2,2,baixa,"CLARO, TIM"

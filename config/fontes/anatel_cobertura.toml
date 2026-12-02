@@ -1,0 +1,60 @@
+# =============================================================================
+# Fonte anatel_cobertura: cobertura de telefonia móvel por município (Anatel)
+# =============================================================================
+# Responsáveis: Iago (apoio: Olavo). Issue: CRISP 3, camada de cobertura de
+# telefonia móvel (sugestão da banca: viabilidade de comunicação em campo e de
+# envio de laudos nas áreas isoladas).
+#
+# A Anatel publica nos dados abertos um ZIP com a cobertura estimada de cada
+# município, trimestre a trimestre: % da área, dos moradores e dos domicílios
+# cobertos, por operadora e por tecnologia (2G a 5G). A estimativa vem do sistema
+# Mosaico, com as estações licenciadas e o modelo de propagação ITU-R P.1812.
+# Depende da fonte `geo` (distância pela estrada até a Polícia Científica).
+
+[fonte]
+nome = "anatel_cobertura"
+esquema = "anatel_cobertura"
+descricao = "Cobertura de telefonia móvel por município, operadora e tecnologia (Anatel, dados abertos)"
+responsaveis = ["Iago", "Olavo"]
+periodicidade_padrao = "mensal"
+
+# -----------------------------------------------------------------------------
+# O ZIP é atualizado uma vez por trimestre e tem ~330 MB (todos os trimestres,
+# por município e por setor censitário). Consultar todo mês pega o trimestre
+# novo poucas semanas depois de publicado; o bronze só guarda o CSV municipal
+# do trimestre mais recente (~35 MB), e só quando ele muda.
+# -----------------------------------------------------------------------------
+[recursos.cobertura_municipios]
+descricao = "Cobertura móvel por município, operadora e tecnologia, trimestre mais recente (CSV de dentro do ZIP)"
+periodicidade = "mensal"
+
+[anatel]
+url_zip = "https://www.anatel.gov.br/dadosabertos/paineis_de_dados/infraestrutura/cobertura_movel.zip"
+# arquivo municipal dentro do ZIP: Cobertura_AAAA_MM_Municipios.csv (pega o trimestre mais recente)
+padrao_arquivo = '^Cobertura_(\d{4})_(\d{2})_Municipios\.csv$'
+uf = "SC"
+# municípios de SC que a carga exige (fora disso, o arquivo veio truncado ou trocado)
+municipios_esperados = 295
+
+[cobertura]
+# Envio de laudos e comunicação da equipe em campo precisam de dados móveis:
+# a referência é a tecnologia 4G/5G somando todas as operadoras.
+#
+# Os limites são o quartil inferior de SC em 2026/09 (75% dos moradores e 33%
+# da área com 4G/5G). "Crítica" é a faixa bem abaixo disso. Um município cai na
+# faixa quando QUALQUER um dos dois (moradores ou área) está abaixo do limite:
+# a área conta porque o local do fato pode ser zona rural, longe da sede.
+baixa_moradores_pct = 75.0
+baixa_area_pct = 33.0
+critica_moradores_pct = 50.0
+critica_area_pct = 20.0
+# uma operadora "atende" o município se cobre com 4G/5G pelo menos esta fração dos moradores
+operadora_atende_moradores_pct = 50.0
+# Município isolado = mais que isto de distância pela estrada até a unidade da
+# Polícia Científica mais próxima (mesma faixa "distante" da fonte geo).
+isolado_acima_km = 50.0
+
+[exportacao]
+# saída para o painel, em data/processed/
+json = "sc_cobertura_movel_municipios.json"
+csv_lista = "sc_municipios_isolados_baixa_cobertura.csv"

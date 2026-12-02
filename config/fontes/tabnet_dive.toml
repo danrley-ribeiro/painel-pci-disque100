@@ -1,0 +1,72 @@
+# =============================================================================
+# Fonte tabnet_dive: notificações de violência (TABNET DIVE/SC, base SINAN)
+# =============================================================================
+# Responsáveis: Olavo, Iago. Issues: #47 (coleta) e #48 (limpeza e carga).
+#
+# Dois recursos por ano (arquivo violAA.dbf do TABNET): `notificacoes_<ano>`
+# (município x idade, por tipo de violência) e `mensal_<ano>` (município x mês da
+# notificação, por grupo etário, #53). Os recursos não ficam aqui: `coleta.py`
+# cria os dois por ano, de `ano_inicial` até o ano corrente, então o ano novo
+# entra sozinho quando a DIVE publicar o arquivo. Não é preciso editar nada na
+# virada do ano.
+
+[fonte]
+nome = "tabnet_dive"
+esquema = "tabnet_dive"
+descricao = "Notificações de violência doméstica, sexual e outras (TABNET DIVE/SC)"
+periodicidade_padrao = "mensal"
+
+[tabnet]
+# página do formulário (lista os arquivos/anos publicados e os códigos dos filtros)
+url_formulario = "http://200.19.223.105/cgi-bin/dh?sinan/def/violencia.def"
+# endereço que recebe a consulta (POST, o mesmo que o formulário usa)
+url_consulta = "http://200.19.223.105/cgi-bin/tabnet?sinan/def/violencia.def"
+ano_inicial = 2021
+# pausa entre consultas, para não sobrecarregar o servidor da DIVE
+pausa_s = 1.0
+
+# Consulta: município de residência (SC) nas linhas, idade simples nas colunas.
+# O filtro de faixa etária (criança, adolescente, idoso) é feito na limpeza,
+# a partir da idade simples, porque a faixa etária pronta do TABNET (15 a 19 anos)
+# mistura adolescente e adulto.
+linha = "Município_Resid_SC"
+coluna = "Idade_Detalhada"
+incremento = "Frequência"
+# valor da opção que marca "tem esse tipo de violência" nos campos abaixo
+rotulo_sim = "Sim"
+
+# Periodicidade: o ano corrente ainda recebe notificações; os anteriores só têm
+# ajustes tardios.
+periodicidade_ano_corrente = "diaria"
+periodicidade_anos_anteriores = "mensal"
+
+# Consulta mensal (#53): município nas linhas, mês da notificação nas colunas e
+# um filtro de idades simples por grupo etário (grupos disjuntos). A coluna do
+# formulário é a opção que começa com `coluna_mensal`.
+coluna_mensal = "Mês_da_Not"
+campo_idade = "SIdade_Detalhada"
+grupos_mensais = ["crianca", "adolescente", "idoso"]
+
+# Quantas idades simples o catálogo do TABNET tem em cada grupo. Se o catálogo
+# mudar, a coleta mensal para em vez de filtrar idades erradas.
+[tabnet.idades_por_grupo]
+crianca = 12
+adolescente = 6
+idoso = 21
+
+# tipo de violência -> campo do TABNET. Uma notificação pode ter mais de um tipo,
+# então a soma dos tipos passa do total. "total" é a consulta sem filtro.
+[tabnet.tipos]
+total = ""
+fisica = "Viol.Física"
+psicologica = "Viol.Psico/moral"
+tortura = "Viol_Tortura"
+sexual = "Viol_Sexual"
+trafico_seres_humanos = "Traf.Seres_Huma"
+financeira = "Viol_Finan/Econo"
+negligencia_abandono = "Viol_Negli/Aband"
+trabalho_infantil = "Viol_Trab.Infant"
+intervencao_legal = "Viol_Intrv_Legal"
+
+# Preenchido por coleta.py (um recurso por ano).
+[recursos]

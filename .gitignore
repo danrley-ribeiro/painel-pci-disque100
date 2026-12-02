@@ -1,0 +1,88 @@
+# =============================================================================
+# Ambientes virtuais, caches e ferramentas Python
+# =============================================================================
+.venv/
+venv/
+ENV/
+env/
+.Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.log
+
+# =============================================================================
+# Segredos e configuração local
+# =============================================================================
+# Antes havia um `.*` geral aqui, que excluía qualquer arquivo iniciado por
+# ponto. Isso deixava de fora `.streamlit/config.toml`, que o README manda usar,
+# e `.agents/skills/ibge-data-analysis/`, que é dependência de execução do
+# gerador de mapas. A exclusão passou a ser nominal.
+.env
+.env.*
+*.env
+.streamlit/secrets.toml
+.streamlit/credentials.toml
+
+# =============================================================================
+# Sistema operacional e editores
+# =============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# =============================================================================
+# Saídas de ferramentas de automação
+# =============================================================================
+.playwright-mcp/
+
+# =============================================================================
+# Backups e artefatos grandes regeneraveis
+# =============================================================================
+data/_backup_pre_correcao/
+
+
+# =============================================================================
+# Pipeline de dados (pipeline/): camadas regeneráveis com `python -m pipeline <fonte>`
+# =============================================================================
+# Vão para o git o código, a configuração, os notebooks, data/processed/ (painel)
+# e as bases DuckDB: data/database/fontes/fonte_<fonte>.duckdb (cada dupla só
+# commita a sua) e a base de trabalho data/database/grupo3.duckdb.
+data/bronze/
+data/silver/
+data/gold/
+data/quarentena/
+data/logs/
+data/database/**/*.wal
+data/database/**/*.montando.duckdb
+data/database/**/*.compactando.duckdb
+
+# Saidas regeneraveis da classificacao XGBoost (#33)
+data/processed/sc_grupo_vulneravel_xgboost_predicoes.parquet
+data/processed/sc_grupo_vulneravel_xgboost_relatorio.json
+data/processed/sc_pericial_impacto_grupo_vulneravel_xgboost.parquet
+data/processed/sc_pericial_sem_rotulo_xgboost.parquet
+
+# =============================================================================
+# Repositório público (painel-pci-disque100): sem as bases específicas
+# =============================================================================
+# Só a base comum que alimenta o painel (data/database/grupo3.duckdb, via Git LFS)
+# e as saídas dos modelos (data/processed) são publicadas. As bases brutas e as
+# bases por fonte ficam fora e são regeneradas pelos pipelines.
+data/raw/
+data/database/fontes/
+data/database/sc_disque100_analitico.*

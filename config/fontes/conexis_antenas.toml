@@ -1,0 +1,77 @@
+# =============================================================================
+# Fonte conexis_antenas: antenas (ERBs) de telefonia móvel de SC
+# =============================================================================
+# Responsáveis: Iago, Olavo. Issue: #30 (camada de cobertura de telefonia móvel).
+#
+# O Mapa de Antenas da Conexis (sindicato das operadoras) publica a relação
+# completa das ERBs do país, feita a partir dos dados da Anatel, num ZIP com uma
+# planilha por mês. Pegamos só as de SC. Depende da fonte `geo` (população, área e
+# distância até a Polícia Científica, para o cruzamento da gold).
+#
+# Complementa a fonte `anatel_cobertura`: a Anatel dá a cobertura estimada (% de
+# moradores e de área com sinal); esta fonte dá a infraestrutura (quantas antenas e
+# operadoras 4G/5G há em cada município). As saídas têm nomes próprios para não
+# sobrescrever as da Anatel.
+
+[fonte]
+nome = "conexis_antenas"
+esquema = "conexis_antenas"
+descricao = "Antenas (ERBs) de telefonia móvel em SC: operadoras, tecnologias e cobertura por município"
+responsaveis = ["Iago", "Olavo"]
+periodicidade_padrao = "semanal"
+
+# -----------------------------------------------------------------------------
+# A página publica o arquivo uma vez por mês ("Atualizado em: Setembro/2026").
+# Consultar toda semana é barato (só baixa de novo se o conteúdo mudou).
+# -----------------------------------------------------------------------------
+[recursos.erbs_brasil]
+descricao = "Relação completa das ERBs do país (planilha em ZIP); a limpeza fica só com SC"
+periodicidade = "semanal"
+
+[conexis]
+# página com o link da relação completa e o mês de referência
+url_pagina = "https://conexis.org.br/numeros/mapa-de-antenas/"
+# usada se o link não for achado na página
+url_zip_padrao = "https://conexis.org.br/wp-content/uploads/estados_mapa/ERBS.zip"
+# aba com as ERBs (a primeira aba é o resumo por UF, empresa e tecnologia)
+aba_dados = "ERBs - Brasil"
+aba_resumo = "Resumo - ERBs por UF"
+uf = "SC"
+# número de ERBs de SC que a carga aceita (fora disso, a planilha veio truncada ou trocada)
+erbs_sc_minimo = 2000
+erbs_sc_maximo = 20000
+
+# Nome da empresa na planilha -> nome curto. O que não estiver aqui fica como veio.
+[conexis.operadoras]
+"UNIFIQUE TELECOMUNICACOES S/A" = "UNIFIQUE"
+"Iez! Telecom Ltda." = "IEZ"
+"Amazonia Servicos Digitais e Telecomunicacoes S.A." = "AMAZONIA"
+
+# -----------------------------------------------------------------------------
+# Regras de negócio da gold (issue #30)
+# -----------------------------------------------------------------------------
+[cobertura]
+# Há uma ERB por operadora e estação, sem raio de alcance: o que se mede aqui é
+# presença de infraestrutura (quantas operadoras e antenas servem o município), não
+# área coberta. O envio de laudos precisa de dados móveis (3G ou melhor, na prática 4G).
+#
+# Município de baixa cobertura = tem menos de `min_operadoras_dados` operadoras com
+# 4G ou 5G, ou menos de `min_erbs_dados` ERBs com 4G ou 5G.
+min_operadoras_dados = 2
+min_erbs_dados = 3
+# Município isolado = mais que isto de distância pela estrada até a unidade da
+# Polícia Científica mais próxima (mesma faixa "distante" da fonte geo).
+isolado_acima_km = 50.0
+
+[limites]
+# Retângulo envolvente de SC (o mesmo de config/fontes/geo.toml): ponto fora dele é
+# coordenada errada.
+lon_min = -54.0
+lon_max = -48.2
+lat_min = -29.5
+lat_max = -25.8
+
+[exportacao]
+# saída para o painel, em data/processed/
+json = "sc_antenas_movel_municipios.json"
+csv_lista = "sc_municipios_isolados_poucas_antenas.csv"

@@ -1,0 +1,113 @@
+# =============================================================================
+# Parâmetros gerais do pipeline de dados do Grupo 3
+# =============================================================================
+# Vale para todas as fontes. Cada fonte tem o próprio arquivo em
+# `config/fontes/<fonte>.toml`, com os parâmetros que só ela usa.
+#
+# Qualquer chave pode ser sobrescrita por variável de ambiente no formato
+# G3_<SECAO>__<CHAVE>, por exemplo G3_HTTP__TIMEOUT_S=90.
+# Os caminhos são relativos à raiz do repositório.
+
+[projeto]
+nome = "grupo-3"
+uf_sigla = "SC"
+uf_codigo = 42
+fuso = "America/Sao_Paulo"
+
+[caminhos]
+# Camadas da arquitetura medalhão:
+#   bronze  -> resposta da fonte exatamente como veio, imutável, uma versão por coleta
+#   silver  -> dado limpo, tipado e validado (Parquet, uma tabela por arquivo)
+#   gold    -> modelo analítico no DuckDB, um esquema por fonte
+bronze = "data/bronze"
+silver = "data/silver"
+gold = "data/gold"
+quarentena = "data/quarentena"
+processados = "data/processed"      # saídas no formato que o painel Streamlit lê
+# Cada fonte grava no próprio arquivo (só a dupla dona mexe nele, sem conflito
+# no git); `python -m pipeline montar` junta todos na base de trabalho.
+bases_fontes = "data/database/fontes"
+base_duckdb = "data/database/grupo3.duckdb"
+logs = "data/logs"
+
+[http]
+# Identificação honesta na coleta: as APIs públicas pedem um User-Agent com contato.
+user_agent = "grupo3-ine5687-ufsc/1.0 (+https://codigos.ufsc.br/ine5687_2026_2/grupo-3)"
+timeout_s = 120
+tentativas = 5
+backoff_inicial_s = 5.0
+backoff_maximo_s = 120.0
+# códigos que valem nova tentativa (sobrecarga, limite de taxa, falha temporária)
+status_repetir = [408, 425, 429, 500, 502, 503, 504]
+
+[atualizacao]
+# Modo observação (`--observar`): a cada ciclo, o pipeline consulta o frescor de
+# cada recurso e só coleta o que venceu. O ciclo nunca é menor que este piso.
+intervalo_minimo_s = 300
+intervalo_padrao_s = 3600
+# Periodicidade de um recurso que não declara nenhuma (nem a fonte).
+periodicidade_padrao = "semanal"
+
+[atualizacao.periodicidades]
+# Periodicidades disponíveis para TODAS as fontes: nome = horas de validade de
+# uma coleta. Para criar uma nova, acrescente uma linha (ex.: quinzenal = 360) e
+# use o nome no recurso: `periodicidade = "quinzenal"` em config/fontes/<fonte>.toml.
+# Exceção pontual: `ttl_horas = <número>` no recurso, que vence o nome.
+a_cada_execucao = 0
+horaria = 1
+diaria = 24
+semanal = 168
+quinzenal = 360
+mensal = 720
+trimestral = 2160
+semestral = 4320
+anual = 8760
+
+# =============================================================================
+# Fontes da base. Cada uma tem um esquema próprio no DuckDB e, quando
+# implementada, um pacote em pipeline/fontes/<nome>/ e config/fontes/<nome>.toml.
+# Chave de município em todas: cod_ibge (texto, 7 dígitos), de geo.dim_municipios.
+# =============================================================================
+[fontes.geo]
+descricao = "Municípios, malha territorial, malha viária, transportes e acesso à PCI"
+responsaveis = ["Jiliard", "Danrley"]
+issues = [43]
+
+[fontes.disque100]
+descricao = "Denúncias do Disque 100 em SC"
+responsaveis = ["Davi", "Matheus"]
+issues = [45, 46]
+
+[fontes.tabnet_dive]
+descricao = "Notificações de violência contra crianças e idosos (TABNET DIVE/SC)"
+responsaveis = ["Olavo", "Iago"]
+issues = [47, 48]
+
+[fontes.unidades]
+descricao = "Unidades da Polícia Científica e da Polícia Civil"
+responsaveis = ["Manuela", "Vinicius"]
+issues = [49]
+
+[fontes.ibge]
+descricao = "População do IBGE: Censo 2022, estimativas anuais e faixas etárias"
+responsaveis = ["Manuela", "Vinicius"]
+issues = [50]
+
+[fontes.anatel_cobertura]
+descricao = "Cobertura de telefonia móvel por município, operadora e tecnologia (Anatel)"
+responsaveis = ["Iago", "Olavo"]
+issues = []
+
+[fontes.osrm]
+descricao = "Tempo e distância pela estrada até a unidade da Polícia Científica mais próxima (OSRM)"
+responsaveis = ["Iago", "Olavo"]
+issues = []
+
+[fontes.conexis_antenas]
+descricao = "Antenas (ERBs) de telefonia móvel em SC: operadoras, tecnologias e infraestrutura por município (Conexis/Anatel)"
+responsaveis = ["Iago", "Olavo"]
+issues = [30]
+
+[qualidade]
+# Uma carga é bloqueada se a fração de linhas em quarentena passar deste limite.
+fracao_maxima_quarentena = 0.02

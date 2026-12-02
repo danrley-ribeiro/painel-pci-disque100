@@ -1,0 +1,261 @@
+# =============================================================================
+# Fonte UNIDADES: unidades da Polícia Científica de SC (PCI-SC)
+# =============================================================================
+# Issue #49. Responsáveis: Manuela e Vinicius.
+#
+# Raspa o portal da PCI-SC (lista de unidades + página de cada uma) e carrega
+# nome, sigla, vínculo, responsável, contato, endereço e telefone de cada
+# serviço (identificação, medicina legal, criminalística) e as coordenadas
+# do mapa da própria página.
+#
+# Polícia Civil: não há dado aberto das delegacias de SC. O portal da PC-SC
+# (sistemas.pc.sc.gov.br/publicacoes/pesquisa.unidades.php) só tem uma consulta
+# por município, sem download nem API. Ver docs/pipeline/unidades.md.
+
+[fonte]
+nome = "unidades"
+esquema = "unidades"
+descricao = "Unidades da Polícia Científica de SC"
+responsaveis = ["Manuela", "Vinicius"]
+periodicidade_padrao = "semanal"
+
+[recursos.pci_portal]
+descricao = "Lista de unidades e página de cada unidade no portal da PCI-SC"
+periodicidade = "semanal"
+url_lista = "https://www.policiacientifica.sc.gov.br/unidades/"
+# pausa entre uma página e outra (s), para não sobrecarregar o portal
+pausa_s = 0.5
+
+# -----------------------------------------------------------------------------
+# Regras de negócio e de qualidade
+# -----------------------------------------------------------------------------
+[coordenadas]
+# A coordenada vem do mapa (Google Maps) da página da unidade. Sem mapa na
+# página, usa a da referência abaixo. Se as duas existirem e ficarem mais
+# longe que isto, a unidade é sinalizada para conferência.
+alerta_divergencia_km = 5.0
+
+[limites]
+# retângulo de SC com folga (mesmo de config/fontes/geo.toml)
+lon_min = -54.0
+lon_max = -48.2
+lat_min = -29.5
+lat_max = -25.8
+
+[unidades]
+quantidade_minima = 30
+
+# -----------------------------------------------------------------------------
+# Referência conferida pela dupla: município (código IBGE) de cada unidade e
+# a coordenada usada quando a página não traz mapa. Unidade nova no portal
+# que não esteja aqui entra com o município pelo nome e vai para conferência.
+# -----------------------------------------------------------------------------
+[referencia.ararangua]
+municipio = "Araranguá"
+cod_ibge = "4201406"
+lat = -28.9355
+lon = -49.4925
+rodovia_principal = "BR-101 (km 412)"
+
+[referencia.balneario-camboriu]
+municipio = "Balneário Camboriú"
+cod_ibge = "4202008"
+lat = -26.9926
+lon = -48.6346
+rodovia_principal = "BR-101 (km 135)"
+
+[referencia.blumenau]
+municipio = "Blumenau"
+cod_ibge = "4202404"
+lat = -26.9194
+lon = -49.0661
+rodovia_principal = "BR-470 / SC-108 (Vale do Itajaí)"
+
+[referencia.brusque]
+municipio = "Brusque"
+cod_ibge = "4202909"
+lat = -27.0984
+lon = -48.9113
+rodovia_principal = "SC-486 (Acesso à BR-101 / Itajaí)"
+
+[referencia.cacador]
+municipio = "Caçador"
+cod_ibge = "4203006"
+lat = -26.7753
+lon = -51.0125
+rodovia_principal = "SC-350 / SC-135 (Meio-Oeste)"
+
+[referencia.campos-novos]
+municipio = "Campos Novos"
+cod_ibge = "4203600"
+lat = -27.4019
+lon = -51.2253
+rodovia_principal = "BR-282 / BR-470 (Trevo Central)"
+
+[referencia.canoinhas]
+municipio = "Canoinhas"
+cod_ibge = "4203808"
+lat = -26.1772
+lon = -50.3956
+rodovia_principal = "BR-280 / SC-477 (Planalto Norte)"
+
+[referencia.chapeco]
+municipio = "Chapecó"
+cod_ibge = "4204202"
+lat = -27.1004
+lon = -52.6152
+rodovia_principal = "BR-282 / BR-480 / SC-480 (Oeste)"
+
+[referencia.concordia]
+municipio = "Concórdia"
+cod_ibge = "4204301"
+lat = -27.2336
+lon = -52.0261
+rodovia_principal = "BR-153 (Transbrasiliana) / SC-283"
+
+[referencia.criciuma]
+municipio = "Criciúma"
+cod_ibge = "4204608"
+lat = -28.6775
+lon = -49.3708
+rodovia_principal = "SC-445 / Via Rápida (Acesso BR-101)"
+
+[referencia.curitibanos]
+municipio = "Curitibanos"
+cod_ibge = "4204806"
+lat = -27.2828
+lon = -50.5844
+rodovia_principal = "BR-470 / SC-120 (Região Central)"
+
+[referencia.florianopolis]
+municipio = "Florianópolis"
+cod_ibge = "4205407"
+lat = -27.5954
+lon = -48.548
+rodovia_principal = "BR-282 (Via Expressa) / SC-401 / SC-405"
+
+[referencia.itajai]
+municipio = "Itajaí"
+cod_ibge = "4208203"
+lat = -26.9078
+lon = -48.6619
+rodovia_principal = "BR-101 (km 118) / BR-470 (Acesso Porto)"
+
+[referencia.jaragua-do-sul]
+municipio = "Jaraguá do Sul"
+cod_ibge = "4208906"
+lat = -26.4851
+lon = -49.0722
+rodovia_principal = "BR-280 / SC-110 (Norte)"
+
+[referencia.joacaba]
+municipio = "Joaçaba"
+cod_ibge = "4209003"
+lat = -27.1756
+lon = -51.5036
+rodovia_principal = "BR-282 / SC-150 (Vale do Rio do Peixe)"
+
+[referencia.joinville]
+municipio = "Joinville"
+cod_ibge = "4209102"
+lat = -26.3044
+lon = -48.8487
+rodovia_principal = "BR-101 (km 40) / BR-280 / SC-418"
+
+[referencia.lages]
+municipio = "Lages"
+cod_ibge = "4209300"
+lat = -27.8157
+lon = -50.326
+rodovia_principal = "BR-282 (km 215) / BR-116 (km 245) / SC-114"
+
+[referencia.laguna]
+municipio = "Laguna"
+cod_ibge = "4209409"
+lat = -28.4819
+lon = -48.7806
+rodovia_principal = "BR-101 (Ponte Anita Garibaldi) / SC-100"
+
+[referencia.mafra]
+municipio = "Mafra"
+cod_ibge = "4210100"
+lat = -26.1136
+lon = -49.8058
+rodovia_principal = "BR-116 (km 4) / BR-280 (Planalto Norte)"
+
+[referencia.palhoca]
+municipio = "Palhoça"
+cod_ibge = "4211900"
+lat = -27.6455
+lon = -48.6689
+rodovia_principal = "BR-101 (km 212) / BR-282 (Trevo Palhoça)"
+
+[referencia.porto-uniao]
+municipio = "Porto União"
+cod_ibge = "4213609"
+lat = -26.2383
+lon = -51.0783
+rodovia_principal = "BR-280 / BR-153 (Divisa SC/PR)"
+
+[referencia.rio-do-sul]
+municipio = "Rio do Sul"
+cod_ibge = "4214805"
+lat = -27.2142
+lon = -49.6433
+rodovia_principal = "BR-470 (km 140) / SC-350 (Alto Vale)"
+
+[referencia.sao-bento-do-sul]
+municipio = "São Bento do Sul"
+cod_ibge = "4215802"
+lat = -26.2503
+lon = -49.3789
+rodovia_principal = "SC-418 / Acesso BR-280"
+
+[referencia.sao-joaquim]
+municipio = "São Joaquim"
+cod_ibge = "4216503"
+lat = -28.2936
+lon = -49.9317
+rodovia_principal = "SC-114 / SC-390 (Serra do Rio do Rastro)"
+
+[referencia.sao-jose]
+municipio = "São José"
+cod_ibge = "4216602"
+lat = -27.6136
+lon = -48.6366
+rodovia_principal = "BR-101 (km 205) / BR-282 (Continente)"
+
+[referencia.sao-lourenco-do-oeste]
+municipio = "São Lourenço do Oeste"
+cod_ibge = "4216909"
+lat = -26.3578
+lon = -52.8514
+rodovia_principal = "SC-157 / SC-480 (Noroeste)"
+
+[referencia.sao-miguel-do-oeste]
+municipio = "São Miguel do Oeste"
+cod_ibge = "4217204"
+lat = -26.7264
+lon = -53.5186
+rodovia_principal = "BR-282 / BR-163 (Extremo Oeste)"
+
+[referencia.tubarao]
+municipio = "Tubarão"
+cod_ibge = "4218707"
+lat = -28.4739
+lon = -49.0069
+rodovia_principal = "BR-101 (km 335) / SC-370"
+
+[referencia.videira]
+municipio = "Videira"
+cod_ibge = "4219309"
+lat = -27.0083
+lon = -51.1517
+rodovia_principal = "SC-355 / SC-135 (Meio-Oeste)"
+
+[referencia.xanxere]
+municipio = "Xanxerê"
+cod_ibge = "4219507"
+lat = -26.8747
+lon = -52.4036
+rodovia_principal = "BR-282 (km 500) / SC-480"

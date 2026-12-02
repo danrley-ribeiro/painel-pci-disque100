@@ -1,0 +1,763 @@
+{
+  "issue": 54,
+  "origem": "feedback da banca na #34 (itens 2 e 3)",
+  "versao_contrato": 1,
+  "situacao": "gerada",
+  "tipo_modelo_saida": "Indicador por Bayes empírico (beta-binomial e Poisson-gama) e regressões de associação (binomial e binomial negativa com erro agrupado por município); não é previsão",
+  "objetivo": "Apontar onde as notificações da Saúde (SINAN) e as denúncias do Disque 100 divergem, indício de subnotificação, e testar se tempo de estrada e telefonia explicam o indício de forma diferente em crianças e em idosos",
+  "unidade": "município (295) x público; regressões em município x ano",
+  "periodo": "2021 a 2025 (anos completos nas duas fontes; 2026 fora)",
+  "bases": {
+    "sinan": "tabnet_dive.notificacoes, tipo_violencia = 'total' (todas as violências notificadas), município de residência; crianças = criança (0 a 11) + adolescente (12 a 17); idosos = 60+",
+    "disque100": "disque100.registros_sc: denúncias únicas com grão confiável, todas as violações, município do fato; is_crianca / is_idoso",
+    "disque100_pericial": "disque100.fato_denuncias (recorte pericial da #46), usado na replicação do IRR",
+    "populacao": "ibge.populacao_faixa_etaria (Censo 2022) x ibge.populacao_anual; crianças = 0 a 14 + 0.6 x 15 a 19; 2023 = média de 2022 e 2024",
+    "tempo_estrada": "osrm.matriz_tempo, partida da sede, PCI mais rápida (mesma medida do IRR da #10)",
+    "telefonia": "anatel_cobertura.cobertura_municipio (2026-09): moradores com 4G/5G; conexis_antenas.cobertura_municipio: antenas por 10 mil hab. (sensibilidade)",
+    "zonas": "sc_zonas_prioritarias_municipios.parquet (#32)"
+  },
+  "integracoes": {
+    "sha256": {
+      "geo.dim_municipios+anatel+conexis": "4f1838bf041781d4979cc3fabdbe3154e6d33dafdff5d22c3d3a005f74916aa4",
+      "osrm.matriz_tempo(sede)": "6a26b3614f19f887e9dbbe8a283e18ec42a3edcc887f7f5273f41c9f8c9a515d",
+      "ibge.populacao_faixa_etaria": "f7b87df8479690cc4bc98241e9a3e254e94d2f5fd99a0dbf810f4dcda54b71bf",
+      "ibge.populacao_anual": "e89d0946bbc3f9ddb361d6c08ea35d104a376e4e69a4baff4e3af30a07a35da6",
+      "disque100.registros_sc": "d99dc4309b746b768ad36f8977628111b631efc6a4af5c662e5cc6f2a4d0e509",
+      "disque100.fato_denuncias": "3c26ebb2d2b5a8f45bf0e5a2b18711f0759831a8f98b626fd8b89878d33b7afd",
+      "tabnet_dive.notificacoes": "a2c9ea536c45db23382f9f60af568e8ad4d4f3db2fc75b98a2c3abe3067d7915",
+      "sc_zonas_prioritarias_municipios.parquet": "bd8fcd7e1560e7445f165cfa9e1b0a92e7a4b382fe3e1650c03a3417f133d5ea"
+    },
+    "periodo_anatel": "2026-09",
+    "conferencia_sinan": [
+      {
+        "ano": 2021,
+        "total_tipo_site": 14694,
+        "total_carregado": 14694,
+        "diferenca": 0
+      },
+      {
+        "ano": 2022,
+        "total_tipo_site": 17125,
+        "total_carregado": 17125,
+        "diferenca": 0
+      },
+      {
+        "ano": 2023,
+        "total_tipo_site": 22562,
+        "total_carregado": 22562,
+        "diferenca": 0
+      },
+      {
+        "ano": 2024,
+        "total_tipo_site": 22428,
+        "total_carregado": 22428,
+        "diferenca": 0
+      },
+      {
+        "ano": 2025,
+        "total_tipo_site": 27988,
+        "total_carregado": 27988,
+        "diferenca": 0
+      }
+    ]
+  },
+  "regra_indicio": {
+    "proporcao": "p = SINAN / (SINAN + Disque 100) no município e público, somando 2021 a 2025; equivale à razão R = SINAN / Disque 100 = p / (1 - p) e não explode quando o Disque 100 é zero",
+    "suavizacao": "Bayes empírico beta-binomial por público: prior Beta(alfa, beta) por máxima verossimilhança com os 295 municípios; p suavizada = (SINAN + alfa) / (SINAN + Disque 100 + alfa + beta)",
+    "referencia": "média do prior, alfa / (alfa + beta): a proporção do município típico do estado",
+    "indicio": "'Saúde abaixo do esperado' se P(R < R_referência / 2 | dados) >= 0.9; 'Disque 100 abaixo do esperado' se P(R > R_referência x 2 | dados) >= 0.9; senão 'sem indício'. R = SINAN / Disque 100. O limite de tamanho evita que desvios pequenos virem indício nos municípios grandes, onde a incerteza é mínima",
+    "registro_baixo_dois_canais": "(SINAN + Disque 100) por habitante do público suavizado por Poisson-gama; marcado se P(taxa < taxa do município típico / 2) >= 0.9",
+    "indicio_subnotificacao": "verdadeiro se houver indício em qualquer sentido ou registro baixo nos dois canais",
+    "intervalo": "intervalo de credibilidade de 90% da proporção (quantis da Beta a posteriori)"
+  },
+  "parametros_por_publico": {
+    "criancas": {
+      "prior_beta": {
+        "alfa": 2.2991718354694437,
+        "beta": 2.9814023493891137,
+        "peso_equivalente_casos": 5.2805741848585575
+      },
+      "limites_indicio_razao": [
+        0.38558563488429226,
+        1.542342539537169
+      ],
+      "proporcao_referencia": 0.4354018625591997,
+      "razao_referencia": 0.7711712697685845,
+      "proporcao_estadual_agregada": 0.5033444614513155,
+      "razao_estadual_agregada": 1.013467931762479,
+      "prior_gama_registro": {
+        "forma": 2.898720853128601,
+        "taxa": 343.73488305837856
+      },
+      "taxa_registro_referencia_100mil": 843.3013336724088,
+      "municipios_sem_registro": 0,
+      "municipios_por_indicio": {
+        "sem indício": 230,
+        "Disque 100 abaixo do esperado": 34,
+        "Saúde abaixo do esperado": 31
+      },
+      "municipios_registro_baixo_dois_canais": 20,
+      "municipios_com_indicio": 84
+    },
+    "idosos": {
+      "prior_beta": {
+        "alfa": 1.976030385638532,
+        "beta": 7.331672538373777,
+        "peso_equivalente_casos": 9.30770292401231
+      },
+      "limites_indicio_razao": [
+        0.13475986381661498,
+        0.5390394552664599
+      ],
+      "proporcao_referencia": 0.2123005430846644,
+      "razao_referencia": 0.26951972763322996,
+      "proporcao_estadual_agregada": 0.18223987185476873,
+      "razao_estadual_agregada": 0.22285247908590083,
+      "prior_gama_registro": {
+        "forma": 3.6161102743641553,
+        "taxa": 889.9086030264859
+      },
+      "taxa_registro_referencia_100mil": 406.3462542182583,
+      "municipios_sem_registro": 0,
+      "municipios_por_indicio": {
+        "sem indício": 264,
+        "Saúde abaixo do esperado": 22,
+        "Disque 100 abaixo do esperado": 9
+      },
+      "municipios_registro_baixo_dois_canais": 9,
+      "municipios_com_indicio": 40
+    }
+  },
+  "totais": {
+    "criancas": {
+      "sinan": 41764,
+      "disque100": 41209,
+      "disque100_pericial": 36894,
+      "por_ano": {
+        "2021": {
+          "sinan": 5758,
+          "disque100": 3167
+        },
+        "2022": {
+          "sinan": 6155,
+          "disque100": 5337
+        },
+        "2023": {
+          "sinan": 8138,
+          "disque100": 8735
+        },
+        "2024": {
+          "sinan": 9249,
+          "disque100": 11581
+        },
+        "2025": {
+          "sinan": 12464,
+          "disque100": 12389
+        }
+      }
+    },
+    "idosos": {
+      "sinan": 5461,
+      "disque100": 24505,
+      "disque100_pericial": 22416,
+      "por_ano": {
+        "2021": {
+          "sinan": 822,
+          "disque100": 2514
+        },
+        "2022": {
+          "sinan": 904,
+          "disque100": 3387
+        },
+        "2023": {
+          "sinan": 1184,
+          "disque100": 5100
+        },
+        "2024": {
+          "sinan": 1171,
+          "disque100": 6825
+        },
+        "2025": {
+          "sinan": 1380,
+          "disque100": 6679
+        }
+      }
+    }
+  },
+  "modelos": {
+    "proporcao_sinan": "~ C(ano) + minutos_10 + cobertura_4g5g_10 + log_densidade + C(regiao)",
+    "proporcao_sinan_conexis": "~ C(ano) + minutos_10 + log_erbs_10mil + log_densidade + C(regiao)",
+    "canal_sinan_e_canal_disque100": "casos ~ C(ano) + minutos_10 + cobertura_4g5g_10 + log_densidade + C(regiao) (offset: log da população do público)",
+    "replicacao_irr": "casos ~ C(ano) + minutos_10 + log_densidade + cobertura_4g5g_10 + pct_idosos + log_taxa_dive + C(regiao) (offset: log da população do público)",
+    "teste_entre_publicos": "mesma fórmula com todos os termos interagidos com o público; o p da interação é o teste de Wald de efeitos iguais em crianças e idosos",
+    "erro_padrao": "agrupado por município (5 anos por município); a replicação também com o erro do modelo",
+    "alfa": 0.05
+  },
+  "resultados_principais": {
+    "proporcao_sinan": {
+      "minutos_10": {
+        "criancas": {
+          "medida": "OR",
+          "estimativa": 1.0402665272254392,
+          "ic95": [
+            0.9678243616699168,
+            1.1181310272025906
+          ],
+          "p_valor": 0.283752839745803,
+          "significativo": false
+        },
+        "idosos": {
+          "medida": "OR",
+          "estimativa": 1.094516865489765,
+          "ic95": [
+            1.0182589889363454,
+            1.1764857289331814
+          ],
+          "p_valor": 0.014244812167469622,
+          "significativo": true
+        },
+        "idosos ÷ crianças": {
+          "medida": "razão de OR",
+          "estimativa": 1.052150421881804,
+          "ic95": [
+            0.9694051371827576,
+            1.1419585762493814
+          ],
+          "p_valor": 0.22381814102805486,
+          "significativo": false
+        }
+      },
+      "cobertura_4g5g_10": {
+        "criancas": {
+          "medida": "OR",
+          "estimativa": 0.8602381143931399,
+          "ic95": [
+            0.7133495952804595,
+            1.0373730052565935
+          ],
+          "p_valor": 0.11505243941273516,
+          "significativo": false
+        },
+        "idosos": {
+          "medida": "OR",
+          "estimativa": 0.8612501165065171,
+          "ic95": [
+            0.7077931374130069,
+            1.0479781788978648
+          ],
+          "p_valor": 0.1357249482810559,
+          "significativo": false
+        },
+        "idosos ÷ crianças": {
+          "medida": "razão de OR",
+          "estimativa": 1.0011764209193297,
+          "ic95": [
+            0.8380051764204203,
+            1.1961193725394916
+          ],
+          "p_valor": 0.9896654627139619,
+          "significativo": false
+        }
+      }
+    },
+    "proporcao_sinan_conexis": {
+      "minutos_10": {
+        "criancas": {
+          "medida": "OR",
+          "estimativa": 1.0533383977042943,
+          "ic95": [
+            0.979459919488182,
+            1.13278936483489
+          ],
+          "p_valor": 0.16133743600592743,
+          "significativo": false
+        },
+        "idosos": {
+          "medida": "OR",
+          "estimativa": 1.1097749593418755,
+          "ic95": [
+            1.0367291049098075,
+            1.187967478244384
+          ],
+          "p_valor": 0.0027148443607748728,
+          "significativo": true
+        },
+        "idosos ÷ crianças": {
+          "medida": "razão de OR",
+          "estimativa": 1.053578756609062,
+          "ic95": [
+            0.9727063736751288,
+            1.1411750004103827
+          ],
+          "p_valor": 0.20024717160711658,
+          "significativo": false
+        }
+      },
+      "log_erbs_10mil": {
+        "criancas": {
+          "medida": "OR",
+          "estimativa": 0.87773314417874,
+          "ic95": [
+            0.6140928434288875,
+            1.2545586235595196
+          ],
+          "p_valor": 0.47424818206881525,
+          "significativo": false
+        },
+        "idosos": {
+          "medida": "OR",
+          "estimativa": 0.9509529912258537,
+          "ic95": [
+            0.6174352533794509,
+            1.4646257831436862
+          ],
+          "p_valor": 0.8194719232868017,
+          "significativo": false
+        },
+        "idosos ÷ crianças": {
+          "medida": "razão de OR",
+          "estimativa": 1.0834192573593902,
+          "ic95": [
+            0.7718620325886285,
+            1.5207345842372313
+          ],
+          "p_valor": 0.6432667528324917,
+          "significativo": false
+        }
+      }
+    },
+    "canal_sinan": {
+      "minutos_10": {
+        "criancas": {
+          "medida": "IRR",
+          "estimativa": 0.9992340454016756,
+          "ic95": [
+            0.9443063533491781,
+            1.0573567295703579
+          ],
+          "p_valor": 0.9788084341762511,
+          "significativo": false
+        },
+        "idosos": {
+          "medida": "IRR",
+          "estimativa": 1.0054364946786873,
+          "ic95": [
+            0.9566261641477202,
+            1.056737294795195
+          ],
+          "p_valor": 0.8309090603692141,
+          "significativo": false
+        },
+        "idosos ÷ crianças": {
+          "medida": "razão de IRR",
+          "estimativa": 1.0035620516553996,
+          "ic95": [
+            0.9516737508714019,
+            1.0582794687786736
+          ],
+          "p_valor": 0.8955597655627183,
+          "significativo": false
+        }
+      },
+      "cobertura_4g5g_10": {
+        "criancas": {
+          "medida": "IRR",
+          "estimativa": 0.920142689747716,
+          "ic95": [
+            0.8351727512050608,
+            1.0137574151868844
+          ],
+          "p_valor": 0.09226557048811945,
+          "significativo": false
+        },
+        "idosos": {
+          "medida": "IRR",
+          "estimativa": 0.958814302463559,
+          "ic95": [
+            0.8564770358865423,
+            1.0733794697216663
+          ],
+          "p_valor": 0.4651906290315889,
+          "significativo": false
+        },
+        "idosos ÷ crianças": {
+          "medida": "razão de IRR",
+          "estimativa": 1.0439190323344127,
+          "ic95": [
+            0.9368154395387785,
+            1.1632674912003378
+          ],
+          "p_valor": 0.4364392812616916,
+          "significativo": false
+        }
+      }
+    },
+    "canal_disque100": {
+      "minutos_10": {
+        "criancas": {
+          "medida": "IRR",
+          "estimativa": 0.9872007747120798,
+          "ic95": [
+            0.9385548362804405,
+            1.0383680653699494
+          ],
+          "p_valor": 0.6173277623026632,
+          "significativo": false
+        },
+        "idosos": {
+          "medida": "IRR",
+          "estimativa": 0.9618275759113246,
+          "ic95": [
+            0.9298080771716514,
+            0.9949497197287419
+          ],
+          "p_valor": 0.024255191257178517,
+          "significativo": true
+        },
+        "idosos ÷ crianças": {
+          "medida": "razão de IRR",
+          "estimativa": 0.9739405948613238,
+          "ic95": [
+            0.9235013791837137,
+            1.0271346677979682
+          ],
+          "p_valor": 0.3304544756142267,
+          "significativo": false
+        }
+      },
+      "cobertura_4g5g_10": {
+        "criancas": {
+          "medida": "IRR",
+          "estimativa": 0.9789745870061185,
+          "ic95": [
+            0.8642910248292155,
+            1.108875615355579
+          ],
+          "p_valor": 0.7381777050729249,
+          "significativo": false
+        },
+        "idosos": {
+          "medida": "IRR",
+          "estimativa": 1.0092849507395507,
+          "ic95": [
+            0.9355145421196911,
+            1.0888725572146256
+          ],
+          "p_valor": 0.8113718619853041,
+          "significativo": false
+        },
+        "idosos ÷ crianças": {
+          "medida": "razão de IRR",
+          "estimativa": 1.0325875276513519,
+          "ic95": [
+            0.9026486943579387,
+            1.1812314236155346
+          ],
+          "p_valor": 0.6402600205330451,
+          "significativo": false
+        }
+      }
+    },
+    "replicacao_irr": {
+      "minutos_10": {
+        "criancas": {
+          "medida": "IRR",
+          "estimativa": 0.9767879959935238,
+          "ic95": [
+            0.9353481745615637,
+            1.0200637741814993
+          ],
+          "p_valor": 0.28831449089340533,
+          "significativo": false
+        },
+        "idosos": {
+          "medida": "IRR",
+          "estimativa": 0.9673786760686675,
+          "ic95": [
+            0.9361830631707,
+            0.9996137932071665
+          ],
+          "p_valor": 0.04736061280813178,
+          "significativo": true
+        },
+        "idosos ÷ crianças": {
+          "medida": "razão de IRR",
+          "estimativa": 0.9898846425937959,
+          "ic95": [
+            0.9475339264867887,
+            1.0341282546749098
+          ],
+          "p_valor": 0.6485908948278016,
+          "significativo": false
+        }
+      }
+    }
+  },
+  "referencia_irr_34": {
+    "irr": 0.9784331085,
+    "ic95": [
+      0.9572644865,
+      1.0000698462
+    ],
+    "p_valor": 0.0507360621,
+    "fonte": "sc_cenarios_metricas.json (modelo_demanda, termo minutos_10)"
+  },
+  "colinearidade": {
+    "correlacao_spearman": {
+      "minutos_10": {
+        "minutos_10": 1.0,
+        "cobertura_4g5g_10": -0.484,
+        "log_erbs_10mil": 0.249,
+        "log_densidade": -0.477
+      },
+      "cobertura_4g5g_10": {
+        "minutos_10": -0.484,
+        "cobertura_4g5g_10": 1.0,
+        "log_erbs_10mil": -0.362,
+        "log_densidade": 0.847
+      },
+      "log_erbs_10mil": {
+        "minutos_10": 0.249,
+        "cobertura_4g5g_10": -0.362,
+        "log_erbs_10mil": 1.0,
+        "log_densidade": -0.474
+      },
+      "log_densidade": {
+        "minutos_10": -0.477,
+        "cobertura_4g5g_10": 0.847,
+        "log_erbs_10mil": -0.474,
+        "log_densidade": 1.0
+      }
+    },
+    "vif": {
+      "minutos_10": 1.3378207151709267,
+      "cobertura_4g5g_10": 2.2818922372601618,
+      "log_densidade": 2.3910875605620494
+    }
+  },
+  "cruzamento_zonas": {
+    "criancas": {
+      "qualquer_indicio": {
+        "zona_alta_com_indicio": 13,
+        "zona_alta_sem_indicio": 35,
+        "outras_com_indicio": 71,
+        "outras_sem_indicio": 176,
+        "odds_ratio": 0.9207243460764587,
+        "p_fisher": 0.8632261301330841
+      },
+      "saude_abaixo": {
+        "zona_alta_com_indicio": 6,
+        "zona_alta_sem_indicio": 42,
+        "outras_com_indicio": 25,
+        "outras_sem_indicio": 222,
+        "odds_ratio": 1.2685714285714285,
+        "p_fisher": 0.6096258508615505
+      },
+      "disque100_abaixo": {
+        "zona_alta_com_indicio": 6,
+        "zona_alta_sem_indicio": 42,
+        "outras_com_indicio": 28,
+        "outras_sem_indicio": 219,
+        "odds_ratio": 1.1173469387755102,
+        "p_fisher": 0.8061282274323367
+      },
+      "registro_baixo_dois_canais": {
+        "zona_alta_com_indicio": 2,
+        "zona_alta_sem_indicio": 46,
+        "outras_com_indicio": 18,
+        "outras_sem_indicio": 229,
+        "odds_ratio": 0.5531400966183575,
+        "p_fisher": 0.752335092181156
+      },
+      "municipios_zona_alta_com_indicio": [
+        {
+          "municipio": "Bocaina do Sul",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Saúde abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        },
+        {
+          "municipio": "Bom Retiro",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Saúde abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        },
+        {
+          "municipio": "Lontras",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Saúde abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        },
+        {
+          "municipio": "Alfredo Wagner",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Saúde abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        },
+        {
+          "municipio": "São Cristóvão do Sul",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Saúde abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        },
+        {
+          "municipio": "Santa Terezinha",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Saúde abaixo do esperado",
+          "registro_baixo_dois_canais": true
+        },
+        {
+          "municipio": "Rio do Oeste",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "sem indício",
+          "registro_baixo_dois_canais": true
+        },
+        {
+          "municipio": "Laurentino",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Disque 100 abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        },
+        {
+          "municipio": "São José do Cerrito",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Disque 100 abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        },
+        {
+          "municipio": "Agronômica",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Disque 100 abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        },
+        {
+          "municipio": "José Boiteux",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Disque 100 abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        },
+        {
+          "municipio": "Salete",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Disque 100 abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        },
+        {
+          "municipio": "Witmarsum",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Disque 100 abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        }
+      ]
+    },
+    "idosos": {
+      "qualquer_indicio": {
+        "zona_alta_com_indicio": 8,
+        "zona_alta_sem_indicio": 40,
+        "outras_com_indicio": 32,
+        "outras_sem_indicio": 215,
+        "odds_ratio": 1.34375,
+        "p_fisher": 0.4921462548947876
+      },
+      "saude_abaixo": {
+        "zona_alta_com_indicio": 6,
+        "zona_alta_sem_indicio": 42,
+        "outras_com_indicio": 16,
+        "outras_sem_indicio": 231,
+        "odds_ratio": 2.0625,
+        "p_fisher": 0.14366556523430413
+      },
+      "disque100_abaixo": {
+        "zona_alta_com_indicio": 1,
+        "zona_alta_sem_indicio": 47,
+        "outras_com_indicio": 8,
+        "outras_sem_indicio": 239,
+        "odds_ratio": 0.6356382978723404,
+        "p_fisher": 1.0
+      },
+      "registro_baixo_dois_canais": {
+        "zona_alta_com_indicio": 1,
+        "zona_alta_sem_indicio": 47,
+        "outras_com_indicio": 8,
+        "outras_sem_indicio": 239,
+        "odds_ratio": 0.6356382978723404,
+        "p_fisher": 1.0
+      },
+      "municipios_zona_alta_com_indicio": [
+        {
+          "municipio": "Lages",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Saúde abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        },
+        {
+          "municipio": "Bocaina do Sul",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Saúde abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        },
+        {
+          "municipio": "Bom Retiro",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Saúde abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        },
+        {
+          "municipio": "Ponte Alta",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Saúde abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        },
+        {
+          "municipio": "Alfredo Wagner",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Saúde abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        },
+        {
+          "municipio": "Laurentino",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Saúde abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        },
+        {
+          "municipio": "Correia Pinto",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "sem indício",
+          "registro_baixo_dois_canais": true
+        },
+        {
+          "municipio": "Agronômica",
+          "zona_nome": "Zona 1 – Lages",
+          "indicio": "Disque 100 abaixo do esperado",
+          "registro_baixo_dois_canais": false
+        }
+      ]
+    }
+  },
+  "ressalvas": [
+    "Nenhum dos dois canais é o total de casos: os dois são piso da violência. O indício aponta divergência entre os canais, não o número de casos que faltam",
+    "O SINAN registra o município de residência da vítima; o Disque 100, o município do fato",
+    "O SINAN conta notificações de todas as violências atendidas na Saúde; o Disque 100, denúncias. Uma denúncia pode ter vítimas de mais de um público e conta nos dois",
+    "O Disque 100 quadruplicou de 2021 a 2025 por mudança de registro; os modelos têm efeito fixo de ano e o indício usa o período somado",
+    "Coeficientes são associação entre municípios, não efeito causal da distância ou da telefonia"
+  ],
+  "publicos": {
+    "criancas": "Crianças e adolescentes (0 a 17)",
+    "idosos": "Pessoas idosas (60+)"
+  },
+  "sha256_saidas": {
+    "sc_subnotificacao_municipios.parquet": "5bfad4190094bb5f9cbd759f9273b1de06d5d1ae3b6623e592319b2fa44dedde",
+    "sc_subnotificacao_anual.parquet": "47913bf11277f25dc46e6b476ec389df227b5a4dbdfaa8a27839c7ebdc9a666d",
+    "sc_subnotificacao_efeitos.parquet": "75aff5e6a4a40db25417c1c4ad8b649c284e853916829e38384608da530b887b",
+    "sc_subnotificacao_cruzamento_zonas.parquet": "8c2122a4257c6eb85d7a1c0e4fd2911b99f98570259cc2b424ed277aba9fd944"
+  },
+  "versoes": {
+    "statsmodels": "0.15.0",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "duckdb": "1.5.6",
+    "pyarrow": "25.0.1"
+  }
+}

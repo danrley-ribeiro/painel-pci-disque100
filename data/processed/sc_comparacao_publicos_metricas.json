@@ -1,0 +1,470 @@
+{
+  "issue": 52,
+  "versao_contrato": 1,
+  "situacao": "gerada",
+  "tipo_modelo_saida": "Testes de hipóteses (qui-quadrado de independência 2×k com correção de Holm), V de Cramér e resíduos padronizados ajustados; taxas descritivas por 100 mil",
+  "objetivo": "Comparar as denúncias do Disque 100 envolvendo crianças e adolescentes com as envolvendo pessoas idosas em SC: tipo de violação, violência sexual, relação com o suspeito, local, caráter emergencial, gênero e território",
+  "unidade": "denúncia única por grupo (uma denúncia com vítimas dos dois grupos sai dos testes)",
+  "periodo": {
+    "anos": [
+      2021,
+      2025
+    ],
+    "observacao": "anos completos; 2026 tem só o 1º semestre"
+  },
+  "bases_avaliacao": {
+    "base_principal": "disque100.registros_sc: todas as violações de crianças/adolescentes (0 a 17) e de pessoas idosas (60+); o recorte com indício penal usa a marcação indicio_penal da #46. Por isso os totais são maiores que os da #31/#32, que usam o recorte pericial (disque100.fato_denuncias)",
+    "populacao": "ibge.populacao_faixa_etaria (estrutura de 2022: 0 a 14 + 3/5 de 15 a 19; 60+) aplicada a ibge.populacao_anual; 2023 = média de 2022 e 2024 (modelagem/_compartilhado.py)"
+  },
+  "integracoes": {
+    "sha256": {
+      "disque100.registros_sc": "ef043ce68c43df1849355b078af39fb7324c9a7563648b2a3d1343923b19e92f",
+      "ibge.populacao_faixa_etaria": "f1b41f1f3bc0d9bc1ceeb99c5dcd9c888fd5e2bb46bc319d7b0cc28dd55e2e05",
+      "ibge.populacao_anual": "2a0cfb9ab292c3bdc6f2a53df8f4d635e9b05a89fcde3469b3a2d44c61e1f318"
+    }
+  },
+  "metodo": {
+    "teste": "qui-quadrado 2×k sem correção de continuidade por dimensão e recorte; categorias com frequência conjunta abaixo da que garante esperado >= 5 viram 'Outros'",
+    "valor_da_denuncia": "moda das violações da denúncia (desempate alfabético); a classificação sexual marca a denúncia com ao menos uma violação sexual",
+    "correcao": "Holm sobre os 16 testes feitos (8 dimensões × 2 recortes)",
+    "efeito": "V de Cramér; resíduo padronizado ajustado por célula, destaque quando |z| >= 1.96",
+    "taxas": "denúncias únicas por 100 mil habitantes do público; linha estadual com a população dos 295 municípios",
+    "concentracao": "participação dos 5 maiores municípios, Gini e HHI das denúncias municipais",
+    "ressalvas": [
+      "Indício penal é classificação automática por taxonomia, não crime confirmado nem perícia realizada",
+      "Denúncia registrada sofre subnotificação e não mede a prevalência da violência",
+      "O campo de emergência cobre cerca de 3% das denúncias; o teste vale só para as preenchidas",
+      "A população de 0 a 17 anos aproxima 15 a 17 por 3/5 da faixa de 15 a 19 anos"
+    ]
+  },
+  "parametros": {
+    "alfa": 0.05,
+    "esperado_minimo": 5,
+    "z_destaque": 1.96
+  },
+  "cobertura": [
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2021.parquet",
+      "ano": 2021,
+      "semestre": 1,
+      "linhas_sc": 13737,
+      "linhas_com_grupo_alvo": 11948
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2021.parquet",
+      "ano": 2021,
+      "semestre": 2,
+      "linhas_sc": 14339,
+      "linhas_com_grupo_alvo": 12895
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2022.parquet",
+      "ano": 2022,
+      "semestre": 1,
+      "linhas_sc": 24140,
+      "linhas_com_grupo_alvo": 21106
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2022.parquet",
+      "ano": 2022,
+      "semestre": 2,
+      "linhas_sc": 31252,
+      "linhas_com_grupo_alvo": 27398
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2023.parquet",
+      "ano": 2023,
+      "semestre": 1,
+      "linhas_sc": 49097,
+      "linhas_com_grupo_alvo": 41623
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2023.parquet",
+      "ano": 2023,
+      "semestre": 2,
+      "linhas_sc": 53968,
+      "linhas_com_grupo_alvo": 46339
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2024.parquet",
+      "ano": 2024,
+      "semestre": 1,
+      "linhas_sc": 66962,
+      "linhas_com_grupo_alvo": 57533
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2024.parquet",
+      "ano": 2024,
+      "semestre": 2,
+      "linhas_sc": 76116,
+      "linhas_com_grupo_alvo": 64560
+    },
+    {
+      "arquivo_origem": "disque100-primeiro-semestre-2025.parquet",
+      "ano": 2025,
+      "semestre": 1,
+      "linhas_sc": 82832,
+      "linhas_com_grupo_alvo": 62369
+    },
+    {
+      "arquivo_origem": "disque100-segundo-semestre-2025.parquet",
+      "ano": 2025,
+      "semestre": 2,
+      "linhas_sc": 88766,
+      "linhas_com_grupo_alvo": 69737
+    }
+  ],
+  "totais": {
+    "violacoes_com_grupo_alvo": 415508,
+    "denuncias_grupo": 65907,
+    "denuncias_mistas_fora_dos_testes": 25,
+    "testes_feitos": 16,
+    "testes_com_esperado_abaixo_do_minimo": 0
+  },
+  "hipoteses": [
+    {
+      "recorte": "Todos os registros",
+      "dimensao": "tipo_violacao",
+      "situacao": "Sustentada",
+      "p_holm": 0.0,
+      "v_cramer": 0.3523762649475865,
+      "resultado": "A distribuição difere entre os grupos após ajuste de Holm (p ajustado = <0,001; V de Cramér = 0,352).",
+      "resultado_direcional": ""
+    },
+    {
+      "recorte": "Todos os registros",
+      "dimensao": "violencia_sexual",
+      "situacao": "Sustentada",
+      "p_holm": 0.0,
+      "v_cramer": 0.23178784848304154,
+      "resultado": "A distribuição difere entre os grupos após ajuste de Holm (p ajustado = <0,001; V de Cramér = 0,232).",
+      "resultado_direcional": "Maior participação da classificação sexual entre crianças e adolescentes: 14,96% contra 0,78% entre pessoas idosas; conta as denúncias com ao menos uma violação de natureza sexual."
+    },
+    {
+      "recorte": "Todos os registros",
+      "dimensao": "relacao_suspeito",
+      "situacao": "Sustentada",
+      "p_holm": 0.0,
+      "v_cramer": 0.8778340250105303,
+      "resultado": "A distribuição difere entre os grupos após ajuste de Holm (p ajustado = <0,001; V de Cramér = 0,878).",
+      "resultado_direcional": ""
+    },
+    {
+      "recorte": "Todos os registros",
+      "dimensao": "cenario",
+      "situacao": "Sustentada",
+      "p_holm": 0.0,
+      "v_cramer": 0.41213275681229566,
+      "resultado": "A distribuição difere entre os grupos após ajuste de Holm (p ajustado = <0,001; V de Cramér = 0,412).",
+      "resultado_direcional": ""
+    },
+    {
+      "recorte": "Todos os registros",
+      "dimensao": "cenario_domicilio_vs_via_publica",
+      "situacao": "Sustentada",
+      "p_holm": 8.41149274924775e-47,
+      "v_cramer": 0.059798529568838465,
+      "resultado": "A distribuição difere entre os grupos após ajuste de Holm (p ajustado = <0,001; V de Cramér = 0,060).",
+      "resultado_direcional": "Entre as denúncias classificadas como domicílio ou via pública, domicílio: 98,2% crianças e 99,6% idosos; via pública: 1,8% crianças e 0,4% idosos."
+    },
+    {
+      "recorte": "Todos os registros",
+      "dimensao": "emergencial",
+      "situacao": "Sustentada",
+      "p_holm": 7.615343463174003e-20,
+      "v_cramer": 0.20272655253464192,
+      "resultado": "A distribuição difere entre os grupos após ajuste de Holm (p ajustado = <0,001; V de Cramér = 0,203). Cobertura do campo: 3,2% das denúncias de crianças e 3,4% das de idosos.",
+      "resultado_direcional": ""
+    },
+    {
+      "recorte": "Todos os registros",
+      "dimensao": "genero",
+      "situacao": "Sustentada",
+      "p_holm": 1.6872628227546891e-168,
+      "v_cramer": 0.11253748380821614,
+      "resultado": "A distribuição difere entre os grupos após ajuste de Holm (p ajustado = <0,001; V de Cramér = 0,113).",
+      "resultado_direcional": ""
+    },
+    {
+      "recorte": "Todos os registros",
+      "dimensao": "territorio",
+      "situacao": "Sustentada",
+      "p_holm": 0.0,
+      "v_cramer": 0.22277318686774858,
+      "resultado": "A distribuição difere entre os grupos após ajuste de Holm (p ajustado = <0,001; V de Cramér = 0,223).",
+      "resultado_direcional": "A direção da concentração municipal não é consistente entre anos e indicadores: Gini maior entre idosos em 4/5 anos; HHI maior entre idosos em 1/5 anos; top 5 maior entre idosos em 1/5 anos."
+    },
+    {
+      "recorte": "Recorte com indício penal (proxy PCI)",
+      "dimensao": "tipo_violacao",
+      "situacao": "Sustentada",
+      "p_holm": 0.0,
+      "v_cramer": 0.3096264477921506,
+      "resultado": "A distribuição difere entre os grupos após ajuste de Holm (p ajustado = <0,001; V de Cramér = 0,310).",
+      "resultado_direcional": ""
+    },
+    {
+      "recorte": "Recorte com indício penal (proxy PCI)",
+      "dimensao": "violencia_sexual",
+      "situacao": "Sustentada",
+      "p_holm": 0.0,
+      "v_cramer": 0.2430077453135119,
+      "resultado": "A distribuição difere entre os grupos após ajuste de Holm (p ajustado = <0,001; V de Cramér = 0,243).",
+      "resultado_direcional": "Maior participação da classificação sexual entre crianças e adolescentes: 15,91% contra 0,80% entre pessoas idosas; conta as denúncias com ao menos uma violação de natureza sexual."
+    },
+    {
+      "recorte": "Recorte com indício penal (proxy PCI)",
+      "dimensao": "relacao_suspeito",
+      "situacao": "Sustentada",
+      "p_holm": 0.0,
+      "v_cramer": 0.8801318697352062,
+      "resultado": "A distribuição difere entre os grupos após ajuste de Holm (p ajustado = <0,001; V de Cramér = 0,880).",
+      "resultado_direcional": ""
+    },
+    {
+      "recorte": "Recorte com indício penal (proxy PCI)",
+      "dimensao": "cenario",
+      "situacao": "Sustentada",
+      "p_holm": 0.0,
+      "v_cramer": 0.409578531030052,
+      "resultado": "A distribuição difere entre os grupos após ajuste de Holm (p ajustado = <0,001; V de Cramér = 0,410).",
+      "resultado_direcional": ""
+    },
+    {
+      "recorte": "Recorte com indício penal (proxy PCI)",
+      "dimensao": "cenario_domicilio_vs_via_publica",
+      "situacao": "Sustentada",
+      "p_holm": 3.884185648676176e-45,
+      "v_cramer": 0.059757947982919654,
+      "resultado": "A distribuição difere entre os grupos após ajuste de Holm (p ajustado = <0,001; V de Cramér = 0,060).",
+      "resultado_direcional": "Entre as denúncias classificadas como domicílio ou via pública, domicílio: 98,3% crianças e 99,6% idosos; via pública: 1,7% crianças e 0,4% idosos."
+    },
+    {
+      "recorte": "Recorte com indício penal (proxy PCI)",
+      "dimensao": "emergencial",
+      "situacao": "Sustentada",
+      "p_holm": 7.615343463174003e-20,
+      "v_cramer": 0.20272655253464192,
+      "resultado": "A distribuição difere entre os grupos após ajuste de Holm (p ajustado = <0,001; V de Cramér = 0,203). Cobertura do campo: 3,4% das denúncias de crianças e 3,5% das de idosos.",
+      "resultado_direcional": ""
+    },
+    {
+      "recorte": "Recorte com indício penal (proxy PCI)",
+      "dimensao": "genero",
+      "situacao": "Sustentada",
+      "p_holm": 4.724489095692131e-152,
+      "v_cramer": 0.10931111980700765,
+      "resultado": "A distribuição difere entre os grupos após ajuste de Holm (p ajustado = <0,001; V de Cramér = 0,109).",
+      "resultado_direcional": ""
+    },
+    {
+      "recorte": "Recorte com indício penal (proxy PCI)",
+      "dimensao": "territorio",
+      "situacao": "Sustentada",
+      "p_holm": 0.0,
+      "v_cramer": 0.22331526434189014,
+      "resultado": "A distribuição difere entre os grupos após ajuste de Holm (p ajustado = <0,001; V de Cramér = 0,223).",
+      "resultado_direcional": "A concentração (top 5, Gini, HHI) foi calculada para todas as denúncias, não para o recorte penal."
+    }
+  ],
+  "taxas_estado": [
+    {
+      "ano": 2021,
+      "grupo_etario": "Crianças e adolescentes",
+      "denuncias_unicas": 3167,
+      "populacao_grupo": 1648450.3813053926,
+      "taxa_100mil": 192.1198257415599,
+      "taxa_indicio_penal_100mil": 179.80523002778136
+    },
+    {
+      "ano": 2021,
+      "grupo_etario": "Pessoas idosas",
+      "denuncias_unicas": 2514,
+      "populacao_grupo": 1144687.288110819,
+      "taxa_100mil": 219.62330027697624,
+      "taxa_indicio_penal_100mil": 209.92632878503338
+    },
+    {
+      "ano": 2022,
+      "grupo_etario": "Crianças e adolescentes",
+      "denuncias_unicas": 5337,
+      "populacao_grupo": 1711587.4000000006,
+      "taxa_100mil": 311.8158032712789,
+      "taxa_indicio_penal_100mil": 286.80977670202515
+    },
+    {
+      "ano": 2022,
+      "grupo_etario": "Pessoas idosas",
+      "denuncias_unicas": 3387,
+      "populacao_grupo": 1184393.0,
+      "taxa_100mil": 285.9692686464712,
+      "taxa_indicio_penal_100mil": 278.79259671409744
+    },
+    {
+      "ano": 2023,
+      "grupo_etario": "Crianças e adolescentes",
+      "denuncias_unicas": 8735,
+      "populacao_grupo": 1762106.069542857,
+      "taxa_100mil": 495.71363216892615,
+      "taxa_indicio_penal_100mil": 469.4950061744163
+    },
+    {
+      "ano": 2023,
+      "grupo_etario": "Pessoas idosas",
+      "denuncias_unicas": 5100,
+      "populacao_grupo": 1217724.866124991,
+      "taxa_100mil": 418.81381762606793,
+      "taxa_indicio_penal_100mil": 410.1090598479575
+    },
+    {
+      "ano": 2024,
+      "grupo_etario": "Crianças e adolescentes",
+      "denuncias_unicas": 11581,
+      "populacao_grupo": 1812624.7390857143,
+      "taxa_100mil": 638.907753506743,
+      "taxa_indicio_penal_100mil": 600.1242157539375
+    },
+    {
+      "ano": 2024,
+      "grupo_etario": "Pessoas idosas",
+      "denuncias_unicas": 6825,
+      "populacao_grupo": 1251056.7322499787,
+      "taxa_100mil": 545.5388092373312,
+      "taxa_indicio_penal_100mil": 532.4298913303828
+    },
+    {
+      "ano": 2025,
+      "grupo_etario": "Crianças e adolescentes",
+      "denuncias_unicas": 12389,
+      "populacao_grupo": 1841778.622425746,
+      "taxa_100mil": 672.6649907404645,
+      "taxa_indicio_penal_100mil": 635.8527489354734
+    },
+    {
+      "ano": 2025,
+      "grupo_etario": "Pessoas idosas",
+      "denuncias_unicas": 6679,
+      "populacao_grupo": 1269824.5924509633,
+      "taxa_100mil": 525.9781579051378,
+      "taxa_indicio_penal_100mil": 516.2130296553643
+    }
+  ],
+  "concentracao": [
+    {
+      "ano": 2021,
+      "grupo_etario": "Crianças e adolescentes",
+      "municipios_com_denuncia": 226,
+      "municipios_sem_denuncia": 69,
+      "denuncias_unicas": 3167,
+      "participacao_top_5_pct": 34.89106409851595,
+      "indice_gini": 0.7998651346245444,
+      "indice_hhi": 0.03506250168870263
+    },
+    {
+      "ano": 2021,
+      "grupo_etario": "Pessoas idosas",
+      "municipios_com_denuncia": 221,
+      "municipios_sem_denuncia": 74,
+      "denuncias_unicas": 2514,
+      "participacao_top_5_pct": 34.645982498011136,
+      "indice_gini": 0.7981068726993246,
+      "indice_hhi": 0.033903062499960446
+    },
+    {
+      "ano": 2022,
+      "grupo_etario": "Crianças e adolescentes",
+      "municipios_com_denuncia": 234,
+      "municipios_sem_denuncia": 61,
+      "denuncias_unicas": 5337,
+      "participacao_top_5_pct": 36.14390106801574,
+      "indice_gini": 0.792840515366025,
+      "indice_hhi": 0.0410726268186406
+    },
+    {
+      "ano": 2022,
+      "grupo_etario": "Pessoas idosas",
+      "municipios_com_denuncia": 224,
+      "municipios_sem_denuncia": 71,
+      "denuncias_unicas": 3387,
+      "participacao_top_5_pct": 33.36285798641866,
+      "indice_gini": 0.7962388594476388,
+      "indice_hhi": 0.03218954286823593
+    },
+    {
+      "ano": 2023,
+      "grupo_etario": "Crianças e adolescentes",
+      "municipios_com_denuncia": 256,
+      "municipios_sem_denuncia": 39,
+      "denuncias_unicas": 8735,
+      "participacao_top_5_pct": 30.475100171722953,
+      "indice_gini": 0.7717668060500811,
+      "indice_hhi": 0.02775125499302263
+    },
+    {
+      "ano": 2023,
+      "grupo_etario": "Pessoas idosas",
+      "municipios_com_denuncia": 230,
+      "municipios_sem_denuncia": 65,
+      "denuncias_unicas": 5100,
+      "participacao_top_5_pct": 33.6078431372549,
+      "indice_gini": 0.7963349950149552,
+      "indice_hhi": 0.033660284505959245
+    },
+    {
+      "ano": 2024,
+      "grupo_etario": "Crianças e adolescentes",
+      "municipios_com_denuncia": 270,
+      "municipios_sem_denuncia": 25,
+      "denuncias_unicas": 11581,
+      "participacao_top_5_pct": 31.517140143338228,
+      "indice_gini": 0.7578807485668373,
+      "indice_hhi": 0.028376434963129648
+    },
+    {
+      "ano": 2024,
+      "grupo_etario": "Pessoas idosas",
+      "municipios_com_denuncia": 245,
+      "municipios_sem_denuncia": 50,
+      "denuncias_unicas": 6825,
+      "participacao_top_5_pct": 29.479853479853478,
+      "indice_gini": 0.7682264853790277,
+      "indice_hhi": 0.02737475076815736
+    },
+    {
+      "ano": 2025,
+      "grupo_etario": "Crianças e adolescentes",
+      "municipios_com_denuncia": 273,
+      "municipios_sem_denuncia": 22,
+      "denuncias_unicas": 12389,
+      "participacao_top_5_pct": 30.664298974897086,
+      "indice_gini": 0.7571938474672038,
+      "indice_hhi": 0.027896760280283997
+    },
+    {
+      "ano": 2025,
+      "grupo_etario": "Pessoas idosas",
+      "municipios_com_denuncia": 242,
+      "municipios_sem_denuncia": 53,
+      "denuncias_unicas": 6679,
+      "participacao_top_5_pct": 29.540350351849078,
+      "indice_gini": 0.7706360182814336,
+      "indice_hhi": 0.026251651543013444
+    }
+  ],
+  "versoes": {
+    "polars": "1.44.2",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "duckdb": "1.5.6",
+    "pyarrow": "25.0.1"
+  },
+  "sha256_saidas": {
+    "sc_comparacao_publicos_testes.parquet": "b4dd1a20254f61dfc61c34f79bd42d4c635d12cdd2f251316ae3d9d075faac57",
+    "sc_comparacao_publicos_residuos.parquet": "1afe41e1b8f4929eb791956cc41cefadbf04e55cd5ab75f0f286655aa1943db0",
+    "sc_comparacao_publicos_frequencias.parquet": "637eb27e88ff35993d414d500e25713205492dc2f805ab4f7e8038d64994e639",
+    "sc_comparacao_publicos_taxas.parquet": "52b9df322be8a3b42bc1c46ab00f229925c33c3b3ce27465707627a615e31846",
+    "sc_comparacao_publicos_concentracao.parquet": "ff7ae17f54b2247748158f0d8113dd256bd217adc5e3ada0aa67044c7551695f",
+    "sc_comparacao_publicos_hipoteses.parquet": "78d2660fa6833dfc9ea0deee422740e61502d884465b43754df814ffde07eb07",
+    "sc_comparacao_publicos_sintese.parquet": "5d45045681394f8d6d9ab3d5386dabee66efd613e5a4a2ebf0e6a0840eac9627"
+  }
+}

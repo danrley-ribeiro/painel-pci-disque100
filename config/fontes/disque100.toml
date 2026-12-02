@@ -1,0 +1,167 @@
+# Limpeza e carga do Disque 100 (#46); entrada produzida pela #45.
+[fonte]
+nome = "disque100"
+esquema = "disque100"
+descricao = "Microdados do Disque 100 em Santa Catarina"
+periodicidade_padrao = "a_cada_execucao"
+
+[limpeza]
+uf = "SC"
+campos_obrigatorios = ["uf", "municipio", "violacao", "data_cadastro", "faixa_etaria_vitima", "relacao_vitima_suspeito", "grupo_vulneravel"]
+
+[funil]
+ano_inicial = 2021
+categorias_periciais = ["CRIMES_INTEGRIDADE_FISICA_E_TORTURA", "CRIMES_SEXUAIS"]
+
+categorias_excluidas = ["REDE_DE_PROTECAO_SOCIAL", "CRIMES_CONTRA_A_VIDA"]
+justificativa_exclusao_vida = "Manter o recorte operacional da N2: integridade fisica/tortura (incluindo maus-tratos) e crimes sexuais. Crimes contra a vida ficam fora da base final; sua inclusao exige revisar a definicao pericial e a referencia do funil."
+
+[referencia_n2]
+base_bruta = 597059
+territorial = 595263
+pericial = 237335
+rotulado = 225150
+criancas_idosos = 198764
+denuncias_base_bruta = 91784
+denuncias_territorial = 91489
+denuncias_pericial = 81637
+denuncias_rotulado = 76784
+denuncias_criancas_idosos = 68484
+
+[validacao]
+base_anterior = "data/database/sc_disque100_analitico.duckdb"
+referencia_arquivos = "config/fontes/disque100_referencia.json"
+
+[recursos.disque100_2011]
+arquivo = "data/raw/disque100/disque100-2011.parquet"
+periodo = "2011-0"
+ano = 2011
+semestre = 0
+
+[recursos.disque100_2012]
+arquivo = "data/raw/disque100/disque100-2012.parquet"
+periodo = "2012-0"
+ano = 2012
+semestre = 0
+
+[recursos.disque100_2013]
+arquivo = "data/raw/disque100/disque100-2013.parquet"
+periodo = "2013-0"
+ano = 2013
+semestre = 0
+
+[recursos.disque100_2014]
+arquivo = "data/raw/disque100/disque100-2014.parquet"
+periodo = "2014-0"
+ano = 2014
+semestre = 0
+
+[recursos.disque100_2015]
+arquivo = "data/raw/disque100/disque100-2015.parquet"
+periodo = "2015-0"
+ano = 2015
+semestre = 0
+
+[recursos.disque100_2016]
+arquivo = "data/raw/disque100/disque100-2016.parquet"
+periodo = "2016-0"
+ano = 2016
+semestre = 0
+
+[recursos.disque100_2017]
+arquivo = "data/raw/disque100/disque100-2017.parquet"
+periodo = "2017-0"
+ano = 2017
+semestre = 0
+
+[recursos.disque100_2018]
+arquivo = "data/raw/disque100/disque100-2018.parquet"
+periodo = "2018-0"
+ano = 2018
+semestre = 0
+
+[recursos.disque100_2019]
+arquivo = "data/raw/disque100/disque100-2019.parquet"
+periodo = "2019-0"
+ano = 2019
+semestre = 0
+
+[recursos.disque100_primeiro_semestre_2020]
+arquivo = "data/raw/disque100/disque100-primeiro-semestre-2020.parquet"
+periodo = "2020-1"
+ano = 2020
+semestre = 1
+
+[recursos.disque100_primeiro_semestre_2021]
+arquivo = "data/raw/disque100/disque100-primeiro-semestre-2021.parquet"
+periodo = "2021-1"
+ano = 2021
+semestre = 1
+
+[recursos.disque100_primeiro_semestre_2022]
+arquivo = "data/raw/disque100/disque100-primeiro-semestre-2022.parquet"
+periodo = "2022-1"
+ano = 2022
+semestre = 1
+
+[recursos.disque100_primeiro_semestre_2023]
+arquivo = "data/raw/disque100/disque100-primeiro-semestre-2023.parquet"
+periodo = "2023-1"
+ano = 2023
+semestre = 1
+campos_opcionais = ["grupo_vulneravel"]
+justificativa_campos_opcionais = "O arquivo oficial de 2023/1 não publica a coluna de grupo; as demais informações continuam obrigatórias."
+
+[recursos.disque100_primeiro_semestre_2024]
+arquivo = "data/raw/disque100/disque100-primeiro-semestre-2024.parquet"
+periodo = "2024-1"
+ano = 2024
+semestre = 1
+
+[recursos.disque100_primeiro_semestre_2025]
+arquivo = "data/raw/disque100/disque100-primeiro-semestre-2025.parquet"
+periodo = "2025-1"
+ano = 2025
+semestre = 1
+
+[recursos.disque100_primeiro_semestre_2026]
+arquivo = "data/raw/disque100/disque100-primeiro-semestre-2026.parquet"
+periodo = "2026-1"
+ano = 2026
+semestre = 1
+
+[recursos.disque100_segundo_semestre_2020]
+arquivo = "data/raw/disque100/disque100-segundo-semestre-2020.parquet"
+periodo = "2020-2"
+ano = 2020
+semestre = 2
+
+[recursos.disque100_segundo_semestre_2021]
+arquivo = "data/raw/disque100/disque100-segundo-semestre-2021.parquet"
+periodo = "2021-2"
+ano = 2021
+semestre = 2
+
+[recursos.disque100_segundo_semestre_2022]
+arquivo = "data/raw/disque100/disque100-segundo-semestre-2022.parquet"
+periodo = "2022-2"
+ano = 2022
+semestre = 2
+
+[recursos.disque100_segundo_semestre_2023]
+arquivo = "data/raw/disque100/disque100-segundo-semestre-2023.parquet"
+periodo = "2023-2"
+ano = 2023
+semestre = 2
+
+[recursos.disque100_segundo_semestre_2024]
+arquivo = "data/raw/disque100/disque100-segundo-semestre-2024.parquet"
+periodo = "2024-2"
+ano = 2024
+semestre = 2
+
+[recursos.disque100_segundo_semestre_2025]
+arquivo = "data/raw/disque100/disque100-segundo-semestre-2025.parquet"
+periodo = "2025-2"
+ano = 2025
+semestre = 2

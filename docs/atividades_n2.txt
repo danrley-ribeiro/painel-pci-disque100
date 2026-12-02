@@ -1,0 +1,40 @@
+ATIVIDADES DA N2 - Grupo 03
+
+#1  Definir a pergunta do projeto e o objetivo
+    Jiliard (apoio: Danrley)
+
+#2  Separar demanda pericial(Prioridade) da demanda social
+    Vinícius (apoio: Manuela)
+
+#3  Enviar pedido via LAI à Polícia Científica
+    Manuela
+
+#7  Mostrar o vazio pericial em tempo de estrada
+    Olavo (apoio: Iago)
+
+#17 Organizar os arquivos no GitLab
+    Iago
+
+#6  Atualizar os números com a nova definição pericial
+    Manuela (apoio: Matheus)
+    depende de #2
+
+#10 Comparar cenários: realocar x novos núcleos
+    Olavo (apoio: Davi)
+    depende de #1 e #7
+
+#18 Proposta de modelos estatísticos
+    Davi (apoio: Danrley, Manuela)
+    depende de #1 e #2
+
+#15 Gráficos do deck
+    Danrley
+    depende de #7 e #10
+
+#14 Deck refinado
+    Danrley (revisão: Jiliard e Davi)
+    depende de #1, #2, #6, #7, #10, #15 e #18
+
+#16 Vídeo de 10 minutos
+    Matheus (apoio: Iago)
+    depende de #14

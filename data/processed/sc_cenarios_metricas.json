@@ -1,0 +1,391 @@
+{
+  "issue": 10,
+  "versao_contrato": 1,
+  "situacao": "gerada",
+  "tipo_modelo_saida": "Prescritivo: otimização de localização (núcleos novos e paradas de Unidades Móveis que minimizam os minutos-caso acima do limiar de acesso), alimentada por uma regressão de contagem (binomial negativa com Bayes empírico) da demanda municipal. A classe recomendada por município é uma regra derivada, não um classificador treinado",
+  "pergunta": "Unidades Móveis ou novos núcleos fixos: qual opção reduz mais o vazio pericial, e a que custo?",
+  "unidade": "município (295); denúncias únicas periciais por ano (recorte da #46)",
+  "bases_avaliacao": {
+    "base_principal": "disque100.fato_denuncias: casos por município e ano, com a parte urgente (CRIMES_SEXUAIS ou denúncia emergencial)",
+    "tempo_estrada": "osrm.matriz_tempo (município até as 30 unidades) e osrm.matriz_municipios (município até a sede de cada município, onde ficaria um núcleo ou uma parada), partida na sede e no centroide",
+    "unidades_pci": "unidades.pci_unidades e osrm.unidades: localização e tipo (Superintendência ou Núcleo)",
+    "populacao": "ibge.populacao_faixa_etaria (estrutura de 2022: 0 a 14 + 0.6 x 15 a 19 + 60 ou mais) aplicada a ibge.populacao_anual (2023 = média de 2022 e 2024)",
+    "cobertura_movel": "anatel_cobertura.cobertura_municipio (2026-09): variável do modelo de demanda e alerta de envio de laudos nas paradas",
+    "saude": "tabnet_dive.notificacoes: violência contra crianças e idosos (2021 a 2025), variável do modelo",
+    "volume_futuro": "#31 (sc_serie_mensal_pericial e sc_previsao_pericial): 2026 = meses observados + meses previstos, por região",
+    "zonas": "#32 (sc_zonas_prioritarias_municipios): zona e prioridade, para leitura no mapa"
+  },
+  "integracoes": {
+    "sha256": {
+      "geo.dim_municipios+anatel": "d6ef0801bdbced079e37eda93d0463c1593a2d81f189ff73ec5464db126210f7",
+      "ibge.populacao_faixa_etaria": "f7b87df8479690cc4bc98241e9a3e254e94d2f5fd99a0dbf810f4dcda54b71bf",
+      "ibge.populacao_anual": "e89d0946bbc3f9ddb361d6c08ea35d104a376e4e69a4baff4e3af30a07a35da6",
+      "disque100.fato_denuncias": "5e4bc340ea90e00a10b58ab489691a84c7cf7286e603508a89ae54850c09a60f",
+      "tabnet_dive.notificacoes": "35cd2594712adf7a633d8b1d965b0b4efa9be9f102bbd6145a1295f292256a3f",
+      "osrm.matriz_tempo": "f07f3b48a22670c7be9bc434bde37737a75f3f06b2b2801eab856ce7315f1d26",
+      "osrm.matriz_municipios": "d8f71a38e171a61bfa11253d5636c8cf9a0cb2b5f819fdd29aa6865d8e411a81",
+      "unidades": "8ba260bad1c9058b7964c977da2bce009c5c53184e573c488e3ce2737936a69a"
+    },
+    "periodo_anatel": "2026-09"
+  },
+  "modelo_demanda": {
+    "tipo": "Regressão de contagem: binomial negativa (NB2) com offset log da população-alvo, combinada com o histórico municipal por Bayes empírico (Poisson-gama)",
+    "formula": "casos ~ C(ano) + minutos_10 + log_densidade + cobertura_4g5g_10 + pct_idosos + log_taxa_dive + C(regiao)",
+    "alpha": 0.4556814158079807,
+    "features": {
+      "ano": {
+        "tipo": "categórica (efeito fixo)",
+        "base": "disque100.fato_denuncias",
+        "descricao": "Nível de registro de cada ano (o Disque 100 cresceu 3,6 vezes de 2021 a 2025)"
+      },
+      "minutos_10": {
+        "tipo": "numérica",
+        "base": "osrm.matriz_tempo",
+        "descricao": "Minutos de carro até a PCI mais próxima, em dezenas"
+      },
+      "log_densidade": {
+        "tipo": "numérica",
+        "base": "geo.dim_municipios",
+        "descricao": "Log da densidade (hab./km², Censo 2022)"
+      },
+      "cobertura_4g5g_10": {
+        "tipo": "numérica",
+        "base": "anatel_cobertura.cobertura_municipio",
+        "descricao": "Moradores com 4G/5G, em dezenas de %"
+      },
+      "pct_idosos": {
+        "tipo": "numérica",
+        "base": "ibge.populacao_faixa_etaria",
+        "descricao": "Idosos (60+) em % da população (Censo 2022)"
+      },
+      "log_taxa_dive": {
+        "tipo": "numérica",
+        "base": "tabnet_dive.notificacoes",
+        "descricao": "Log de 1 + notificações de violência contra crianças e idosos (DIVE, 2021 a 2025) por 100 mil da população-alvo e ano"
+      },
+      "regiao": {
+        "tipo": "categórica (efeito fixo)",
+        "base": "geo.dim_municipios",
+        "descricao": "Região intermediária do IBGE"
+      },
+      "offset": {
+        "tipo": "offset",
+        "base": "ibge.populacao_anual + estrutura etária",
+        "descricao": "Log da população-alvo do ano"
+      }
+    },
+    "validacao": {
+      "modelo": {
+        "mae": 14.022827154324727,
+        "rmse": 23.648324461053804,
+        "deviance_poisson": 2707.8049978266968,
+        "spearman": 0.8489626546895191
+      },
+      "modelo_so_estrutural": {
+        "mae": 17.722138582583998,
+        "rmse": 33.333156633518406,
+        "deviance_poisson": 3735.104672374565,
+        "spearman": 0.8094751278934398
+      },
+      "participacao_media": {
+        "mae": 14.043903886811856,
+        "rmse": 23.36831915444927,
+        "deviance_poisson": 3020.880980036407,
+        "spearman": 0.8435964116809058
+      },
+      "modelo_supera_baseline": true,
+      "forma_prior_gama": 2.339364729704861,
+      "desenho": "treino 2021 a 2024, teste 2025; total estadual de 2025 dado, avalia-se a distribuição entre os 295 municípios"
+    },
+    "coeficientes": [
+      {
+        "termo": "minutos_10",
+        "coeficiente": -0.0218028558,
+        "irr": 0.9784331085,
+        "irr_ic95_inf": 0.9572644865,
+        "irr_ic95_sup": 1.0000698462,
+        "p_valor": 0.0507360621
+      },
+      {
+        "termo": "log_densidade",
+        "coeficiente": -0.0239470079,
+        "irr": 0.9763374466,
+        "irr_ic95_inf": 0.9211781602,
+        "irr_ic95_sup": 1.0347996194,
+        "p_valor": 0.4196234868
+      },
+      {
+        "termo": "cobertura_4g5g_10",
+        "coeficiente": 0.0061664223,
+        "irr": 1.0061854739,
+        "irr_ic95_inf": 0.9642550156,
+        "irr_ic95_sup": 1.0499392707,
+        "p_valor": 0.776459904
+      },
+      {
+        "termo": "pct_idosos",
+        "coeficiente": 0.0071645511,
+        "irr": 1.0071902779,
+        "irr_ic95_inf": 0.9938198718,
+        "irr_ic95_sup": 1.0207405634,
+        "p_valor": 0.2933668568
+      },
+      {
+        "termo": "log_taxa_dive",
+        "coeficiente": 0.0815434232,
+        "irr": 1.084960329,
+        "irr_ic95_inf": 1.037222797,
+        "irr_ic95_sup": 1.1348949513,
+        "p_valor": 0.0003825086
+      }
+    ],
+    "projecao": "2026: participação municipal do modelo x volume regional da #31",
+    "total_projetado": 18630.635707649413,
+    "proporcao_urgente": "por município, encolhida para a estadual com peso de 20 casos"
+  },
+  "metodo": {
+    "objetivo": "Minimizar os minutos-caso acima do limiar (vazio pericial); o tempo médio por caso só desempata. A p-mediana (tempo médio) foi descartada: põe os núcleos no litoral denso",
+    "nucleos_novos": "1 a 3, em qualquer sede, guloso com troca de vértices (Teitz-Bart)",
+    "realocacao": "Referência: mover 1 a 3 Núcleos Regionais (as Superintendências ficam). A N2 manteve os 30 postos; o cenário só mede o teto teórico",
+    "unidades_moveis": "1 a 3 unidades, com [5, 10, 20] paradas cada. A parada atende a demanda agendável dos municípios além do limiar na rede fixa; a urgente segue para a rede fixa. Base: a PCI com menor soma de tempos até as paradas",
+    "operacao_movel": {
+      "dias_operacao_mes": 20,
+      "atendimentos_dia": 8,
+      "capacidade_ano": 1920,
+      "espera": "30 / (2 x dias de visita por mês), média ponderada pela demanda"
+    },
+    "origens": {
+      "padrao": "sede",
+      "todas": [
+        "sede",
+        "centroide"
+      ],
+      "motivo": "A sede concentra os moradores; o centroide (N2, #29) superestima o vazio em municípios grandes"
+    },
+    "limiares_min": {
+      "padrao": 60,
+      "sensibilidade": [
+        45,
+        60,
+        90
+      ]
+    },
+    "casos_latentes": "Sensibilidade: casos a mais por ano se a taxa responder ao tempo como na regressão (associação, não efeito causal)",
+    "classes_municipio": {
+      "classes": [
+        "Atendido pela rede fixa",
+        "Reforço de capacidade",
+        "Unidade Móvel",
+        "Núcleo novo",
+        "Vazio residual"
+      ],
+      "regra": "Reforço de capacidade: até 30 min de uma PCI no quantil 0.75 de carga; além do limiar: Núcleo novo se um núcleo do cenário o alcança, Unidade Móvel se uma parada o alcança, senão Vazio residual"
+    }
+  },
+  "hipoteses_custo": {
+    "custo_nucleo_anual_mi": 1.9,
+    "custo_movel_anual_mi": 1.08,
+    "aviso": "Ordem de grandeza, não orçamento: custo por servidor, custeio por imóvel e manutenção por veículo da prestação de contas 2022 da Polícia Civil de SC, vezes a equipe hipotética de cada unidade; ajustável no painel",
+    "fonte": "Prestação de contas 2022 da Polícia Civil de SC (FUMPC, UG 160084): https://pc.sc.gov.br/?page_id=7341",
+    "componentes": {
+      "custo_servidor_mi": 0.25325433226437116,
+      "custeio_imovel_mi": 0.11917387232098765,
+      "manutencao_veiculo_mi": 0.005423021323155216,
+      "equipe_nucleo": 7,
+      "viaturas_nucleo": 2,
+      "equipe_movel": 4,
+      "amortizacao_veiculo_movel_mi": 0.0625,
+      "nao_inclui": "combustível, diárias, insumos de laboratório e obra do imóvel"
+    },
+    "meta_reducao": 0.5,
+    "regra": "Recomendado: maior número de casos retirados do vazio por R$ milhão entre os cenários que tiram ao menos a meta; sem nenhum na meta, o de maior redução"
+  },
+  "parametros": {
+    "anos": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "ano_teste": 2025,
+    "ano_referencia": 2026,
+    "k_maximo": 3,
+    "paradas_padrao": 10
+  },
+  "recomendacao": {
+    "frase": "2 Unidades Móveis é o cenário recomendado: tira 57% dos casos do vazio de 60 min (de 579 para 246 por ano), com o maior número de casos retirados por real entre os cenários que tiram ao menos 50% do vazio. Os 100 casos urgentes por ano que continuam longe só caem com posto fixo: +3 núcleos os reduz a 59.",
+    "por_configuracao": {
+      "centroide|45": "3 Unidades Móveis é o cenário recomendado: tira 24% dos casos do vazio de 45 min (de 3736 para 2845 por ano), a maior redução entre os cenários; nenhum chega a tirar 50% do vazio. Os 585 casos urgentes por ano que continuam longe só caem com posto fixo: +3 núcleos os reduz a 557.",
+      "centroide|60": "3 Unidades Móveis é o cenário recomendado: tira 34% dos casos do vazio de 60 min (de 1769 para 1164 por ano), a maior redução entre os cenários; nenhum chega a tirar 50% do vazio. Os 288 casos urgentes por ano que continuam longe só caem com posto fixo: +3 núcleos os reduz a 239.",
+      "centroide|90": "1 Unidade Móvel é o cenário recomendado: tira 77% dos casos do vazio de 90 min (de 116 para 26 por ano), com o maior número de casos retirados por real entre os cenários que tiram ao menos 50% do vazio. Os 16 casos urgentes por ano que continuam longe só caem com posto fixo: +3 núcleos os reduz a 2.",
+      "sede|45": "3 Unidades Móveis é o cenário recomendado: tira 50% dos casos do vazio de 45 min (de 1840 para 914 por ano), com o maior número de casos retirados por real entre os cenários que tiram ao menos 50% do vazio. Os 320 casos urgentes por ano que continuam longe só caem com posto fixo: +3 núcleos os reduz a 268.",
+      "sede|60": "2 Unidades Móveis é o cenário recomendado: tira 57% dos casos do vazio de 60 min (de 579 para 246 por ano), com o maior número de casos retirados por real entre os cenários que tiram ao menos 50% do vazio. Os 100 casos urgentes por ano que continuam longe só caem com posto fixo: +3 núcleos os reduz a 59.",
+      "sede|90": "1 Unidade Móvel é o cenário recomendado: tira 84% dos casos do vazio de 90 min (de 63 para 10 por ano), com o maior número de casos retirados por real entre os cenários que tiram ao menos 50% do vazio. Os 8 casos urgentes por ano que continuam longe só caem com posto fixo: +3 núcleos os reduz a 0."
+    },
+    "cenario": "2 Unidades Móveis",
+    "cenario_id": "sede|60|10|moveis|n0|m2|r0"
+  },
+  "tabela_padrao": [
+    {
+      "cenario": "Atual (30 unidades fixas)",
+      "casos_fora_ano": 579.2990762363,
+      "urgentes_fora_ano": 100.1730266036,
+      "minutos_medio_caso": 15.9743222631,
+      "municipios_sem_atendimento": 48,
+      "custo_anual_mi": null,
+      "casos_retirados_ano": null,
+      "recomendado": false
+    },
+    {
+      "cenario": "+1 núcleo",
+      "casos_fora_ano": 457.017568168,
+      "urgentes_fora_ano": 82.4064459337,
+      "minutos_medio_caso": 15.5676354377,
+      "municipios_sem_atendimento": 42,
+      "custo_anual_mi": 1.9,
+      "casos_retirados_ano": 122.2815080683,
+      "recomendado": false
+    },
+    {
+      "cenario": "+2 núcleos",
+      "casos_fora_ano": 395.1601917881,
+      "urgentes_fora_ano": 74.3016827901,
+      "minutos_medio_caso": 15.2634357746,
+      "municipios_sem_atendimento": 37,
+      "custo_anual_mi": 3.8,
+      "casos_retirados_ano": 184.1388844482,
+      "recomendado": false
+    },
+    {
+      "cenario": "+3 núcleos",
+      "casos_fora_ano": 286.7074665324,
+      "urgentes_fora_ano": 59.4731245129,
+      "minutos_medio_caso": 14.9648598043,
+      "municipios_sem_atendimento": 21,
+      "custo_anual_mi": 5.7,
+      "casos_retirados_ano": 292.5916097039,
+      "recomendado": false
+    },
+    {
+      "cenario": "Realocar 1 núcleo (referência)",
+      "casos_fora_ano": 457.017568168,
+      "urgentes_fora_ano": 82.4064459337,
+      "minutos_medio_caso": 15.7131730804,
+      "municipios_sem_atendimento": 42,
+      "custo_anual_mi": null,
+      "casos_retirados_ano": null,
+      "recomendado": false
+    },
+    {
+      "cenario": "Realocar 2 núcleos (referência)",
+      "casos_fora_ano": 395.1601917881,
+      "urgentes_fora_ano": 74.3016827901,
+      "minutos_medio_caso": 15.6064304269,
+      "municipios_sem_atendimento": 37,
+      "custo_anual_mi": null,
+      "casos_retirados_ano": null,
+      "recomendado": false
+    },
+    {
+      "cenario": "Realocar 3 núcleos (referência)",
+      "casos_fora_ano": 286.7074665324,
+      "urgentes_fora_ano": 59.4731245129,
+      "minutos_medio_caso": 16.0858473648,
+      "municipios_sem_atendimento": 21,
+      "custo_anual_mi": null,
+      "casos_retirados_ano": null,
+      "recomendado": false
+    },
+    {
+      "cenario": "1 Unidade Móvel",
+      "casos_fora_ano": 385.628258077,
+      "urgentes_fora_ano": 100.1730266036,
+      "minutos_medio_caso": 15.3920912116,
+      "municipios_sem_atendimento": 34,
+      "custo_anual_mi": 1.08,
+      "casos_retirados_ano": 193.6708181593,
+      "recomendado": false
+    },
+    {
+      "cenario": "2 Unidades Móveis",
+      "casos_fora_ano": 246.4238712034,
+      "urgentes_fora_ano": 100.1730266036,
+      "minutos_medio_caso": 15.0956212767,
+      "municipios_sem_atendimento": 11,
+      "custo_anual_mi": 2.16,
+      "casos_retirados_ano": 332.8752050329,
+      "recomendado": true
+    },
+    {
+      "cenario": "3 Unidades Móveis",
+      "casos_fora_ano": 195.0203717941,
+      "urgentes_fora_ano": 100.1730266036,
+      "minutos_medio_caso": 15.0130565321,
+      "municipios_sem_atendimento": 10,
+      "custo_anual_mi": 3.24,
+      "casos_retirados_ano": 384.2787044422,
+      "recomendado": false
+    },
+    {
+      "cenario": "+1 núcleo e 1 Unidade Móvel",
+      "casos_fora_ano": 367.8616774071,
+      "urgentes_fora_ano": 82.4064459337,
+      "minutos_medio_caso": 15.3288860367,
+      "municipios_sem_atendimento": 34,
+      "custo_anual_mi": 2.98,
+      "casos_retirados_ano": 211.4373988292,
+      "recomendado": false
+    },
+    {
+      "cenario": "+1 núcleo e 2 Unidades Móveis",
+      "casos_fora_ano": 228.6572905335,
+      "urgentes_fora_ano": 82.4064459337,
+      "minutos_medio_caso": 15.0324161019,
+      "municipios_sem_atendimento": 11,
+      "custo_anual_mi": 4.06,
+      "casos_retirados_ano": 350.6417857028,
+      "recomendado": false
+    },
+    {
+      "cenario": "+2 núcleos e 1 Unidade Móvel",
+      "casos_fora_ano": 255.9558049145,
+      "urgentes_fora_ano": 74.3016827901,
+      "minutos_medio_caso": 14.9669658398,
+      "municipios_sem_atendimento": 14,
+      "custo_anual_mi": 4.88,
+      "casos_retirados_ano": 323.3432713218,
+      "recomendado": false
+    }
+  ],
+  "estabilidade_jaccard_medio": {
+    "+1 núcleo(s)": 0.6,
+    "+2 núcleo(s)": 0.4666666667,
+    "+3 núcleo(s)": 0.7,
+    "1 Unidade Móvel (10 paradas)": 0.76
+  },
+  "ressalvas": [
+    "Denúncia registrada não é exame realizado; a demanda é a notificada no Disque 100",
+    "O tempo é de carro, sem trânsito, da sede (ou do centroide) até o ponto; não é a rota de cada morador",
+    "Núcleo novo e parada ficam na sede do município candidato; não há estudo de imóvel ou equipe",
+    "A Unidade Móvel não substitui o atendimento urgente (crimes sexuais, flagrante, risco de morte)",
+    "Custos são ordem de grandeza a partir da Polícia Civil, com equipes hipotéticas; a ordem dos cenários pode mudar com outros valores"
+  ],
+  "sha256_saidas": {
+    "sc_cenarios_resumo.parquet": "1d83762210bae5181a584b4a356b8736eb180febbf6dc308e173c812281f789b",
+    "sc_cenarios_locais.parquet": "551726d6cedb0727a6b5602e21f27737d086c767479d77c5c0492d318e17c21a",
+    "sc_cenarios_municipios.parquet": "65e3bf257c369a9db400c6e2bbca51922be3fe7c32ea7f0343aaab06c8bb5797",
+    "sc_cenarios_demanda.parquet": "d2cf10cd0d6ebb0a53bc645d349f46572f1066b99a08463f3af77d698fe7634c",
+    "sc_cenarios_estabilidade.parquet": "8b0f7d0f78d2fbf7ec4b1fec2732e053e4829412c61355596cbbc0dd79ae2bc2",
+    "sc_cenarios_unidades.parquet": "4d1c18e721b0a9af2940e2f65ffdceb203475a60902f559d26d6b5e87cd13fa6",
+    "sc_cenarios_coeficientes_demanda.parquet": "1f2c93a8eca2f3e9ae54366263e39acde88af53d1a3359ef195b9deb513ea780"
+  },
+  "versoes": {
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "duckdb": "1.5.6",
+    "pyarrow": "25.0.1"
+  }
+}
